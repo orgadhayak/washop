@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertCircle, BadgeCheck, Mail } from "lucide-react";
 import { SubmitStoreForm } from "@/components/SubmitStoreForm";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -11,6 +12,20 @@ export const metadata: Metadata = {
     "יש לכם עסק שמוכר או נותן שירות דרך וואטסאפ? שלחו פרטים לבדיקה ידנית בוואשופ. מייל הוא הפרט היחיד שחובה למלא; עסקים מתאימים עשויים להופיע באינדקס.",
   alternates: {
     canonical: "/add-store",
+  },
+  openGraph: {
+    title: "הצטרפות עסקים למיזם וואשופ",
+    description: "מוכרים מוצרים או נותנים שירות דרך וואטסאפ? הגישו את העסק לבדיקה ידנית. אפשר להתחיל במייל, גם בלי אתר או קטלוג מוכן.",
+    url: "/add-store",
+    type: "website",
+    locale: "he_IL",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "הצטרפות עסקים לוואשופ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "הצטרפות עסקים למיזם וואשופ",
+    description: "שלחו פרטים לבדיקה ידנית בוואשופ. אפשר להתחיל במייל, גם בלי אתר או קטלוג מוכן.",
+    images: [siteConfig.ogImage],
   },
 };
 

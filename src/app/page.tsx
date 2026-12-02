@@ -63,6 +63,7 @@ export default function Home() {
     ["מהו וואשופ?", "וואשופ היא ספריית גילוי ואינדקס של חנויות ועסקים שמציגים מוצרים או שירותים ומאפשרים קשר ישיר בוואטסאפ. וואשופ אינה צד בעסקה ואינה מבצעת תשלומים."],
     ["איך מוצאים חנות בוואשופ?", "מחפשים לפי קטגוריה, עיר, מוצר או שם עסק, פותחים את הכרטיס ובודקים את הקטלוג או פונים ישירות לבית העסק."],
     ["איך מוסיפים עסק או חנות?", "שולחים פרטים דרך עמוד הוספת החנות. צוות וואשופ בודק את העסק ידנית, והגשה אינה מבטיחה אישור או פרסום."],
+    ["האם וואשופ מתאימה גם לנותני שירות ולעסקים בלי אתר?", "כן. אפשר לשלוח בקשה גם לעסק שנותן שירות דרך וואטסאפ וגם אם אין עדיין אתר או קטלוג מוכן. מתחילים במייל ליצירת קשר, והצוות בודק אילו פרטים דרושים לפני פרסום."],
     ["האם אפשר ליצור קשר עם העסק דרך וואטסאפ?", "כן. בכרטיסים המאושרים אפשר לפתוח קטלוג או לשלוח הודעה ישירה, ולאשר מול העסק את כל פרטי ההתקשרות."],
     ["האם וואשופ מבצעת את התשלום?", "לא. התשלום, המשלוח, ההחזרות והשירות מסוכמים ישירות בין הלקוח לבין העסק."],
     ["האם וואשופ אחראית לשירות שהעסק מספק?", "לא. וואשופ בודקת חנויות לפני פרסום, אך העסק אחראי למוצרים, למחירים, לתנאים ולשירות שהוא מספק."],
@@ -186,6 +187,42 @@ export default function Home() {
             </p>
           </div>
           <HeroVisual />
+        </div>
+      </section>
+
+      <section aria-labelledby="join-washop-heading" className="border-b border-emerald-100 bg-emerald-50 py-10 sm:py-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
+          <div>
+            <p className="text-sm font-black text-emerald-700">בונים יחד מקום לגילוי עסקים בישראל</p>
+            <h2 id="join-washop-heading" className="mt-2 text-3xl font-black leading-tight text-zinc-950">בעלי עסק? יש לכם מקום במיזם וואשופ</h2>
+            <p className="mt-4 leading-8 text-zinc-700">
+              לקוחות לא תמיד מכירים את שם העסק שלכם או יודעים היכן למצוא את הקישור לוואטסאפ.
+              וואשופ נועדה לרכז חנויות ונותני שירות בספרייה שאפשר לחפש בה לפי תחום ואזור.
+              אנחנו מזמינים עסקים שרוצים להיות חלק מהמיזם לשלוח פרטים לבדיקה ידנית.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <TrackedActionLink
+                href="/add-store"
+                eventName="seller_cta_click"
+                eventProperties={{ destination: "/add-store", source: "homepage_business_mission", locale: "he" }}
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-emerald-600 px-6 text-base font-black text-white transition hover:bg-emerald-700"
+              >הגשת העסק להצטרפות</TrackedActionLink>
+              <Link href="/about" className="inline-flex min-h-11 items-center font-bold text-emerald-800 underline underline-offset-4">הכירו את הרעיון מאחורי וואשופ</Link>
+            </div>
+            <p className="mt-3 text-sm leading-7 text-zinc-600">אפשר להתחיל במייל, גם בלי אתר או קטלוג מוכן. הפרסום מותנה בבדיקת העסק ואישורו.</p>
+          </div>
+          <ol className="grid gap-3">
+            {[
+              ["מקום ברור להציג את העסק", "כרטיס עם תיאור הפעילות, תחום ואזור שירות, ודרך לפנות אליכם."],
+              ["פניות שמגיעות ישירות אליכם", "הלקוח ממשיך לשיחה עם העסק; אתם מנהלים את המענה, ההזמנה והשירות."],
+              ["מיזם שמתפתח עם העסקים שבו", "עוד עסקים מתאימים יכולים להפוך את הספרייה לשימושית יותר. זו המטרה שלנו, בלי הבטחה לכמות פניות."],
+            ].map(([title, description], index) => (
+              <li key={title} className="rounded-xl border border-emerald-100 bg-white p-5">
+                <h3 className="font-black text-zinc-950"><span className="me-2 text-emerald-700">{index + 1}.</span>{title}</h3>
+                <p className="mt-2 text-sm leading-7 text-zinc-600">{description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

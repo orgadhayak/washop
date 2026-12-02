@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, HelpCircle, ShoppingBag } from "lucide-react";
 import { ShopsDirectory } from "@/components/ShopsDirectory";
+import { TrackedActionLink } from "@/components/TrackedActionLink";
 import { approvedShops } from "@/data/shops";
 import { getActiveCategoriesWithCounts } from "@/lib/category-stats";
 import { absoluteUrl } from "@/lib/utils";
@@ -115,12 +116,14 @@ export default async function ShopsPage({ searchParams }: ShopsPageProps) {
             </p>
           </div>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
+            <TrackedActionLink
               href="/add-store"
+              eventName="seller_cta_click"
+              eventProperties={{ destination: "/add-store", source: "directory_business_invitation", locale: "he" }}
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-black text-white transition hover:bg-emerald-700"
             >
-              יש לכם חנות? שלחו לבדיקה
-            </Link>
+              בעלי עסק או נותני שירות? הצטרפו לוואשופ
+            </TrackedActionLink>
             <Link
               href="/blog/hanut-virtualit-bewhatsapp"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald-200 bg-white px-5 text-sm font-black text-emerald-700 transition hover:bg-emerald-50"
@@ -176,6 +179,12 @@ export default async function ShopsPage({ searchParams }: ShopsPageProps) {
             ))}
           </div>
         </section>
+
+        <aside className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+          <h2 className="text-xl font-black text-zinc-950">העסק שלכם עוד לא מופיע בספרייה?</h2>
+          <p className="mt-2 leading-7 text-zinc-700">וואשופ מתרחבת עם חנויות ונותני שירות ישראליים שרוצים שלקוחות יגלו אותם ויפנו אליהם ישירות. אפשר להגיש בקשה גם בלי אתר או קטלוג מוכן; מתחילים במייל ליצירת קשר.</p>
+          <TrackedActionLink href="/add-store" eventName="seller_cta_click" eventProperties={{ destination: "/add-store", source: "directory_business_explainer", locale: "he" }} className="mt-3 inline-flex min-h-11 items-center font-black text-emerald-800 underline underline-offset-4">להגשת העסק לבדיקה</TrackedActionLink>
+        </aside>
 
         <div className="mt-6">
           <ShopsDirectory

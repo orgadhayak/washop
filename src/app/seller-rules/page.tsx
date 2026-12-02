@@ -97,6 +97,11 @@ export default function SellerRulesPage() {
         </div>
 
         <div className="mt-8 grid gap-5">
+          <section className="rounded-lg border border-emerald-200 bg-emerald-50 p-6">
+            <h2 className="text-2xl font-black text-zinc-950">אפשר לפנות לפני שכל פרטי העסק מוכנים</h2>
+            <p className="mt-3 leading-8 text-zinc-700">טופס ההצטרפות מאפשר להשאיר מייל גם אם האתר או הקטלוג עדיין בהכנה. התנאים בהמשך מתייחסים לבדיקה ולהחלטה על פרסום העסק, ולא לדרישה למלא את כל הפרטים כבר בפנייה הראשונה. הצוות יוכל לברר איתכם מה חסר לפני האישור.</p>
+            <Link href="/add-store" className="mt-3 inline-flex min-h-11 items-center font-black text-emerald-800 underline underline-offset-4">להשארת פרטים לצוות וואשופ</Link>
+          </section>
           <RuleSection title="מי מתאים להופיע בוואשופ" items={suitableItems} />
           <RuleSection title="מה אנחנו בודקים" items={reviewItems} />
           <RuleSection title="מה אסור לפרסם בוואשופ" items={forbiddenItems} strong />
