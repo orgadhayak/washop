@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   },
   description:
     "WaShop הוא אינדקס ישראלי לחנויות ולעסקים שפועלים דרך וואטסאפ, עם בדיקה ידנית ופנייה ישירה בין הלקוח למוכר.",
+  openGraph: { title: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ", description: "הכירו את מיזם וואשופ: ספרייה של חנויות ונותני שירות, בדיקה ידנית וקשר ישיר. כך בעלי עסקים יכולים לקחת חלק.", url: "/about", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ" }] },
+  twitter: { card: "summary_large_image", title: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ", description: "הכירו את מיזם וואשופ: ספרייה של חנויות ונותני שירות, בדיקה ידנית וקשר ישיר. כך בעלי עסקים יכולים לקחת חלק.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/about",
   },

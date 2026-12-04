@@ -1,3 +1,4 @@
+import { TrackedActionLink } from "@/components/TrackedActionLink";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog";
@@ -7,6 +8,8 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: { absolute: "מדריכים לחנויות וואטסאפ ולעסקים בוואשופ" },
   description: "מדריכים מעשיים על חנויות וואטסאפ, שירות לקוחות, קטלוגים וקשר ישיר בין עסקים ללקוחות.",
+  openGraph: { title: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ", description: "מדריכים מעשיים לבעלי עסקים: שיווק בוואטסאפ, שירות לקוחות, קטלוג ומלאי, והגשת עסק לבדיקה בוואשופ.", url: "/blog", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ" }] },
+  twitter: { card: "summary_large_image", title: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ", description: "מדריכים מעשיים לבעלי עסקים: שיווק בוואטסאפ, שירות לקוחות, קטלוג ומלאי, והגשת עסק לבדיקה בוואשופ.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/blog",
   },
@@ -92,6 +95,16 @@ export default function BlogPage() {
               <Link href="/blog/tochnit-hashutafim-shel-washop" className="hover:text-emerald-800">תוכנית השותפים של וואשופ</Link>
             </div>
           </div>
+        </section>
+        <section className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+          <h2 className="text-2xl font-black text-zinc-950">איפה מתחילים כבעלי עסק?</h2>
+          <p className="mt-3 leading-8 text-zinc-700">כבר מקבלים פניות בוואטסאפ? אפשר להתחיל מהגשת העסק לוואשופ. אם אתם עדיין בונים את הפעילות, בחרו מדריך לפי השלב שבו אתם נמצאים.</p>
+          <ul className="mt-4 grid gap-3 leading-7 text-emerald-800">
+            <li><Link className="font-bold underline underline-offset-4" href="/blog/hanut-virtualit-bewhatsapp">מכינים קטלוג ומסלול הזמנה ברור</Link> — לעסק שמתחיל למכור דרך שיחה.</li>
+            <li><Link className="font-bold underline underline-offset-4" href="/blog/shivuk-whatsapp-laasakim">בונים תוכנית שיווק ומודדים פניות</Link> — לעסק שמוכן לקבל לקוחות חדשים.</li>
+            <li><Link className="font-bold underline underline-offset-4" href="/blog/lefarsem-hanut-whatsapp-bewashop">בודקים איך מגישים עסק למיזם</Link> — עם הפרטים שכדאי להכין ודוגמה לתיאור.</li>
+          </ul>
+          <TrackedActionLink href="/add-store" eventName="seller_cta_click" eventProperties={{ destination: "/add-store", source: "blog_hub", locale: "he" }} className="mt-5 inline-flex min-h-12 items-center rounded-full bg-emerald-600 px-6 font-black text-white hover:bg-emerald-700">הגשת העסק לוואשופ</TrackedActionLink>
         </section>
         <div className="mt-10 grid gap-4">
           {blogPosts.map((post) => {

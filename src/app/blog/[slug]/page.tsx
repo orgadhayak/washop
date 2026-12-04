@@ -37,11 +37,14 @@ export async function generateMetadata({
       description: post.metaDescription ?? post.excerpt,
       url: `/blog/${post.slug}`,
       type: "article",
+      locale: post.locale === "en" ? "en_US" : "he_IL",
+      images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: post.title }],
       publishedTime: post.publishedAt,
       modifiedTime: post.modifiedAt ?? post.publishedAt,
     },
     twitter: {
       card: "summary_large_image",
+      images: [siteConfig.ogImage],
       title: post.metaTitle ?? post.title,
       description: post.metaDescription ?? post.excerpt,
     },
@@ -65,6 +68,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: post.title,
+      image: siteConfig.ogImage,
       description: post.metaDescription ?? post.excerpt,
       datePublished: post.publishedAt,
       dateModified: post.modifiedAt ?? post.publishedAt,
@@ -147,15 +151,16 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         <h1 className="mt-5 text-4xl font-black leading-tight text-zinc-950 sm:text-5xl">
           {post.title}
         </h1>
+        {post.modifiedAt ? <p className="mt-3 text-sm text-zinc-600">{isEnglish ? "Updated" : "עודכן"}: <time dateTime={post.modifiedAt}>{post.modifiedAt}</time></p> : null}
         <p className="mt-5 text-xl leading-9 text-zinc-600">{post.excerpt}</p>
         {post.showSignupIntro ? (
           <aside className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50 p-5">
             <p className="font-black text-zinc-950">{post.articleCtaTitle}</p>
             <p className="mt-2 leading-7 text-zinc-700">{post.articleCtaDescription}</p>
             <TrackedActionLink
-              href="/add-store"
+              href={post.articleCtaHref ?? "/add-store"}
               eventName="seller_cta_click"
-              eventProperties={{ destination: "/add-store", source: "blog_intro", route: `/blog/${post.slug}`, locale }}
+              eventProperties={{ destination: post.articleCtaHref ?? "/add-store", source: "blog_intro", route: `/blog/${post.slug}`, locale }}
               className="mt-4 inline-flex min-h-12 items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-black text-white transition hover:bg-emerald-700"
             >
               {post.articleCtaLabel}
@@ -252,7 +257,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {post.faqs?.length ? (
           <section className="mt-10 rounded-lg border border-emerald-200 bg-white p-6 shadow-sm">
             <h2 className="text-3xl font-black leading-tight text-zinc-950">
-              שאלות נפוצות
+              {isEnglish ? "Frequently asked questions" : "שאלות נפוצות"}
             </h2>
             <div className="mt-5 grid gap-4">
               {post.faqs.map((faq) => (
@@ -292,12 +297,14 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             {post.articleCtaDescription ??
               "שלחו פרטים לבדיקה ידנית, ונחזור אליכם אם החנות מתאימה לפרסום בוואשופ."}
           </p>
-          <Link
+          <TrackedActionLink
+            eventName="seller_cta_click"
+            eventProperties={{ destination: post.articleCtaHref ?? "/add-store", source: "blog_footer", route: `/blog/${post.slug}`, locale }}
             href={post.articleCtaHref ?? "/add-store"}
             className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-black text-white transition hover:bg-emerald-700"
           >
             {post.articleCtaLabel ?? "שליחת חנות לבדיקה"}
-          </Link>
+          </TrackedActionLink>
         </div>
       </div>
     </article>

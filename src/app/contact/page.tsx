@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: { absolute: "יצירת קשר עם וואשופ" },
   description:
     "צרו קשר עם צוות וואשופ לגבי האינדקס, חנות קיימת, הצטרפות או תיקון פרטים. וואשופ אינה התמיכה הרשמית של WhatsApp.",
+  openGraph: { title: "יצירת קשר והצטרפות עסקים לוואשופ", description: "פנייה לצוות וואשופ לגבי הצטרפות עסק, שיתוף פעולה או תיקון פרטים. בחרו טופס הצטרפות, מייל או וואטסאפ.", url: "/contact", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "יצירת קשר והצטרפות עסקים לוואשופ" }] },
+  twitter: { card: "summary_large_image", title: "יצירת קשר והצטרפות עסקים לוואשופ", description: "פנייה לצוות וואשופ לגבי הצטרפות עסק, שיתוף פעולה או תיקון פרטים. בחרו טופס הצטרפות, מייל או וואטסאפ.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/contact",
   },

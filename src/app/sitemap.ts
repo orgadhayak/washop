@@ -14,7 +14,7 @@ const staticRoutes = [
   { route: "/add-store", priority: 0.7, lastModified: "2026-12-03" },
   { route: "/about", priority: 0.7, lastModified: "2026-12-03" },
   { route: "/contact", priority: 0.7 },
-  { route: "/blog", priority: 0.7, lastModified: "2026-11-10" },
+  { route: "/blog", priority: 0.7, lastModified: "2026-12-04" },
   { route: "/partners", priority: 0.7 },
   { route: "/privacy", priority: 0.7 },
   { route: "/terms", priority: 0.7 },
