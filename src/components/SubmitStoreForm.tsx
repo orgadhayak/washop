@@ -99,9 +99,8 @@ export function SubmitStoreForm() {
       </div>
 
       <div className="rounded-lg bg-emerald-50 p-4 text-sm font-bold leading-7 text-emerald-900">
-        מתחילים באימייל ליצירת קשר. אפשר להוסיף פרטים על העסק וקישור לקטלוג
-        כדי לעזור לנו לבדוק את הבקשה; השדות האלה אינם חובה. אין צורך לבחור
-        קטגוריות.
+        כדי לשלוח בקשה, השאירו מייל ואשרו את תנאי הפרסום. אפשר להוסיף שם עסק,
+        אזור שירות או קישור לקטלוג כדי לעזור לצוות בבדיקה.
       </div>
 
       <TextInput
@@ -113,41 +112,46 @@ export function SubmitStoreForm() {
         required
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <TextInput
-          label="מספר וואטסאפ / טלפון"
-          value={form.phone}
-          onChange={(value) => updateField("phone", value)}
-          inputMode="tel"
-        />
-        <TextInput
-          label="שם החנות"
-          value={form.storeName}
-          onChange={(value) => updateField("storeName", value)}
-        />
-        <TextInput
-          label="שם איש קשר"
-          value={form.contactName}
-          onChange={(value) => updateField("contactName", value)}
-        />
-        <TextInput
-          label="עיר"
-          value={form.city}
-          onChange={(value) => updateField("city", value)}
-        />
-        <TextInput
-          label="קישור לקטלוג או לאתר (אם יש)"
-          value={form.catalogUrl}
-          onChange={(value) => updateField("catalogUrl", value)}
-          dir="ltr"
-        />
-      </div>
+      <details className="rounded-lg border border-zinc-200 p-4">
+        <summary className="cursor-pointer font-bold text-emerald-800">הוספת פרטים על העסק (רשות)</summary>
+        <div className="mt-4 space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
+            <TextInput
+              label="מספר וואטסאפ / טלפון"
+              value={form.phone}
+              onChange={(value) => updateField("phone", value)}
+              inputMode="tel"
+            />
+            <TextInput
+              label="שם העסק"
+              value={form.storeName}
+              onChange={(value) => updateField("storeName", value)}
+            />
+            <TextInput
+              label="שם איש קשר"
+              value={form.contactName}
+              onChange={(value) => updateField("contactName", value)}
+            />
+            <TextInput
+              label="עיר"
+              value={form.city}
+              onChange={(value) => updateField("city", value)}
+            />
+            <TextInput
+              label="קישור לקטלוג או לאתר (אם יש)"
+              value={form.catalogUrl}
+              onChange={(value) => updateField("catalogUrl", value)}
+              dir="ltr"
+            />
+          </div>
 
-      <TextArea
-        label="ספרו לנו על החנות ומה חשוב שנדע"
-        value={form.description}
-        onChange={(value) => updateField("description", value)}
-      />
+          <TextArea
+            label="מה העסק מציע ולמי?"
+            value={form.description}
+            onChange={(value) => updateField("description", value)}
+          />
+        </div>
+      </details>
 
       <label className="flex items-start gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm font-bold leading-7 text-zinc-800">
         <input

@@ -18,7 +18,7 @@ import { absoluteUrl } from "@/lib/utils";
 
 const globalTitle = "WhatsApp Store Directory: Reviewed Stores by Chat | WaShop Global";
 const globalDescription =
-  "Discover reviewed WhatsApp stores by category and location, open useful catalogs and contact sellers directly by chat. WaShop Global is WaShop's English directory gateway.";
+  "Find reviewed WhatsApp stores by category and location. Business owners can apply to list their store in WaShop Global and receive inquiries directly on WhatsApp.";
 
 export const metadata: Metadata = {
   title: { absolute: globalTitle },
@@ -394,7 +394,10 @@ export default function GlobalPage() {
               Read the Hebrew seller standards
             </Link>
           </div>
-          <GlobalStoreForm />
+          <div>
+            <GlobalStoreForm />
+            <Link href="/add-store" lang="he" dir="rtl" className="mt-3 inline-block text-sm font-bold text-emerald-800 underline underline-offset-4">להצטרפות עסק לאינדקס הישראלי בעברית</Link>
+          </div>
         </div>
       </section>
 

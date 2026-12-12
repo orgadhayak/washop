@@ -76,7 +76,7 @@ export default function PartnersPage() {
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 text-base font-black text-white transition hover:bg-emerald-700"
             >
               <Handshake className="size-5" aria-hidden="true" />
-              השארת פרטים
+              הגשת בקשה לשותפות
             </a>
             <Link
               href="/seller-rules"
@@ -85,6 +85,9 @@ export default function PartnersPage() {
               תנאי פרסום בוואשופ
             </Link>
           </div>
+          <p className="mt-4 leading-7 text-zinc-700">
+            רוצים לפרסם את העסק שלכם בספרייה? <Link href="/add-store" className="font-bold text-emerald-800 underline underline-offset-4">לטופס הוספת עסק לוואשופ</Link>
+          </p>
           </div>
           <div className="flex justify-center lg:justify-start">
             <Image

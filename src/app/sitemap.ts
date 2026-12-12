@@ -9,13 +9,13 @@ import { siteConfig } from "@/lib/site";
 
 const staticRoutes = [
   { route: "", priority: 1, lastModified: "2026-12-03" },
-  { route: "/global", priority: 0.8, lastModified: "2026-11-27" },
+  { route: "/global", priority: 0.8, lastModified: "2026-12-12" },
   { route: "/shops", priority: 0.7, lastModified: "2026-12-03" },
-  { route: "/add-store", priority: 0.7, lastModified: "2026-12-03" },
+  { route: "/add-store", priority: 0.7, lastModified: "2026-12-12" },
   { route: "/about", priority: 0.7, lastModified: "2026-12-03" },
   { route: "/contact", priority: 0.7 },
   { route: "/blog", priority: 0.7, lastModified: "2026-12-04" },
-  { route: "/partners", priority: 0.7 },
+  { route: "/partners", priority: 0.7, lastModified: "2026-12-12" },
   { route: "/privacy", priority: 0.7 },
   { route: "/terms", priority: 0.7 },
   { route: "/accessibility", priority: 0.7 },

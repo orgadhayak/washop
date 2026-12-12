@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     absolute: "הוספת עסק או חנות וואטסאפ לוואשופ | שליחת בקשה",
   },
   description:
-    "יש לכם עסק שמוכר או נותן שירות דרך וואטסאפ? שלחו פרטים לבדיקה ידנית בוואשופ. מייל הוא הפרט היחיד שחובה למלא; עסקים מתאימים עשויים להופיע באינדקס.",
+    "יש לכם עסק שמוכר או נותן שירות דרך וואטסאפ? שלחו פרטים לבדיקה ידנית בוואשופ. להגשת בקשה מספיקים מייל ואישור תנאי הפרסום. אפשר לצרף תיאור עסק וקישור לקטלוג.",
   alternates: {
     canonical: "/add-store",
   },
@@ -85,12 +85,13 @@ export default function AddStorePage() {
           </h1>
           <p className="mt-5 text-lg leading-9 text-zinc-600">
             מוכרים מוצרים או נותנים שירות דרך וואטסאפ? שלחו פרטים כדי שנבדוק
-            אם העסק מתאים להופיע בוואשופ. מייל הוא הפרט היחיד שחובה למלא.
+            אם העסק מתאים לאינדקס. מתחילים במייל ליצירת קשר ובאישור תנאי הפרסום.
           </p>
         </div>
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <SubmitStoreForm />
+          <Link href="/global#apply" lang="en" dir="ltr" className="mt-3 inline-block text-sm font-bold text-emerald-800 underline underline-offset-4">Apply to WaShop Global in English</Link>
         </div>
 
         <div className="space-y-3 lg:col-start-1 lg:row-start-2">
