@@ -27,7 +27,7 @@ import { approvedShops, featuredShops } from "@/data/shops";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
-const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ. שלישיות, עשיריות ומארזים בהנחה של עד 50%. המחיר הסופי כולל מע״מ ומשלוח חינם.";
+const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ. שלישיות, עשיריות ומארזים בהנחה של עד 15%. המחיר הסופי כולל מע״מ ומשלוח חינם.";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
@@ -148,12 +148,12 @@ export default function Home() {
               כל חנויות הוואטסאפ הכי טובות בישראל ודילים עם משלוח חינם.
             </p>
             <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-              <span className="promo-sticker hot">דיל חם · עד 50%</span>
-              <span className="promo-sticker discount">שלישיות במבצע</span>
+              <span className="promo-sticker hot">עד 15% הנחה</span>
+              <span className="promo-sticker discount">10% בכל דיל</span>
               <span className="promo-sticker shipping">משלוח חינם</span>
             </div>
             <p className="mt-5 text-lg font-bold text-zinc-800">
-              שלישיות בהנחות משתנות, עשיריות ב־5% הנחה ומארזים עד 50% הנחה. המחיר הסופי כולל מע״מ ומשלוח.
+              כמה חוסכים על כל יחידה? בחרו כמות ותראו מיד. מ־3 מארזים או 4 יחידות מקבלים 15% הנחה על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
               <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />

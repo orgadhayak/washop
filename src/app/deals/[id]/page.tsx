@@ -8,7 +8,7 @@ import { FacebookLink } from "@/components/FacebookLink";
 import { siteConfig } from "@/lib/site";
 import { DealRecommendations } from "@/components/DealCatalog";
 import { DealCheckout } from "@/components/DealCheckout";
-import { canOrderDirectly, deals, getOffer, offerText, minimumQuantity } from "@/lib/deals";
+import { baseDiscount, canOrderDirectly, deals, getOffer, increasedDiscount, maxPacks, offerText, minimumQuantity } from "@/lib/deals";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -52,7 +52,7 @@ export default async function DealPage({ params }: Props) {
           <p className="font-bold text-emerald-800"><Link href={category.url} className="underline underline-offset-4">{deal.category}</Link> · מק״ט {deal.id}</p>
           <h1 className="mt-3 text-3xl font-black leading-tight text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h1>
           <div className="mt-4 flex flex-wrap gap-2">
-            <span className="promo-sticker discount">{minimumQuantity(deal) === 10 ? "5% הנחה" : "עד 50% הנחה"}</span>
+            <span className="promo-sticker discount">{minimumQuantity(deal) === maxPacks ? `${baseDiscount}% הנחה` : `עד ${increasedDiscount}% הנחה`}</span>
             <span className="promo-sticker shipping">משלוח חינם</span>
           </div>
           {story.src && (

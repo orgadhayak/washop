@@ -4,14 +4,21 @@ import { createChatUrl } from "@/lib/whatsapp";
 
 import { dealPhone } from "@/lib/site";
 export { dealPhone };
-export type Deal = (typeof catalog)[number] & { discount?: number; image?: string };
+export type Deal = (typeof catalog)[number] & { image?: string };
 export const deals: Deal[] = [
   ...catalog,
   ...singles.map((item) => ({ ...item, count: 1, unit: "יחידות" })),
 ];
 export const money = (agorot: number) => `₪${(agorot / 100).toFixed(2)}`;
 export const maxPacks = 10;
-export const discountPerPack = 5;
+export const baseDiscount = 10;
+export const increasedDiscount = 15;
+
+// The order total is exact to the agorot. A share of it may need rounding.
+export function averageMoney(agorot: number, count: number) {
+  const rounded = Math.round(agorot / count);
+  return agorot % count === 0 ? money(rounded) : `כ־${money(rounded)}`;
+}
 
 export function minimumQuantity(deal: Deal) {
   if (deal.packAgorot < 200) return maxPacks;
@@ -41,24 +48,22 @@ export function getOffer(deal: Deal, packs = minimumQuantity(deal)) {
     throw new RangeError("Invalid pack count");
   }
   const regular = deal.packAgorot * packs;
-  const discount = deal.packAgorot < 200
-    ? 5
-    : Math.min(50, (deal.discount ?? 10) + (packs - minimum) * discountPerPack);
+  const discount = packs > minimum ? increasedDiscount : baseDiscount;
   const total = Math.round(regular * (100 - discount) / 100);
-  const quantity = `${(deal.count || 1) * packs} ${deal.unit}`;
+  const itemCount = (deal.count || 1) * packs;
+  const quantity = `${itemCount} ${deal.unit}`;
   const extra = contents[deal.id];
   const details = extra ? `${quantity} · ${extra.count * packs} ${extra.unit}` : quantity;
   const title = `${deal.name} · ${quantity}`;
   const label = `${packs} ${orderUnit(deal)}`;
-  const perPack = Math.round(total / packs);
-  return { packs, regular, total, perPack, discount, quantity, details, title, label };
+  const saving = regular - total;
+  return { packs, regular, total, saving, itemCount, discount, quantity, details, title, label };
 }
 
 export function offerText(deal: Deal) {
   const offer = getOffer(deal);
-  if (offer.packs === maxPacks) return `${offer.label} ב־5% הנחה. דיל בכמות קבועה.`;
-  const maximum = getOffer(deal, maxPacks).discount;
-  return `${offer.label} ב־${offer.discount}% הנחה. ${deal.count === 1 ? "כל יחידה נוספת מוסיפה" : "כל מארז נוסף מוסיף"} 5% הנחה עד ${maximum}%.`;
+  if (offer.packs === maxPacks) return `${offer.label} ב־${offer.discount}% הנחה. דיל בכמות קבועה.`;
+  return `${offer.label} ב־${offer.discount}% הנחה. מ־${offer.packs + 1} ${orderUnit(deal)} מקבלים ${increasedDiscount}% הנחה על כל ההזמנה.`;
 }
 
 export function currentOffer(deal: Deal, price: number | undefined, selected?: number) {

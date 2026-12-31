@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { currentOffer, deals, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, deals, increasedDiscount, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
 import { FacebookLink } from "@/components/FacebookLink";
 import { PaymentMarks } from "@/components/PaymentMarks";
 import { useDealQuote } from "@/components/DealPrice";
@@ -77,7 +77,7 @@ function DealCard({ deal }: { deal: Deal }) {
         <span className="deal-category flex items-center gap-2 text-sm font-bold text-emerald-800">
           <span className="deal-icon"><Icon className="size-5" aria-hidden="true" /></span>{deal.category}
         </span>
-        <span className={offer.discount >= 30 ? "promo-sticker mango" : "promo-sticker discount"}>{offer.discount}% הנחה</span>
+        <span className={offer.discount === increasedDiscount ? "promo-sticker mango" : "promo-sticker discount"}>{offer.discount}% הנחה</span>
       </div>
       <p className="deal-caption mt-3 text-sm font-bold text-violet-800">{story.headline}</p>
       <h3 className="mt-1 text-lg font-black leading-7 text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h3>
@@ -96,15 +96,21 @@ function DealCard({ deal }: { deal: Deal }) {
         <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={setPacks} compact />
         {quote?.available && limit < maxPacks && <p className="text-xs font-bold text-slate-600">עד {limit} {orderUnit(deal)} במלאי</p>}
         {deal.count > 1 && <p className="deal-quantity mt-1 font-bold text-zinc-700">{offer.details}</p>}
-        <p className="mt-1 text-sm font-bold text-violet-800"><bdi dir="ltr">{money(offer.perPack)}</bdi> {deal.count === 1 ? "ליחידה" : "למארז"}</p>
-        <span ref={marker} className="mt-2 block text-xs font-bold text-slate-600">מחיר סופי כולל מע״מ{quote === null && " · לבדיקה"}</span>
+        <p className="mt-1 text-sm font-bold text-violet-800">
+          {deal.count === 1 ? "ליחידה" : "למארז"} <bdi>{averageMoney(offer.total, packs)}</bdi>
+        </p>
+        <p className="text-sm font-bold text-emerald-800">
+          חוסכים <bdi>{averageMoney(offer.saving, packs)}</bdi> {deal.count === 1 ? "ליחידה" : "למארז"}
+        </p>
+        {deal.count > 1 && <p className="text-xs font-bold text-emerald-800">חיסכון ליחידה במארז <bdi>{averageMoney(offer.saving, offer.itemCount)}</bdi></p>}
+        <span ref={marker} className="mt-2 block text-xs font-bold text-slate-600">{quote ? "מחיר סופי" : "מחיר אחרון"} כולל מע״מ{quote === null && " · לבדיקה"}</span>
         <div className="mt-1 flex flex-wrap items-baseline gap-2">
           <strong className="text-3xl font-black text-emerald-800" dir="ltr">{money(offer.total)}</strong>
           <del className="text-sm text-zinc-500" dir="ltr">{money(offer.regular)}</del>
         </div>
         <span className="deal-saving mt-2 block text-sm font-bold text-emerald-800">
           <span className="shipping rounded-md px-1.5 py-0.5">משלוח חינם</span>{" "}
-          <span>חיסכון <bdi dir="ltr">{money(offer.regular - offer.total)}</bdi></span>
+          <span>חיסכון כולל <bdi dir="ltr">{money(offer.saving)}</bdi></span>
         </span>
       </div>
       <Link prefetch={false} href={url} className="deal-action mt-4 rounded-xl px-3 py-3 text-center font-bold text-white after:absolute after:inset-0 after:rounded-2xl">
@@ -259,10 +265,10 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
             <Image src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
             <div>
               <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">{active ? `דילים על ${active.name}` : "הדילים של וואשופ בישראל"}</Heading>
-              <p className="mt-2 text-lg font-bold text-zinc-800">{active ? active.headline : "שלישיות במבצע, מארזים בהנחה ועשיריות ב־5% על פריטים מתחת ל־2 ₪."}</p>
+              <p className="mt-2 text-lg font-bold text-zinc-800">{active ? active.headline : "קונים בכמות חכמה וחוסכים על כל יחידה."}</p>
               {!active && <Link href="/deals#all-categories" className="mt-2 inline-flex rounded-full bg-[var(--mango)] px-4 py-2 font-black text-foreground">{deals.length.toLocaleString("he-IL")} דילים ב־{categories.length} קטגוריות</Link>}
               {active && <p className="mt-1 text-base text-zinc-700">{active.intro}</p>}
-              <p className="mt-1 text-base font-bold text-emerald-800">בדילים מדורגים מוסיפים 5% הנחה לכל פריט נוסף עד 50%. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
+              <p className="mt-1 text-base font-bold text-emerald-800">10% הנחה בכל דיל. בדילים עם בחירת כמות, מוסיפים יחידה או מארז ומקבלים 15% על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">

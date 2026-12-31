@@ -4,8 +4,8 @@ import { DealCatalog } from "@/components/DealCatalog";
 import { siteConfig } from "@/lib/site";
 import { dealCategories } from "@/lib/dealCategories";
 
-const title = "דילים בישראל על יחידות ומארזים עד 50% הנחה | וואשופ";
-const description = "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שלישיות, עשיריות ומארזים בהנחה של עד 50%. מחיר סופי כולל מע״מ ומשלוח חינם.";
+const title = "דילים בישראל על יחידות ומארזים עד 15% הנחה | וואשופ";
+const description = "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. בחרו כמות וגלו כמה חוסכים על כל יחידה. עד 15% הנחה, כולל מע״מ ומשלוח חינם.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

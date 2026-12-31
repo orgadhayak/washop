@@ -5,7 +5,7 @@ import Link from "next/link";
 import { MessageCircle, Truck } from "lucide-react";
 import { PackPicker } from "@/components/PackPicker";
 import { PaymentNote } from "@/components/PaymentNote";
-import { currentOffer, dealPhone, getBulkChat, getDealChat, maxPacks, money, offerText, orderUnit, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, dealPhone, getBulkChat, getDealChat, maxPacks, money, offerText, orderUnit, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
 
 export function DealCheckout({ deal }: { deal: Deal }) {
@@ -68,7 +68,7 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           <h2 className="text-xl font-black">{minimum === maxPacks ? "דיל עשירייה" : `כמה ${unit} תרצו?`}</h2>
           <span className="promo-sticker discount">{offer.discount}% הנחה</span>
         </div>
-        <p className="mt-2 font-bold text-violet-800">{offerText(current)}</p>
+        <p className="mt-2 font-bold text-violet-800">{packs > minimum ? `קיבלתם ${offer.discount}% הנחה על כל הכמות!` : offerText(current)}</p>
         <div className="mt-4">
           <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={setPacks} />
           {deal.count > 1 && <p className="mt-2 text-center font-bold text-emerald-800" aria-live="polite">{offer.details} בסך הכול</p>}
@@ -85,12 +85,22 @@ export function DealCheckout({ deal }: { deal: Deal }) {
             <dt>{quote ? `מחיר ${item} לפני הנחה` : `מחיר אחרון ${item} לבדיקה`}</dt>
             <dd dir="ltr">{money(current.packAgorot)}</dd>
           </div>
-          <div className="flex justify-between gap-3 font-bold text-violet-800"><dt>מחיר {item} אחרי הנחה</dt><dd dir="ltr">{money(offer.perPack)}</dd></div>
+          <div className="flex justify-between gap-3 font-bold text-violet-800"><dt>מחיר {item} אחרי הנחה</dt><dd><bdi>{averageMoney(offer.total, packs)}</bdi></dd></div>
+          <div className="flex justify-between gap-3 font-bold text-emerald-900"><dt>חיסכון {item}</dt><dd><bdi>{averageMoney(offer.saving, packs)}</bdi></dd></div>
+          {deal.count > 1 && (
+            <div className="rounded-xl bg-emerald-50 p-3 text-sm">
+              <dt className="font-bold">לכל יחידה במארז · {deal.count} {deal.unit} במארז</dt>
+              <dd className="mt-1 flex flex-wrap justify-between gap-2">
+                <span>אחרי הנחה <bdi>{averageMoney(offer.total, offer.itemCount)}</bdi></span>
+                <span className="font-bold text-emerald-900">חיסכון <bdi>{averageMoney(offer.saving, offer.itemCount)}</bdi></span>
+              </dd>
+            </div>
+          )}
           <div className="flex justify-between gap-3"><dt>{offer.label} לפני ההנחה</dt><dd dir="ltr">{money(offer.regular)}</dd></div>
-          <div className="flex justify-between gap-3 font-bold text-emerald-900"><dt>חיסכון של {offer.discount}%</dt><dd dir="ltr">{money(offer.regular - offer.total)}</dd></div>
+          <div className="flex justify-between gap-3 font-bold text-emerald-900"><dt>חיסכון כולל ({offer.discount}%)</dt><dd dir="ltr">{money(offer.saving)}</dd></div>
           <div className="flex justify-between gap-3"><dt className="flex items-center gap-2"><Truck className="size-5" aria-hidden="true" /> משלוח חינם</dt><dd>₪0.00</dd></div>
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50 p-4 font-black">
-            <dt>סה״כ לתשלום<span className="block text-sm text-emerald-800">מחיר סופי כולל מע״מ ומשלוח</span></dt>
+          <div className="flex flex-col items-center gap-1 rounded-xl bg-emerald-50 p-4 text-center font-black lg:flex-row lg:justify-between lg:gap-3 lg:text-right">
+            <dt>{quote ? "סה״כ לתשלום" : "סה״כ לפי המחיר האחרון"}<span className="block text-sm text-emerald-800">אחרי הנחה · כולל מע״מ · משלוח חינם</span></dt>
             <dd className="text-3xl text-emerald-900" dir="ltr" aria-live="polite">{money(offer.total)}</dd>
           </div>
         </dl>

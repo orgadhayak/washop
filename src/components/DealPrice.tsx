@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { currentOffer, money, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, money, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
 
 const cache = new Map<string, Promise<Quote | null>>();
@@ -75,7 +75,11 @@ export function DealPrice({ deal }: { deal: Deal }) {
     <>
       <span>{offer.label}</span>
       <del dir="ltr">{money(offer.regular)}</del>
-      <span className="board-discount">{offer.discount}% הנחה</span>
+      <span className="board-discount">{offer.discount}% הנחה
+        <small className="block text-xs text-emerald-800">חיסכון {deal.count === 1 ? "ליחידה" : "למארז"} <bdi>{averageMoney(offer.saving, offer.packs)}</bdi></small>
+        {deal.count > 1 && <small className="block text-xs text-emerald-800">ליחידה <bdi>{averageMoney(offer.saving, offer.itemCount)}</bdi></small>}
+        <small className="block text-xs text-emerald-800">חיסכון כולל <bdi dir="ltr">{money(offer.saving)}</bdi></small>
+      </span>
       <strong dir="ltr">{money(offer.total)}<small dir="rtl" className="block text-xs font-medium">{quote ? "מחיר סופי" : "מחיר אחרון"} כולל מע״מ</small></strong>
       <span ref={marker} className="board-status">{status} ←</span>
     </>
