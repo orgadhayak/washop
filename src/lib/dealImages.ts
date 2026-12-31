@@ -4,7 +4,10 @@ import type { Deal } from "@/lib/deals";
 const entries: Record<string, { image: string; headline: string; copy: string }> = media;
 
 export function dealStory(deal: Deal) {
-  const { image, headline, copy } = entries[deal.id];
+  const story = entries[deal.id];
+  const image = story?.image ?? deal.image;
+  const headline = story?.headline ?? (deal.packAgorot < 200 ? "עשירייה משתלמת" : "שלישייה במחיר מיוחד");
+  const copy = story?.copy ?? "";
   return {
     headline,
     copy,

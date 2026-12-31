@@ -27,7 +27,7 @@ import { approvedShops, featuredShops } from "@/data/shops";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
-const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ. 10% הנחה על שני מארזים ועוד 5% לכל מארז נוסף, עד 50%. המחיר הסופי כולל מע״מ ומשלוח חינם.";
+const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ. שלישיות, עשיריות ומארזים בהנחה של עד 50%. המחיר הסופי כולל מע״מ ומשלוח חינם.";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
@@ -66,7 +66,7 @@ const benefits = [
 
 export default function Home() {
   const faqItems = [
-    ["מהו וואשופ?", "וואשופ היא ספרייה של חנויות ועסקים עם קשר ישיר בוואטסאפ. לצד האינדקס, צוות וואשופ מציע דילים על 2 עד 10 מארזים עם משלוח חינם."],
+    ["מהו וואשופ?", "וואשופ היא ספרייה של חנויות ועסקים עם קשר ישיר בוואטסאפ. לצד האינדקס, צוות וואשופ מציע דילים על שלישיות, עשיריות ומארזים עם משלוח חינם."],
     ["איך מוצאים חנות בוואשופ?", "מחפשים לפי קטגוריה, עיר, מוצר או שם עסק, פותחים את הכרטיס ובודקים את הקטלוג או פונים ישירות לבית העסק."],
     ["איך מוסיפים עסק או חנות?", "שולחים פרטים דרך עמוד הוספת החנות. צוות וואשופ בודק את העסק ידנית, והגשה אינה מבטיחה אישור או פרסום."],
     ["האם וואשופ מתאימה גם לנותני שירות ולעסקים בלי אתר?", "כן. אפשר לשלוח בקשה גם לעסק שנותן שירות דרך וואטסאפ וגם אם אין עדיין אתר או קטלוג מוכן. מתחילים במייל ליצירת קשר, והצוות בודק אילו פרטים דרושים לפני פרסום."],
@@ -137,7 +137,7 @@ export default function Home() {
       <section className="home-hero-shell overflow-hidden border-b border-emerald-950/10">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#00A86B] bg-[#00A86B] px-4 py-2 text-sm font-black text-zinc-950">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#35C86A] bg-[#35C86A] px-4 py-2 text-sm font-black text-zinc-950">
               <ShieldCheck className="size-4" aria-hidden="true" />
               {siteConfig.trustLine}
             </div>
@@ -149,11 +149,11 @@ export default function Home() {
             </p>
             <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
               <span className="promo-sticker hot">דיל חם · עד 50%</span>
-              <span className="promo-sticker discount">עוד 5% לכל מארז נוסף</span>
+              <span className="promo-sticker discount">שלישיות במבצע</span>
               <span className="promo-sticker shipping">משלוח חינם</span>
             </div>
             <p className="mt-5 text-lg font-bold text-zinc-800">
-              מתחילים ב־2 מארזים עם 10% הנחה. ב־10 מארזים משלמים חצי מחיר! המחיר הסופי כולל מע״מ ומשלוח.
+              שלישיות בהנחות משתנות, עשיריות ב־5% הנחה ומארזים עד 50% הנחה. המחיר הסופי כולל מע״מ ומשלוח.
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
               <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />
@@ -213,6 +213,7 @@ export default function Home() {
 
       <DealCatalog />
       <nav aria-label="דילים נבחרים" className="mx-auto flex max-w-7xl flex-wrap justify-center gap-3 px-4 py-5 text-sm font-bold text-violet-900">
+        <Link href="/deals#all-categories" className="underline underline-offset-4">כל קטגוריות הדילים</Link>
         <Link href="/deals/804" className="underline underline-offset-4">חיתולי טטרה במבצע</Link>
         <Link href="/deals/805" className="underline underline-offset-4">חיתולי פלנל</Link>
         <Link href="/deals/65082" className="underline underline-offset-4">מארזי מגבונים</Link>
@@ -327,7 +328,7 @@ export default function Home() {
 
       <HomeStoresMomentum />
 
-      <section className="bg-[#00A86B] py-8 sm:py-10">
+      <section className="bg-[#35C86A] py-8 sm:py-10">
         <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="rounded-2xl border border-white/70 bg-white p-6 shadow-sm shadow-emerald-950/10">
             <h2 className="text-2xl font-black text-zinc-950">
@@ -435,7 +436,7 @@ export default function Home() {
                   key={benefit.title}
                   className="rounded-lg border border-emerald-950/10 bg-white p-5 text-center shadow-sm"
                 >
-                  <span className="mx-auto grid size-12 place-items-center rounded-lg bg-[#00A86B] text-white">
+                  <span className="mx-auto grid size-12 place-items-center rounded-lg bg-[#35C86A] text-foreground">
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-base font-black text-zinc-950">
@@ -474,7 +475,7 @@ export default function Home() {
 
       <section className="bg-white py-14 sm:py-18">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-[#00A86B]/25 bg-emerald-800 p-6 text-white shadow-2xl shadow-emerald-950/15 sm:p-9 lg:grid-cols-[1fr_auto] lg:p-12">
+          <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-[#35C86A]/25 bg-emerald-800 p-6 text-white shadow-2xl shadow-emerald-950/15 sm:p-9 lg:grid-cols-[1fr_auto] lg:p-12">
             <div>
               <h2 className="text-3xl font-black leading-tight text-white sm:text-4xl">
                 יש לכם חנות וואטסאפ?

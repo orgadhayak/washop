@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DealCatalog } from "@/components/DealCatalog";
 import { siteConfig } from "@/lib/site";
-import { deals, getOffer } from "@/lib/deals";
+import { dealCategories } from "@/lib/dealCategories";
 
-const title = "דילים בישראל על מארזים עד 50% הנחה | וואשופ";
-const description = "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שני מארזים ב־10% הנחה ועוד 5% לכל מארז נוסף עד 50%. מחיר סופי כולל מע״מ ומשלוח חינם.";
+const title = "דילים בישראל על יחידות ומארזים עד 50% הנחה | וואשופ";
+const description = "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שלישיות, עשיריות ומארזים בהנחה של עד 50%. מחיר סופי כולל מע״מ ומשלוח חינם.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -27,18 +27,16 @@ export default function DealsPage() {
           <Link href="/deals/71045" className="rounded-2xl bg-teal-50 p-5 font-bold text-teal-950">מברשות שיניים WISDOM · שתי שלישיות</Link>
         </div>
       </section>
-      <nav id="deal-categories" aria-label="כל המארזים" className="mx-auto max-w-7xl scroll-mt-36 space-y-4 px-4 py-10">
-        <h2 className="text-2xl font-black">כל המארזים לפי קטגוריה</h2>
-        {Array.from(new Set(deals.map((deal) => deal.category))).map((category) => (
-          <details key={category} className="rounded-xl border border-emerald-200 p-4">
-            <summary className="cursor-pointer font-bold text-emerald-900">{category}</summary>
-            <ul className="mt-3 grid gap-2 md:grid-cols-2">
-              {deals.filter((deal) => deal.category === category).map((deal) => (
-                <li key={deal.id}><Link className="inline-block py-1 text-emerald-800 underline underline-offset-4" href={`/deals/${deal.id}`}>{getOffer(deal).title}</Link></li>
-              ))}
-            </ul>
-          </details>
-        ))}
+      <nav id="all-categories" aria-label="כל קטגוריות הדילים" className="mx-auto max-w-7xl scroll-mt-36 space-y-4 px-4 py-10">
+        <h2 className="text-2xl font-black">כל קטגוריות הדילים</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {dealCategories.map((category) => (
+            <Link href={category.url} key={category.slug} className="deal-category-tile rounded-2xl p-5" prefetch={false}>
+              <h3 className="text-xl font-black">{category.name} · {category.deals.length} דילים</h3>
+              <p className="mt-2 text-sm leading-6">{category.intro}</p>
+            </Link>
+          ))}
+        </div>
       </nav>
     </>
   );

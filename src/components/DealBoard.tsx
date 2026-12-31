@@ -5,14 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { dealStory } from "@/lib/dealImages";
 import { DealPrice } from "@/components/DealPrice";
-import { getOffer, type Deal } from "@/lib/deals";
+import type { Deal } from "@/lib/deals";
 
 export function DealBoard({ deals }: { deals: Deal[] }) {
   const list = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [shown, setShown] = useState(24);
+  const [shown, setShown] = useState(Math.min(24, deals.length));
 
   useEffect(() => {
     const element = list.current;
@@ -40,7 +40,7 @@ export function DealBoard({ deals }: { deals: Deal[] }) {
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
         <div>
           <h2 id="board-title" className="text-3xl font-black sm:text-5xl">לוח הדילים של וואשופ</h2>
-          <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · מחיר ל־2 מארזים · הוסיפו מארזים בעמוד הדיל וקבלו עד 50% הנחה · משלוח חינם · כולל מע״מ</p>
+          <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · מחיר לכמות המוצגת · עד 50% הנחה · משלוח חינם · כולל מע״מ</p>
         </div>
         <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-bold text-slate-900" onClick={() => setPaused(!paused)}>
           {paused ? <Play size={18} /> : <Pause size={18} />}
@@ -59,11 +59,9 @@ export function DealBoard({ deals }: { deals: Deal[] }) {
         }}
         onFocus={() => setPaused(true)} onTouchStart={() => setPaused(true)} onWheel={() => setPaused(true)}>
         {deals.slice(0, shown).map((deal) => {
-          const offer = getOffer(deal);
           return (
             <Link key={deal.id} prefetch={false} href={`/deals/${deal.id}`} className="board-row">
               <span className="board-name">{deal.name}<small className="block text-sm font-normal text-slate-300">{dealStory(deal).headline}</small></span>
-              <span>{offer.quantity}</span>
               <DealPrice deal={deal} />
             </Link>
           );

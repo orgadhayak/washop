@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getOffer, money, type Deal } from "@/lib/deals";
+import { currentOffer, money, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
 
 const cache = new Map<string, Promise<Quote | null>>();
@@ -69,10 +69,11 @@ export function useDealQuote(deal: Deal) {
 
 export function DealPrice({ deal }: { deal: Deal }) {
   const { quote, marker } = useDealQuote(deal);
-  const offer = getOffer({ ...deal, packAgorot: quote?.packAgorot ?? deal.packAgorot });
+  const { offer } = currentOffer(deal, quote?.packAgorot);
   const status = quote?.available ? "לפרטי הדיל" : "בירור זמינות";
   return (
     <>
+      <span>{offer.label}</span>
       <del dir="ltr">{money(offer.regular)}</del>
       <span className="board-discount">{offer.discount}% הנחה</span>
       <strong dir="ltr">{money(offer.total)}<small dir="rtl" className="block text-xs font-medium">{quote ? "מחיר סופי" : "מחיר אחרון"} כולל מע״מ</small></strong>

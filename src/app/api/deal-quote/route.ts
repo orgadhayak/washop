@@ -1,4 +1,4 @@
-import { canOrderDirectly, deals, maxPacks } from "@/lib/deals";
+import { canOrderDirectly, deals, maxPacks, minimumQuantity } from "@/lib/deals";
 import { readTopmed } from "@/lib/topmed";
 
 const catalog = new Map(deals.map((deal) => [deal.id, deal]));
@@ -13,7 +13,8 @@ export async function GET(request: Request) {
   if (!quote) {
     return Response.json(null, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
-  const available = quote.available && canOrderDirectly(deal);
+  const minimum = minimumQuantity({ ...deal, packAgorot: quote.packAgorot });
+  const available = quote.available && quote.stock >= minimum && canOrderDirectly(deal);
   return Response.json(
     { ...quote, available, stock: available ? Math.min(maxPacks, quote.stock) : 0 },
     { headers: { "Cache-Control": fresh ? "no-store" : "public, max-age=0, s-maxage=120" } },

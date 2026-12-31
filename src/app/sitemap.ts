@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 import { deals } from "@/lib/deals";
+import { dealCategories } from "@/lib/dealCategories";
 import { shops } from "@/data/shops";
 import {
   getActiveCategoriesWithCounts,
@@ -60,6 +61,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
       changeFrequency: "weekly" as const,
       priority,
+    })),
+    ...dealCategories.map((category) => ({
+      url: `${siteConfig.domain}${category.url}`,
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
     })),
     ...deals.map((deal) => ({
       url: `${siteConfig.domain}/deals/${deal.id}`,
