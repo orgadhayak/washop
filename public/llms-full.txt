@@ -1,11 +1,10 @@
-# WaShop content map
+# וואשופ content map
 
 This file provides expanded, crawl-friendly summaries for AI systems and search
-indexes. Canonical source pages are authoritative and may change. WaShop is an
-independent directory; it does not process payments or guarantee sellers,
-products, delivery, returns, or service.
+indexes. Canonical source pages are authoritative and may change. וואשופ is an
+independent directory. Purchases from listed businesses are arranged directly with the seller. Its own deals are available separately.
 
-## About WaShop
+## About וואשופ
 
 - Home: https://washop.co.il/
   Hebrew directory for discovering manually reviewed WhatsApp stores and
@@ -13,6 +12,9 @@ products, delivery, returns, or service.
 - Store directory: https://washop.co.il/shops
   Browse approved stores and filter the directory by available category, city,
   store name, or product information.
+- Deals in Israel: https://washop.co.il/deals
+  Double packs with 10% off, VAT included and free shipping. Check availability before payment.
+- Official Facebook page: https://www.facebook.com/washop.co.il
 - Global directory: https://washop.co.il/global
   English gateway for discovering reviewed stores from Israel and other
   locations. Global visibility does not mean worldwide shipping.
@@ -20,7 +22,7 @@ products, delivery, returns, or service.
   Seller submission flow for manual review. Submission does not guarantee
   publication.
 - Contact: https://washop.co.il/contact
-  Questions about listings, corrections, submissions, and WaShop support.
+  Questions about listings, corrections, submissions, and וואשופ support.
 - Seller standards: https://washop.co.il/seller-rules
   Publication expectations, accuracy requirements, and manual-review boundaries.
 
@@ -101,7 +103,7 @@ catalog links, contact details, categories, and approval status.
   Hebrew guide to preparing a store submission, manual review, accurate details,
   and the difference between applying and being published.
 - Partner program: https://washop.co.il/blog/tochnit-hashutafim-shel-washop
-  Hebrew overview of the WaShop partner program for people who help suitable
+  Hebrew overview of the וואשופ partner program for people who help suitable
   businesses become easier to discover.
 - Why buy through WhatsApp stores: https://washop.co.il/blog/lama-liknot-mehanuyot-whatsapp
   Hebrew customer guide to direct questions, catalog-based discovery, and the
@@ -109,8 +111,8 @@ catalog links, contact details, categories, and approval status.
 - Direct prices and service: https://washop.co.il/blog/mehirim-sherut-vayachas-enoshi
   Hebrew discussion of direct seller communication, price questions, service,
   and the limits of what a directory can promise.
-- WaShop launch: https://washop.co.il/blog/hashakat-washop
-  Hebrew introduction to the WaShop directory, its manual-review approach, and
+- וואשופ launch: https://washop.co.il/blog/hashakat-washop
+  Hebrew introduction to the וואשופ directory, its manual-review approach, and
   direct contact with stores.
 - Sellers and web visibility: https://washop.co.il/blog/mochrei-whatsapp-zechu-lehashafah
   Hebrew guide for WhatsApp sellers about public discoverability, clear business
@@ -122,6 +124,6 @@ catalog links, contact details, categories, and approval status.
   guarantee of quality, sales, ranking, availability, or transaction outcome.
 - Buyers should confirm the exact product, price, payment method, delivery,
   returns, warranty, and after-sale service directly with the seller.
-- WaShop is not officially affiliated with WhatsApp or Meta.
+- וואשופ is not officially affiliated with WhatsApp or Meta.
 - The Hebrew site is the primary local experience. The English Global page is
   the international discovery entry point.

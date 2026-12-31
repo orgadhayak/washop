@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { FacebookLink } from "@/components/FacebookLink";
 import { HomeLogoLink } from "@/components/HomeLogoLink";
 import { createChatUrl } from "@/lib/whatsapp";
 import { dealPhone, siteConfig } from "@/lib/site";
@@ -39,12 +40,12 @@ export function Footer({ activeCategories }: FooterProps) {
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
           <div className="space-y-4">
             <HomeLogoLink
-              aria-label="washop.co.il"
+              aria-label={siteConfig.name}
               className="inline-flex w-fit items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:gap-4"
             >
               <Image
                 src="/brand/washop-footer-mascot.png"
-                alt="WaShop"
+                alt={siteConfig.name}
                 width={224}
                 height={224}
                 className="size-36 shrink-0 object-contain sm:size-44 lg:size-48"
@@ -62,11 +63,11 @@ export function Footer({ activeCategories }: FooterProps) {
               </span>
             </HomeLogoLink>
             <p className="max-w-md text-sm leading-7 text-zinc-600">
-              WaShop helps customers discover carefully reviewed stores, open
+              וואשופ helps customers discover carefully reviewed stores, open
               catalogs and connect directly with sellers by chat.
             </p>
             <p className="text-xs leading-6 text-zinc-500">
-              WaShop is an independent service and is not affiliated with
+              וואשופ is an independent service and is not affiliated with
               WhatsApp or Meta.
             </p>
           </div>
@@ -84,7 +85,7 @@ export function Footer({ activeCategories }: FooterProps) {
                 href="/blog/washop-global-whatsapp-store-directory"
                 className="transition hover:text-emerald-700"
               >
-                WaShop Global article
+                וואשופ Global article
               </Link>
               <Link
                 href="/blog/whatsapp-store-discovery-index-for-quality-sellers"
@@ -101,24 +102,25 @@ export function Footer({ activeCategories }: FooterProps) {
           <div>
             <h2 className="text-sm font-black text-zinc-950">Contact</h2>
             <div className="mt-3 space-y-3 text-sm text-zinc-600">
+              <FacebookLink english />
               <a
                 href={createChatUrl(
                   siteConfig.whatsappIntlPhone,
-                  "Hello, I reached WaShop Global and would like more details.",
+                  "Hello, I reached וואשופ Global and would like more details.",
                 )}
                 className="flex items-center gap-2 transition hover:text-emerald-700"
                 target="_blank"
                 rel="noreferrer"
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
-                Message WaShop
+                Message וואשופ
               </a>
               <a
                 href={`mailto:${siteConfig.supportEmail}`}
                 className="flex items-center gap-2 transition hover:text-emerald-700"
               >
                 <Mail className="size-4" aria-hidden="true" />
-                Email WaShop
+                Email וואשופ
               </a>
             </div>
           </div>
@@ -179,6 +181,7 @@ export function Footer({ activeCategories }: FooterProps) {
         <div>
           <h2 className="text-sm font-black text-zinc-950">קשר מהיר</h2>
           <div className="mt-3 space-y-3 text-sm text-zinc-600">
+            <FacebookLink />
             <a
               href={createChatUrl(
                 isDeal ? dealPhone : siteConfig.whatsappIntlPhone,

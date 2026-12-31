@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BadgeCheck,
+  Globe2,
   Handshake,
   MessageCircle,
   Search,
@@ -13,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { CategoryGrid } from "@/components/CategoryGrid";
+import { FacebookLink } from "@/components/FacebookLink";
 import { DealCatalog } from "@/components/DealCatalog";
 import { HeroVisual } from "@/components/HeroVisual";
 import { HomeStoresMomentum } from "@/components/HomeStoresMomentum";
@@ -25,11 +27,11 @@ import { approvedShops, featuredShops } from "@/data/shops";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
+const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ על מארזים כפולים. 10% הנחה, מחיר סופי כולל מע״מ ומשלוח חינם. עקבו אחרי וואשופ בפייסבוק.";
+
 export const metadata: Metadata = {
-  title: {
-    absolute: "וואשופ – אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל",
-  },
-  description: "גלו חנויות ועסקים ישראליים בוואטסאפ ואת הדילים של וואשופ. שני מארזים מאותו מוצר ב־10% הנחה, משלוח חינם ותשלום ב־bit או PayBox.",
+  title: { absolute: siteConfig.title },
+  description,
   alternates: {
     canonical: "/",
     languages: {
@@ -39,15 +41,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "וואשופ – אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל",
-    description: siteConfig.description,
+    title: siteConfig.title,
+    siteName: siteConfig.name,
+    images: [{ url: siteConfig.ogImage, alt: siteConfig.title }],
+    description,
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "וואשופ – אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל",
-    description: siteConfig.description,
+    title: siteConfig.title,
+    images: [siteConfig.ogImage],
+    description,
   },
 };
 
@@ -74,10 +79,10 @@ export default function Home() {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: siteConfig.name,
-      alternateName: ["וואשופ", "WaShop", "washop.co.il"],
+      alternateName: "וואשופ ישראל",
       url: siteConfig.domain,
       inLanguage: "he-IL",
-      description: siteConfig.description,
+      description,
       potentialAction: {
         "@type": "SearchAction",
         target: {
@@ -90,8 +95,8 @@ export default function Home() {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: siteConfig.shortName,
-      alternateName: ["WaShop", "washop.co.il"],
+      name: siteConfig.name,
+      sameAs: [siteConfig.facebook],
       url: siteConfig.domain,
       email: siteConfig.supportEmail,
       contactPoint: {
@@ -139,10 +144,10 @@ export default function Home() {
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-tight text-zinc-950 sm:text-6xl">
               וואשופ ישראל <span className="deal-headline">דילים לפנים!</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-xl font-bold leading-8 text-zinc-800 sm:text-2xl">
-              אנחנו מחפשים לכם את הדילים הכי טובים במדינה. אתם בוחרים, אנחנו שולחים!
+            <p className="mt-4 max-w-2xl text-balance text-xl font-bold leading-8 text-zinc-800 sm:text-2xl">
+              כל חנויות הוואטסאפ הכי טובות בישראל ודילים עם משלוח חינם.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
               <span className="promo-sticker hot">דיל חם · מארז כפול</span>
               <span className="promo-sticker discount">10% הנחה</span>
               <span className="promo-sticker shipping">משלוח חינם</span>
@@ -150,10 +155,11 @@ export default function Home() {
             <p className="mt-5 text-lg font-bold text-zinc-800">
               מחיר סופי כולל מע״מ. בוחרים דיל, בודקים מלאי ומשלמים ב־bit או PayBox.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="hero-actions mt-7 flex flex-wrap gap-3">
               <Link href="#deals" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-950 px-6 font-black text-white hover:bg-emerald-800">
                 <Tags className="size-5" aria-hidden="true" /> לדילים של וואשופ
               </Link>
+              <FacebookLink />
               <TrackedActionLink
                 href="/add-store"
                 eventName="seller_cta_click"
@@ -173,9 +179,10 @@ export default function Home() {
                 href="/global"
                 eventName="language_or_global_switch"
                 eventProperties={{ destination: "global", source: "homepage_hero", locale: "he" }}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white px-6 text-base font-black text-zinc-800 transition hover:bg-emerald-50 hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+                className="global-link inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-black"
               >
-                Global · English
+                <Globe2 aria-hidden="true" className="size-5 text-violet-800" />
+                <span dir="ltr" lang="en">Global · English</span>
               </TrackedActionLink>
             </div>
             <p className="mt-5 text-base font-bold text-zinc-700">
@@ -334,7 +341,7 @@ export default function Home() {
               נרשמים בישראל. נחשפים גם לעולם.
             </h2>
             <p className="mt-3 text-base font-bold leading-8 text-zinc-700">
-              חנות שאושרה לוואשופ יכולה להופיע גם ב־WaShop Global ולהיחשף
+              חנות שאושרה לוואשופ יכולה להופיע גם בעמוד הגלובלי ולהיחשף
               ללקוחות מחוץ לישראל. אין בכך הבטחה לפניות, למכירות או למשלוח
               בינלאומי. זמינות, יעדי משלוח, תשלום והחזרות מסוכמים ישירות בין
               המוכר ללקוח.
@@ -470,7 +477,7 @@ export default function Home() {
               </h2>
               <p className="mt-4 max-w-3xl text-lg leading-9 text-emerald-50">
                 שלחו פרטים, ואנחנו נבדוק אם היא מתאימה. חנות שאושרה יכולה לקבל
-                חשיפה גם ב־WaShop Global, בלי הבטחה לפניות, מכירות או משלוח
+                חשיפה גם בעמוד הגלובלי של וואשופ, בלי הבטחה לפניות, מכירות או משלוח
                 בינלאומי.
               </p>
             </div>

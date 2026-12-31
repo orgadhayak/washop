@@ -25,7 +25,7 @@ type GlobalStoreSubmission = {
 };
 
 const successMessage =
-  "Thanks. Your WaShop Global submission was sent and is waiting for manual review.";
+  "Thanks. Your וואשופ Global submission was sent and is waiting for manual review.";
 
 function asText(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
@@ -94,7 +94,7 @@ function validateSubmission(payload: GlobalStoreSubmission) {
   ) {
     return {
       error:
-        "Please confirm the accuracy, manual review and WaShop placement statements.",
+        "Please confirm the accuracy, manual review and וואשופ placement statements.",
     };
   }
 
@@ -142,7 +142,7 @@ function createEmailBody(data: NonNullable<ReturnType<typeof validateSubmission>
 
   return {
     text,
-    html: `<div dir="ltr" style="font-family:Arial,sans-serif;line-height:1.7;color:#18181b"><h1>WaShop Global store submission</h1><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">${htmlRows}</table></div>`,
+    html: `<div dir="ltr" style="font-family:Arial,sans-serif;line-height:1.7;color:#18181b"><h1>וואשופ Global store submission</h1><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">${htmlRows}</table></div>`,
   };
 }
 
@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
 
   try {
     await sendSiteEmail({
-      subject: `[WaShop Global] New store submission - ${validated.data.storeName}`,
+      subject: `[וואשופ Global] New store submission - ${validated.data.storeName}`,
       text: body.text,
       html: body.html,
       replyTo: validated.data.contactEmail,

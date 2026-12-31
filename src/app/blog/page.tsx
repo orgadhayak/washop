@@ -8,7 +8,7 @@ import { absoluteUrl } from "@/lib/utils";
 export const metadata: Metadata = {
   title: { absolute: "מדריכים לחנויות וואטסאפ ולעסקים בוואשופ" },
   description: "מדריכים מעשיים על חנויות וואטסאפ, שירות לקוחות, קטלוגים וקשר ישיר בין עסקים ללקוחות.",
-  openGraph: { title: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ", description: "מדריכים מעשיים לבעלי עסקים: שיווק בוואטסאפ, שירות לקוחות, קטלוג ומלאי, והגשת עסק לבדיקה בוואשופ.", url: "/blog", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ" }] },
+  openGraph: { siteName: siteConfig.name, title: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ", description: "מדריכים מעשיים לבעלי עסקים: שיווק בוואטסאפ, שירות לקוחות, קטלוג ומלאי, והגשת עסק לבדיקה בוואשופ.", url: "/blog", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ" }] },
   twitter: { card: "summary_large_image", title: "מדריכים לשיווק, ניהול והצטרפות עסקים לוואשופ", description: "מדריכים מעשיים לבעלי עסקים: שיווק בוואטסאפ, שירות לקוחות, קטלוג ומלאי, והגשת עסק לבדיקה בוואשופ.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/blog",

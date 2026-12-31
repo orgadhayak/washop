@@ -33,6 +33,7 @@ export async function generateMetadata({
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
+      siteName: siteConfig.name,
       title: post.metaTitle ?? post.title,
       description: post.metaDescription ?? post.excerpt,
       url: `/blog/${post.slug}`,
@@ -76,12 +77,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
       mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
       author: {
         "@type": "Organization",
-        name: siteConfig.shortName,
+        name: siteConfig.name,
         url: siteConfig.domain,
       },
       publisher: {
         "@type": "Organization",
-        name: siteConfig.shortName,
+        name: siteConfig.name,
         url: siteConfig.domain,
       },
     },
@@ -92,7 +93,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         {
           "@type": "ListItem",
           position: 1,
-          name: isEnglish ? "WaShop" : "וואשופ",
+          name: siteConfig.name,
           item: siteConfig.domain,
         },
         {

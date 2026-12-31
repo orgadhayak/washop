@@ -306,7 +306,7 @@ export function GlobalStoreDirectory() {
                   <a
                     href={createChatUrl(
                       shop.phone,
-                      "Hello, I found your store on WaShop Global and would like more details.",
+                      "Hello, I found your store on וואשופ Global and would like more details.",
                     )}
                     target="_blank"
                     rel="noreferrer"

@@ -286,6 +286,28 @@ header nav a[aria-current="page"] {
 }
 header nav a[href^="/deals"]:not([aria-current]) { color: var(--deal); }
 
+.global-link, header nav a[href="/global"] {
+  color: var(--foreground);
+  background: #ede8ff;
+  border: 1px solid #d4c6f8;
+}
+.global-link:hover, header nav a[href="/global"]:hover {
+  background: #e1d8ff;
+  color: #43258f;
+}
+.global-link:focus-visible { outline: 2px solid var(--deal); outline-offset: 2px; }
+.hero-actions > a { flex: 1 1 28%; padding-inline: .6rem; text-align: center; }
+.hero-actions > a:nth-child(-n+2) { flex-basis: 46%; }
+@media (max-width: 639px) {
+  .hero-actions > a { flex-basis: 45%; font-size: .9rem; }
+  .hero-actions > a:nth-child(-n+2) { flex-basis: 100%; }
+  .hero-actions > a[href="/shops"] { flex-basis: 100%; order: 1; }
+  .home-hero-shell .promo-sticker { font-size: .8rem; padding-inline: .45rem; }
+  header[lang="he"] nav a[href="/"] { order: -3; }
+  header[lang="he"] nav a[href="/deals"] { order: -2; }
+  header[lang="he"] nav a[href="/global"] { order: -1; }
+}
+
 main :is(a,button).bg-emerald-600, header a.bg-emerald-600,
 .home-hero-shell a[href="#deals"] {
   background: linear-gradient(120deg, var(--brand), #007a4f);

@@ -12,11 +12,11 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "אודות WaShop – אינדקס חנויות וואטסאפ בישראל",
+    absolute: "אודות וואשופ – אינדקס חנויות וואטסאפ בישראל",
   },
   description:
-    "WaShop הוא אינדקס ישראלי לחנויות ולעסקים שפועלים דרך וואטסאפ, עם בדיקה ידנית ופנייה ישירה בין הלקוח למוכר.",
-  openGraph: { title: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ", description: "הכירו את מיזם וואשופ: ספרייה של חנויות ונותני שירות, בדיקה ידנית וקשר ישיר. כך בעלי עסקים יכולים לקחת חלק.", url: "/about", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ" }] },
+    "וואשופ הוא אינדקס ישראלי לחנויות ולעסקים שפועלים דרך וואטסאפ, עם בדיקה ידנית ופנייה ישירה בין הלקוח למוכר.",
+  openGraph: { siteName: siteConfig.name, title: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ", description: "הכירו את מיזם וואשופ: ספרייה של חנויות ונותני שירות, בדיקה ידנית וקשר ישיר. כך בעלי עסקים יכולים לקחת חלק.", url: "/about", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ" }] },
   twitter: { card: "summary_large_image", title: "אודות וואשופ — מיזם לגילוי עסקים בוואטסאפ", description: "הכירו את מיזם וואשופ: ספרייה של חנויות ונותני שירות, בדיקה ידנית וקשר ישיר. כך בעלי עסקים יכולים לקחת חלק.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/about",

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/add-store",
   },
-  openGraph: {
+  openGraph: { siteName: siteConfig.name,
     title: "הצטרפות עסקים למיזם וואשופ",
     description: "מוכרים מוצרים או נותנים שירות דרך וואטסאפ? הגישו את העסק לבדיקה ידנית. אפשר להתחיל במייל, גם בלי אתר או קטלוג מוכן.",
     url: "/add-store",
@@ -53,7 +53,7 @@ const faqItems = [
   {
     question: "האם חנות מאושרת יכולה להופיע גם בוואשופ גלובל?",
     answer:
-      "ייתכן. חנות שאושרה יכולה להיבחן גם לעמוד WaShop Global, אך הדבר אינו מובטח ואינו מבטיח פניות, מכירות או משלוח בינלאומי.",
+      "ייתכן. חנות שאושרה יכולה להיבחן גם לעמוד הגלובלי של וואשופ, אך הדבר אינו מובטח ואינו מבטיח פניות, מכירות או משלוח בינלאומי.",
   },
 ];
 
@@ -91,7 +91,7 @@ export default function AddStorePage() {
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <SubmitStoreForm />
-          <Link href="/global#apply" lang="en" dir="ltr" className="mt-3 inline-block text-sm font-bold text-emerald-800 underline underline-offset-4">Apply to WaShop Global in English</Link>
+          <Link href="/global#apply" lang="en" dir="ltr" className="mt-3 inline-block text-sm font-bold text-emerald-800 underline underline-offset-4">Apply in English</Link>
         </div>
 
         <div className="space-y-3 lg:col-start-1 lg:row-start-2">
@@ -123,9 +123,9 @@ export default function AddStorePage() {
             </div>
             <div className="rounded-lg border border-emerald-200 bg-white p-4 text-sm leading-7 text-zinc-700">
               <div className="mb-2 font-black text-zinc-950">
-                חשיפה גם ב־WaShop Global
+                חשיפה גם בעמוד הגלובלי של וואשופ
               </div>
-              חנות שאושרה ל־WaShop יכולה להופיע גם בעמוד הגלובלי באנגלית. אין
+              חנות שאושרה לוואשופ יכולה להופיע גם בעמוד הגלובלי באנגלית. אין
               בכך הבטחה לפניות, מכירות או משלוח בינלאומי. זמינות, יעדי משלוח,
               תשלום והחזרות מסוכמים ישירות בין המוכר ללקוח.
             </div>

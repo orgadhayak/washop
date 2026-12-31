@@ -1,7 +1,7 @@
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/site";
 
-const defaultFromEmail = "WaShop <onboarding@resend.dev>";
+const defaultFromEmail = "וואשופ <onboarding@resend.dev>";
 
 export class EmailConfigurationError extends Error {
   userMessage = "שליחת הטופס לא זמינה כרגע. חסר מפתח שליחת מייל בשרת.";

@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { dealStory } from "@/lib/dealImages";
 import { notFound } from "next/navigation";
+import { FacebookLink } from "@/components/FacebookLink";
+import { siteConfig } from "@/lib/site";
 import { DealCheckout } from "@/components/DealCheckout";
 import { canOrderDirectly, deals, getOffer } from "@/lib/deals";
 
@@ -26,7 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${offer.title} | דיל זוגי בוואשופ`;
   const description = `שני מארזים של ${deal.name}, ${offer.quantity} בסך הכול. 10% הנחה ומשלוח חינם. בדקו מחיר סופי כולל מע״מ ומלאי עדכני. ${canOrderDirectly(deal) ? "תשלום ב־bit או PayBox." : "לבדיקת זמינות בוואטסאפ."}`;
   const url = `/deals/${deal.id}`;
-  return { title: { absolute: title }, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website", images: story.src ? [{ url: story.src, alt: story.alt }] : [] } };
+  const images = story.src ? [{ url: story.src, alt: story.alt }] : [siteConfig.ogImage];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: siteConfig.name, type: "website", images },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
 }
 
 export default async function DealPage({ params }: Props) {
@@ -69,6 +78,10 @@ export default async function DealPage({ params }: Props) {
           </p>
         </article>
         <DealCheckout key={deal.id} deal={deal} />
+      </div>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <span className="font-bold">לעוד דילים ועדכונים</span>
+        <FacebookLink />
       </div>
       <h2 className="mt-10 text-xl font-black">עוד דילים בקטגוריית {deal.category}</h2>
       <ul className="mt-3 grid gap-3 md:grid-cols-3">

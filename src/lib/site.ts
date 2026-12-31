@@ -1,8 +1,8 @@
 export const dealPhone = "0548180200";
 
 export const siteConfig = {
-  name: "washop.co.il",
-  shortName: "וואשופ",
+  name: "וואשופ",
+  facebook: "https://www.facebook.com/washop.co.il",
   domain: "https://washop.co.il",
   brandLogo: "/brand/washop-mascot.png",
   brandIcon: "/brand/icon-512.png",
@@ -12,10 +12,9 @@ export const siteConfig = {
   brandSymbol: "/brand/washop-mascot.png",
   appleTouchIcon: "/brand/apple-touch-icon.png",
   ogImage: "https://washop.co.il/brand/washop-og-v3.png",
-  title: "וואשופ – אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל",
+  title: "וואשופ - כל חנויות הוואטסאפ הכי טובות בישראל | דילים ומשלוח חינם",
   description:
     "גלו חנויות ועסקים ישראליים שנבדקו ידנית, כולל חנויות וירטואליות, חנויות מקוונות וקטלוגים בוואטסאפ. חפשו לפי קטגוריה, עיר או מוצר ופנו ישירות לבית העסק.",
-  hebrewPositioning: "כל חנויות הוואטסאפ הכי טובות בישראל",
   trustLine: "אמינות • איכות • שירות • נוחות",
   supportEmail: "hello@navines.com",
   whatsappIntlPhone: "972507808351",

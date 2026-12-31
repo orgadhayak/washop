@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { deals, getOffer, type Deal } from "@/lib/deals";
+import { FacebookLink } from "@/components/FacebookLink";
 import { PaymentMarks } from "@/components/PaymentMarks";
 import { DealPrice } from "@/components/DealPrice";
 import { DealBoard } from "@/components/DealBoard";
@@ -158,12 +159,15 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
           <div className="flex items-center gap-3">
             <Image src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
             <div>
-              <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">הדילים של וואשופ</Heading>
+              <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">הדילים של וואשופ בישראל</Heading>
               <p className="mt-2 text-lg font-bold text-zinc-800">שני מארזים, 10% הנחה ומשלוח חינם. בבית או בעבודה, אנחנו מגיעים אליכם!</p>
               <p className="mt-1 text-base font-bold text-emerald-800">כל המחירים כוללים מע״מ. בוחרים, מעבירים ושולחים אישור בוואטסאפ.</p>
             </div>
           </div>
-          <PaymentMarks />
+          <div className="flex flex-wrap items-center gap-3">
+            <PaymentMarks />
+            {full && <FacebookLink />}
+          </div>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_16rem]">
           <label className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4">

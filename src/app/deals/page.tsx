@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DealCatalog } from "@/components/DealCatalog";
+import { siteConfig } from "@/lib/site";
 import { deals, getOffer } from "@/lib/deals";
 
+const title = "דילים בישראל על מארזים כפולים | וואשופ";
+const description = "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שני מארזים ב־10% הנחה, מחיר סופי כולל מע״מ ומשלוח חינם. בדקו מלאי ושלמו ב־bit או PayBox.";
+
 export const metadata: Metadata = {
-  title: "דילים על מארזים כפולים | וואשופ ישראל",
-  description: "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שני מארזים ב־10% הנחה, מחיר סופי כולל מע״מ ומשלוח חינם. בדקו מלאי ושלמו ב־bit או PayBox.",
+  title: { absolute: title },
+  description,
+  openGraph: { title, description, siteName: siteConfig.name, url: "/deals", images: [siteConfig.ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [siteConfig.ogImage] },
   alternates: { canonical: "/deals" },
 };
 

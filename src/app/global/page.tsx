@@ -16,9 +16,9 @@ import { approvedGlobalShops } from "@/data/shops";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
-const globalTitle = "WhatsApp Store Directory: Reviewed Stores by Chat | WaShop Global";
+const globalTitle = "WhatsApp Store Directory: Reviewed Stores by Chat | וואשופ Global";
 const globalDescription =
-  "Find reviewed WhatsApp stores by category and location. Business owners can apply to list their store in WaShop Global and receive inquiries directly on WhatsApp.";
+  "Find reviewed WhatsApp stores by category and location. Business owners can apply to list their store in וואשופ Global and receive inquiries directly on WhatsApp.";
 
 export const metadata: Metadata = {
   title: { absolute: globalTitle },
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    siteName: siteConfig.name,
     title: globalTitle,
     description: globalDescription,
     url: "/global",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "WaShop Global",
+        alt: "וואשופ Global",
       },
     ],
   },
@@ -75,15 +76,15 @@ const howItWorks = [
 const sellerBenefits = [
   "A clean English gateway for discovery beyond the Hebrew site.",
   "Visibility for real stores that are reviewed manually before publication.",
-  "Direct customer conversations without WaShop becoming a checkout middleman.",
+  "Direct customer conversations without וואשופ becoming a checkout middleman.",
   "A practical application flow for Israeli and international sellers.",
 ];
 
 const faqItems = [
   {
-    question: "How do I submit my business to WaShop?",
+    question: "How do I submit my business to וואשופ?",
     answer:
-      "Use the seller application on this page. Provide your store name, country, WhatsApp number, a short description and contact details, then confirm the review conditions. WaShop reviews submissions manually before deciding whether to publish a listing.",
+      "Use the seller application on this page. Provide your store name, country, WhatsApp number, a short description and contact details, then confirm the review conditions. וואשופ reviews submissions manually before deciding whether to publish a listing.",
   },
   {
     question: "Do I need a website or WhatsApp catalog to apply?",
@@ -91,9 +92,9 @@ const faqItems = [
       "A website and WhatsApp catalog link are optional in the application. You do need a WhatsApp number and a clear description of your business. Add catalog or website links if you have them to help us review your submission.",
   },
   {
-    question: "Is WaShop a marketplace?",
+    question: "Is וואשופ a marketplace?",
     answer:
-      "No. WaShop is a directory and discovery platform. We help customers discover stores and contact sellers directly.",
+      "No. וואשופ is a directory and discovery platform. We help customers discover stores and contact sellers directly.",
   },
   {
     question: "Does every store ship worldwide?",
@@ -101,14 +102,14 @@ const faqItems = [
       "No. Global visibility does not mean worldwide shipping. Buyers must confirm delivery destinations directly with the seller.",
   },
   {
-    question: "Does WaShop process payments?",
+    question: "Does וואשופ process payments?",
     answer:
       "No. Product availability, payment, delivery, returns and customer service are agreed directly between the buyer and seller.",
   },
   {
     question: "Can any store join?",
     answer:
-      "No. Submission does not guarantee approval. WaShop reviews stores manually and may decline or remove stores that do not fit the standard.",
+      "No. Submission does not guarantee approval. וואשופ reviews stores manually and may decline or remove stores that do not fit the standard.",
   },
   {
     question: "How do I find a WhatsApp catalog for a store?",
@@ -128,7 +129,7 @@ export default function GlobalPage() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "WaShop Global",
+      name: "וואשופ Global",
       url: absoluteUrl("/global"),
       inLanguage: "en",
       description: globalDescription,
@@ -143,7 +144,7 @@ export default function GlobalPage() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       "@id": globalStoreListId,
-      name: "WaShop Global approved stores",
+      name: "וואשופ Global approved stores",
       itemListElement: approvedGlobalShops.map((shop, index) => ({
         "@type": "ListItem",
         position: index + 1,
@@ -158,7 +159,7 @@ export default function GlobalPage() {
         {
           "@type": "ListItem",
           position: 1,
-          name: "WaShop",
+          name: "וואשופ",
           item: siteConfig.domain,
         },
         {
@@ -203,14 +204,15 @@ export default function GlobalPage() {
               Israel · עברית
             </TrackedActionLink>
             <p className="mt-6 text-sm font-black text-emerald-700">
-              WaShop Global
+              <Globe2 className="me-2 inline size-5" aria-hidden="true" />
+              <span lang="he" dir="rtl">וואשופ</span> Global
             </p>
             <h1 className="mt-2 max-w-3xl text-4xl font-black leading-tight text-zinc-950 sm:text-6xl">
               Discover reviewed WhatsApp stores and shop by chat
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-9 text-zinc-600 sm:text-xl">
               Browse independent WhatsApp stores by category and location, open
-              their catalogs and connect directly with the seller. WaShop helps
+              their catalogs and connect directly with the seller. וואשופ helps
               customers discover stores from Israel and around the world without
               adding a marketplace middleman.
             </p>
@@ -251,7 +253,7 @@ export default function GlobalPage() {
               <ShieldCheck className="size-8 text-emerald-100" aria-hidden="true" />
               <h2 className="mt-4 text-2xl font-black">We’re here to stay</h2>
               <p className="mt-4 text-base leading-8 text-emerald-50">
-                We are building WaShop for the long term. We do not rush to fill
+                We are building וואשופ for the long term. We do not rush to fill
                 the directory. Every seller is reviewed carefully so customers can
                 discover better stores with greater confidence.
               </p>
@@ -294,7 +296,7 @@ export default function GlobalPage() {
             <div className="rounded-xl border border-emerald-200 bg-white p-6">
               <h3 className="text-xl font-black">A message you can adapt</h3>
               <blockquote className="mt-3 border-l-4 border-emerald-300 pl-4 leading-8 text-zinc-700">
-                Hello, I found your store on WaShop. I am interested in [item or
+                Hello, I found your store on וואשופ. I am interested in [item or
                 service] in [size, option or quantity]. Is it available? Can you
                 confirm the total price, delivery to [city and country], expected
                 timing and how to place the order? Can we communicate in English?
@@ -344,7 +346,7 @@ export default function GlobalPage() {
               Manual review and trust
             </h2>
             <p className="mt-4 text-base leading-8 text-zinc-600">
-              WaShop is independent and is not officially affiliated with
+              וואשופ is independent and is not officially affiliated with
               WhatsApp or Meta. We review stores before publication, but we do
               not guarantee a transaction outcome, product quality, delivery or
               service. Buyers must confirm details directly with sellers.
@@ -371,18 +373,18 @@ export default function GlobalPage() {
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
           <div>
-            <p className="text-sm font-black text-emerald-700">Join WaShop</p>
+            <p className="text-sm font-black text-emerald-700">Join וואשופ</p>
             <h2 className="mt-2 text-3xl font-black leading-tight text-zinc-950">
               Submit your business for review
             </h2>
             <p className="mt-4 text-base leading-8 text-zinc-600">
               Tell us what your business offers, where it operates and how
               customers can reach you on WhatsApp. A catalog or website link is
-              optional. After you submit, the WaShop team reviews the details
+              optional. After you submit, the וואשופ team reviews the details
               before deciding whether to publish your listing.
             </p>
             <p className="mt-4 text-base leading-8 text-zinc-600">
-              Submission does not guarantee approval or placement. WaShop may
+              Submission does not guarantee approval or placement. וואשופ may
               approve, decline, edit or remove a listing at any time. Sellers
               must provide accurate information and make shipping, payment,
               returns and service terms clear to customers.
@@ -420,7 +422,7 @@ export default function GlobalPage() {
           </div>
           <div className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50 p-6">
             <h3 className="text-2xl font-black text-zinc-950">
-              Learn more about WaShop Global
+              Learn more about וואשופ Global
             </h3>
             <p className="mt-3 max-w-3xl leading-8 text-zinc-700">
               Explore how chat-based store discovery works and how suitable sellers
@@ -431,7 +433,7 @@ export default function GlobalPage() {
                 href="/blog/washop-global-whatsapp-store-directory"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-black text-white transition hover:bg-emerald-700"
               >
-                Read about WaShop Global
+                Read about וואשופ Global
               </Link>
               <Link
                 href="/blog/whatsapp-store-discovery-index-for-quality-sellers"

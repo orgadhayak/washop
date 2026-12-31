@@ -9,7 +9,7 @@ export function Logo() {
     <HomeLogoLink
       dir="ltr"
       className="brand-logo inline-flex items-center gap-2.5 text-lg font-black tracking-normal text-zinc-950 sm:gap-3 sm:text-2xl"
-      aria-label="washop.co.il"
+      aria-label={siteConfig.name}
     >
       <Image
         src={siteConfig.brandSymbol}

@@ -252,7 +252,7 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "י״ט באב תשפ״ו",
     gregorianDate: "2 באוגוסט 2026",
     ctaLabel: "על האינדקס שנבנה",
-    metaTitle: "אינדקס חנויות וואטסאפ ברשת למוכרים איכותיים | WaShop",
+    metaTitle: "אינדקס חנויות וואטסאפ ברשת למוכרים איכותיים | וואשופ",
     metaDescription:
       "איך אינדקס חנויות וואטסאפ יכול לעזור למוכרים איכותיים להתגלות ברחבי הרשת, לקבל פניות ישירות ולהופיע במקום מסודר לאחר בדיקה ידנית.",
     articleCtaTitle: "מוכרים דרך וואטסאפ ורוצים שיגלו אתכם?",
@@ -336,23 +336,23 @@ export const blogPosts: BlogPost[] = [
     slug: "whatsapp-store-discovery-index-for-quality-sellers",
     title: "From WhatsApp Stores to Web Discovery: Building an Index for Quality Sellers",
     excerpt:
-      "Many serious sellers run their business through WhatsApp but remain difficult to discover outside private links and existing customer circles. WaShop is building a reviewed directory that gives suitable stores a clearer place on the open web.",
+      "Many serious sellers run their business through WhatsApp but remain difficult to discover outside private links and existing customer circles. וואשופ is building a reviewed directory that gives suitable stores a clearer place on the open web.",
     publishedAt: "2026-08-02",
     hebrewDate: "August 2, 2026",
     gregorianDate: "",
     ctaLabel: "How the discovery index works",
     locale: "en",
     direction: "ltr",
-    metaTitle: "WhatsApp Store Discovery Index for Quality Sellers | WaShop",
+    metaTitle: "WhatsApp Store Discovery Index for Quality Sellers | וואשופ",
     metaDescription:
-      "Learn how WaShop is building a reviewed WhatsApp store directory that helps suitable sellers become easier to discover online and receive direct, relevant inquiries.",
+      "Learn how וואשופ is building a reviewed WhatsApp store directory that helps suitable sellers become easier to discover online and receive direct, relevant inquiries.",
     articleCtaTitle: "Run a serious store through WhatsApp?",
     articleCtaDescription:
-      "Submit your store for manual review. Suitable businesses may be added to WaShop's local or global discovery pages after approval.",
-    articleCtaLabel: "Apply through WaShop Global",
+      "Submit your store for manual review. Suitable businesses may be added to the וואשופ local or global discovery pages after approval.",
+    articleCtaLabel: "Apply through וואשופ Global",
     articleCtaHref: "/global#apply",
     relatedLinks: [
-      { label: "Explore WaShop Global", href: "/global" },
+      { label: "Explore וואשופ Global", href: "/global" },
       { label: "Browse approved stores", href: "/shops" },
       { label: "Read the seller rules", href: "/seller-rules" },
       {
@@ -363,7 +363,7 @@ export const blogPosts: BlogPost[] = [
     showTableOfContents: true,
     paragraphs: [
       "WhatsApp has become a practical storefront for many independent sellers. Products are presented in a catalog, questions are answered in chat, and customers can speak directly with the person behind the business. Yet a strong WhatsApp store can still be almost invisible to people who do not already have its link.",
-      "WaShop is building a discovery layer for those businesses. The idea is to give suitable stores a structured public page with a clear name, description, location, categories and direct catalog or chat links. That page can be understood, shared and discovered across the web more easily than an isolated WhatsApp link.",
+      "וואשופ is building a discovery layer for those businesses. The idea is to give suitable stores a structured public page with a clear name, description, location, categories and direct catalog or chat links. That page can be understood, shared and discovered across the web more easily than an isolated WhatsApp link.",
       "This is not a promise of traffic, search rankings, leads or sales. It is an effort to create better discovery infrastructure, so a person searching for a product, service or local business has a clearer path to a relevant seller.",
     ],
     sections: [
@@ -371,7 +371,7 @@ export const blogPosts: BlogPost[] = [
         title: "Why good WhatsApp stores can be hard to discover",
         paragraphs: [
           "A WhatsApp catalog works well for people who already know the business, but the catalog link alone may provide little context about the seller, location, product range or service standards.",
-          "Without a structured public page, even a serious seller may depend almost entirely on referrals, groups, social posts or paid advertising. WaShop adds a stable discovery page that can support those channels rather than replace them.",
+          "Without a structured public page, even a serious seller may depend almost entirely on referrals, groups, social posts or paid advertising. וואשופ adds a stable discovery page that can support those channels rather than replace them.",
         ],
       },
       {
@@ -389,9 +389,9 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: "Why WaShop reviews stores manually",
+        title: "Why וואשופ reviews stores manually",
         paragraphs: [
-          "WaShop is not an open link dump. Every submission is reviewed, and applying does not guarantee publication. We look for legitimate businesses, legal products or services, active contact details and a level of clarity suitable for a public directory.",
+          "וואשופ is not an open link dump. Every submission is reviewed, and applying does not guarantee publication. We look for legitimate businesses, legal products or services, active contact details and a level of clarity suitable for a public directory.",
           "The directory is being built gradually because quality matters more than filling pages quickly. Manual review does not guarantee that every transaction will be perfect, but it creates a more deliberate standard for who can appear.",
         ],
       },
@@ -407,14 +407,14 @@ export const blogPosts: BlogPost[] = [
     ],
     faqs: [
       {
-        question: "Does a WaShop listing guarantee leads or sales?",
+        question: "Does a וואשופ listing guarantee leads or sales?",
         answer:
-          "No. WaShop provides discovery infrastructure and direct links, but it does not guarantee search rankings, traffic, inquiries or sales.",
+          "No. וואשופ provides discovery infrastructure and direct links, but it does not guarantee search rankings, traffic, inquiries or sales.",
       },
       {
         question: "Is every submitted store published?",
         answer:
-          "No. Submissions are reviewed manually, and WaShop may approve, reject, edit or remove a listing based on its rules and suitability for the directory.",
+          "No. Submissions are reviewed manually, and וואשופ may approve, reject, edit or remove a listing based on its rules and suitability for the directory.",
       },
       {
         question: "Does global visibility mean worldwide shipping?",
@@ -433,7 +433,7 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "כ״ט בתמוז תשפ״ו",
     gregorianDate: "14 ביולי 2026",
     ctaLabel: "מדריך לחנות וירטואלית",
-    metaTitle: "חנות מקוונת או וירטואלית בוואטסאפ: איך מתחילים? | WaShop",
+    metaTitle: "חנות מקוונת או וירטואלית בוואטסאפ: איך מתחילים? | וואשופ",
     metaDescription:
       "איך מתחילים חנות וירטואלית בעברית עם קטלוג וואטסאפ? רשימת הכנות, דוגמה לכרטיס מוצר ולסיכום הזמנה, ובחירה בין קטלוג לבין אתר חנות.",
     articleCtaTitle: "יש לכם חנות וואטסאפ פעילה?",
@@ -557,7 +557,7 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "כ״ט בתמוז תשפ״ו",
     gregorianDate: "14 ביולי 2026",
     ctaLabel: "מדריך שירות לקוחות",
-    metaTitle: "שירות לקוחות בוואטסאפ: ניהול פניות ודוגמאות מענה | WaShop",
+    metaTitle: "שירות לקוחות בוואטסאפ: ניהול פניות ודוגמאות מענה | וואשופ",
     metaDescription:
       "מדריך לשירות לקוחות בוואטסאפ לעסקים: חלוקת אחריות במוקד, מעקב אחרי פניות, דוגמאות לעדכון לקוח ובדיקת זמני מענה, לצד הקטלוג וההזמנות.",
     articleCtaTitle: "נותנים שירות דרך וואטסאפ? הגישו את העסק לוואשופ",
@@ -716,7 +716,7 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "כ״ט בתמוז תשפ״ו",
     gregorianDate: "14 ביולי 2026",
     ctaLabel: "מדריך סנכרון מלאי",
-    metaTitle: "סנכרון מלאי בין חנויות וערוצי מכירה – מדריך | WaShop",
+    metaTitle: "סנכרון מלאי בין חנויות וערוצי מכירה – מדריך | וואשופ",
     metaDescription:
       "מה חשוב לדעת על סנכרון בין חנויות: מק״טים אחידים, מלאי, מחירים, קטלוגים, הזמנות וההבדל בין עבודה ידנית לאוטומציה.",
     articleCtaTitle: "מוכרים בכמה ערוצים ורוצים להצטרף לוואשופ?",
@@ -908,9 +908,9 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "ט״ו בתמוז תשפ״ו",
     gregorianDate: "30 ביוני 2026",
     ctaLabel: "על תוכנית השותפים",
-    metaTitle: "תוכנית השותפים של WaShop לחנויות וואטסאפ",
+    metaTitle: "תוכנית השותפים של וואשופ לחנויות וואטסאפ",
     metaDescription:
-      "הכירו את תוכנית השותפים של WaShop ואת הדרך להפנות חנויות ישראליות מתאימות לבדיקה, בכפוף לכללי הפרסום והאישור.",
+      "הכירו את תוכנית השותפים של וואשופ ואת הדרך להפנות חנויות ישראליות מתאימות לבדיקה, בכפוף לכללי הפרסום והאישור.",
     articleCtaTitle: "רוצים להיות חלק מוואשופ?",
     articleCtaDescription:
       "השאירו לנו פרטים ונבדוק יחד אם יש דרך נכונה לשיתוף פעולה.",
@@ -965,46 +965,46 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "washop-global-whatsapp-store-directory",
-    title: "WaShop Global: A New Way to Discover Stores and Shop by Chat",
+    title: "וואשופ Global: A New Way to Discover Stores and Shop by Chat",
     excerpt:
-      "WaShop Global helps customers discover carefully reviewed WhatsApp stores, open their catalogs and connect directly with sellers without turning WaShop into a marketplace middleman.",
+      "וואשופ Global helps customers discover carefully reviewed WhatsApp stores, open their catalogs and connect directly with sellers without turning וואשופ into a marketplace middleman.",
     publishedAt: "2026-07-14",
     modifiedAt: "2026-09-02",
     hebrewDate: "July 14, 2026",
     gregorianDate: "",
-    ctaLabel: "Read about WaShop Global",
+    ctaLabel: "Read about וואשופ Global",
     locale: "en",
     direction: "ltr",
-    metaTitle: "WhatsApp Store Directory | Discover Stores by Chat | WaShop Global",
+    metaTitle: "WhatsApp Store Directory | Discover Stores by Chat | וואשופ Global",
     metaDescription:
-      "Discover reviewed WhatsApp stores by category and location, open catalogs and contact sellers directly. Learn what WaShop Global visibility means—and what it does not guarantee.",
-    articleCtaTitle: "Explore WaShop Global",
+      "Discover reviewed WhatsApp stores by category and location, open catalogs and contact sellers directly. Learn what וואשופ Global visibility means—and what it does not guarantee.",
+    articleCtaTitle: "Explore וואשופ Global",
     articleCtaDescription:
-      "Browse reviewed stores, learn how direct chat commerce works and apply if your store may fit WaShop.",
-    articleCtaLabel: "Go to WaShop Global",
+      "Browse reviewed stores, learn how direct chat commerce works and apply if your store may fit וואשופ.",
+    articleCtaLabel: "Go to וואשופ Global",
     articleCtaHref: "/global",
     relatedLinks: [
-      { label: "Open WaShop Global", href: "/global" },
+      { label: "Open וואשופ Global", href: "/global" },
       { label: "Browse the store directory", href: "/shops" },
       { label: "Read seller rules", href: "/seller-rules" },
       { label: "Apply through the Hebrew seller flow", href: "/add-store" },
     ],
     paragraphs: [
-      "WaShop Global is an English gateway to the same idea that powers the Israeli WaShop site: help people discover useful stores, open a catalog and talk directly with the seller. The goal is discovery and connection, not replacing the seller with a marketplace checkout.",
+      "וואשופ Global is an English gateway to the same idea that powers the Israeli וואשופ site: help people discover useful stores, open a catalog and talk directly with the seller. The goal is discovery and connection, not replacing the seller with a marketplace checkout.",
       "Direct chat-based commerce is useful because many buying decisions need a human answer before payment. Customers may want to ask about size, color, availability, delivery, customization, language support or timing. A WhatsApp catalog gives the customer a starting point, and the chat lets the seller respond in context.",
-      "WaShop does not publish every link it receives. Stores are reviewed manually before they appear, and approval is not guaranteed. We look for real businesses, clear catalogs, active contact details, legal products or services and a level of seriousness that makes the store suitable for public discovery.",
+      "וואשופ does not publish every link it receives. Stores are reviewed manually before they appear, and approval is not guaranteed. We look for real businesses, clear catalogs, active contact details, legal products or services and a level of seriousness that makes the store suitable for public discovery.",
       "For customers, the flow is simple. Browse the directory, filter by category or location, open a store card, then choose whether to view the catalog or start a chat. From that point, the conversation and any transaction happen directly between the buyer and the seller.",
-      "For Israeli sellers, WaShop Global can create an additional layer of visibility. A store approved for WaShop may also appear on the English gateway, where international customers can discover it. This is visibility, not a promise of traffic, sales or international delivery.",
+      "For Israeli sellers, וואשופ Global can create an additional layer of visibility. A store approved for וואשופ may also appear on the English gateway, where international customers can discover it. This is visibility, not a promise of traffic, sales or international delivery.",
       "That distinction matters. Global exposure does not mean that every seller ships worldwide. Product availability, delivery destinations, payment, returns, warranty and customer service must be confirmed directly with the seller before the buyer pays.",
       "Sellers from Israel and other countries can apply from the Global page. The application asks for practical information: store name, country, city or region, WhatsApp number, catalog link, categories, description, shipping coverage, languages and contact details. The review remains manual, and submission does not guarantee placement.",
-      "WaShop is independent and is not officially affiliated with WhatsApp or Meta. The platform is built as a directory and discovery layer for stores that use WhatsApp as a communication and catalog channel.",
+      "וואשופ is independent and is not officially affiliated with WhatsApp or Meta. The platform is built as a directory and discovery layer for stores that use WhatsApp as a communication and catalog channel.",
     ],
     sections: [
       {
         title: "What buyers should confirm before paying",
         paragraphs: [
           "Before paying any seller, buyers should confirm the exact product, price, payment method, delivery destination, delivery timing, return policy, warranty and who provides customer service after the purchase.",
-          "WaShop helps with discovery, but it does not process payments, hold funds, ship products or guarantee the outcome of a transaction. The buyer and seller are responsible for agreeing on the details directly.",
+          "וואשופ helps with discovery, but it does not process payments, hold funds, ship products or guarantee the outcome of a transaction. The buyer and seller are responsible for agreeing on the details directly.",
         ],
         ctaLabel: "Browse reviewed stores",
         ctaHref: "/global#stores",
@@ -1012,10 +1012,10 @@ export const blogPosts: BlogPost[] = [
       {
         title: "What sellers should know",
         paragraphs: [
-          "A good WaShop candidate is a real business with clear contact details, a useful catalog, legal products or services and a willingness to answer customers respectfully.",
+          "A good וואשופ candidate is a real business with clear contact details, a useful catalog, legal products or services and a willingness to answer customers respectfully.",
           "Global visibility can help more people discover a store, but it also requires clarity. Sellers should be honest about shipping coverage, supported languages, availability and service terms.",
         ],
-        ctaLabel: "Apply on WaShop Global",
+        ctaLabel: "Apply on וואשופ Global",
         ctaHref: "/global#apply",
       },
     ],
@@ -1051,7 +1051,7 @@ export const blogPosts: BlogPost[] = [
     hebrewDate: "ט״ו בתמוז תשפ״ו",
     gregorianDate: "30 ביוני 2026",
     ctaLabel: "כך מגישים חנות",
-    metaTitle: "פרסום חנות וואטסאפ – כך מגישים עסק ל-WaShop",
+    metaTitle: "פרסום חנות וואטסאפ – כך מגישים עסק לוואשופ",
     metaDescription:
       "מדריך להגשת חנות וואטסאפ לבדיקה בוואשופ: אילו פרטים כדאי להכין, כיצד מתבצע האישור ומה חשוב לדעת לפני הפרסום.",
     relatedLinks: [
@@ -1097,7 +1097,7 @@ export const blogPosts: BlogPost[] = [
     ctaLabel: "קראו על ההשקה",
     metaTitle: "וואשופ הושק – אינדקס חנויות וואטסאפ בישראל",
     metaDescription:
-      "הכירו את WaShop, אינדקס ישראלי לגילוי חנויות וקטלוגים בוואטסאפ שעוברים בדיקה ידנית, עם פנייה ישירה למוכר.",
+      "הכירו את וואשופ, אינדקס ישראלי לגילוי חנויות וקטלוגים בוואטסאפ שעוברים בדיקה ידנית, עם פנייה ישירה למוכר.",
     relatedLinks: [
       { label: "חנויות וואטסאפ בישראל", href: "/shops" },
       { label: "שליחת חנות וואטסאפ לבדיקה", href: "/add-store" },

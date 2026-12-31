@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: validated.error }, { status: 400 });
   }
 
-  const subject = `[WaShop] פנייה חדשה לתוכנית שותפים - ${validated.data.email}`;
+  const subject = `[וואשופ] פנייה חדשה לתוכנית שותפים - ${validated.data.email}`;
   const body = createEmailBody(validated.data);
 
   try {

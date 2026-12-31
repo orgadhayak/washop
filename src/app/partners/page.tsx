@@ -14,10 +14,10 @@ import {
 import { PartnersForm } from "@/components/PartnersForm";
 
 export const metadata: Metadata = {
-  title: "תוכנית שותפים של וואשופ",
+  title: { absolute: "תוכנית שותפים של וואשופ" },
   description:
     "רוצים לעזור לוואשופ לגדול? הצטרפו כשותפים לדרך וסייעו לנו לאתר חנויות וואטסאפ איכותיות בישראל, להכיר בעלי עסקים ולבנות יחד אינדקס אמין ושימושי יותר.",
-  openGraph: { title: "שותפים לצמיחה של וואשופ", description: "מכירים בעלי עסקים וקהילות? עזרו לבנות את ספריית וואשופ באמצעות חיבורים, ידע מקומי והיכרות עם המיזם.", url: "/partners", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "שותפים לצמיחה של וואשופ" }] },
+  openGraph: { siteName: siteConfig.name, title: "שותפים לצמיחה של וואשופ", description: "מכירים בעלי עסקים וקהילות? עזרו לבנות את ספריית וואשופ באמצעות חיבורים, ידע מקומי והיכרות עם המיזם.", url: "/partners", type: "website", locale: "he_IL", images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "שותפים לצמיחה של וואשופ" }] },
   twitter: { card: "summary_large_image", title: "שותפים לצמיחה של וואשופ", description: "מכירים בעלי עסקים וקהילות? עזרו לבנות את ספריית וואשופ באמצעות חיבורים, ידע מקומי והיכרות עם המיזם.", images: [siteConfig.ogImage] },
   alternates: {
     canonical: "/partners",

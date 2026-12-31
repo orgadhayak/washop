@@ -55,7 +55,8 @@ export function Header() {
               }}
               className="rounded-full px-2.5 py-2 transition hover:bg-emerald-50 hover:text-emerald-700"
             >
-              {item.label}
+              {item.href === "/global" && <Globe2 aria-hidden="true" className="me-1 inline size-4" />}
+              {item.href === "/global" ? <span lang="en" dir="ltr">{item.label}</span> : item.label}
             </Link>
           ))}
         </nav>
@@ -96,7 +97,8 @@ export function Header() {
             }}
             className="shrink-0 rounded-full px-3 py-2 transition hover:bg-emerald-50 hover:text-emerald-700"
           >
-            {item.label}
+            {item.href === "/global" && <Globe2 aria-hidden="true" className="me-1 inline size-4" />}
+            {item.href === "/global" ? <span lang="en" dir="ltr">{item.label}</span> : item.label}
           </Link>
         ))}
       </nav>

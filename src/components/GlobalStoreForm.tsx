@@ -43,7 +43,7 @@ const initialState: FormState = {
 };
 
 const successMessage =
-  "Thanks. Your WaShop Global submission was sent and is waiting for manual review.";
+  "Thanks. Your וואשופ Global submission was sent and is waiting for manual review.";
 
 export function GlobalStoreForm() {
   const [form, setForm] = useState(initialState);
@@ -206,12 +206,12 @@ export function GlobalStoreForm() {
       <Checkbox
         checked={form.confirmManualReview}
         onChange={(value) => updateField("confirmManualReview", value)}
-        label="I understand that WaShop reviews stores manually and approval is not guaranteed."
+        label="I understand that וואשופ reviews stores manually and approval is not guaranteed."
       />
       <Checkbox
         checked={form.confirmGlobalPlacement}
         onChange={(value) => updateField("confirmGlobalPlacement", value)}
-        label="I understand that an approved store may be shown on WaShop local and global pages."
+        label="I understand that an approved store may be shown on וואשופ local and global pages."
       />
 
       {message ? (

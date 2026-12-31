@@ -211,7 +211,9 @@ test("the site description covers the homepage online-store synonym", async () =
 test("the homepage title and primary heading match observed online-store intent", async () => {
   const home = await readFile("src/app/page.tsx", "utf8");
 
-  assert.match(home, /אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל/);
+  const site = await readFile("src/lib/site.ts", "utf8");
+  assert.match(site, /title: "וואשופ - כל חנויות הוואטסאפ הכי טובות בישראל \| דילים ומשלוח חינם"/);
+  assert.match(home, /absolute: siteConfig.title/);
   assert.match(home, /חנויות וירטואליות ועסקים בישראל/);
 });
 
@@ -219,7 +221,7 @@ test("the virtual-store guide owns the observed online-store intent", async () =
   const blog = await readFile("src/data/blog.ts", "utf8");
 
   assert.match(blog, /title: "איך פותחים חנות מקוונת או וירטואלית בוואטסאפ\?"/);
-  assert.match(blog, /metaTitle: "חנות מקוונת או וירטואלית בוואטסאפ: איך מתחילים\? \| WaShop"/);
+  assert.match(blog, /metaTitle: "חנות מקוונת או וירטואלית בוואטסאפ: איך מתחילים\? \| וואשופ"/);
 });
 
 test("the sitemap records editorial freshness for recently improved categories", async () => {

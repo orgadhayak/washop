@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
     alternates: {
       canonical: `/shop/${shop.slug}`,
     },
-    openGraph: {
+    openGraph: { siteName: siteConfig.name,
       title: shop.metaTitle ?? `${shop.name} חנות וואטסאפ ב${shop.city}`,
       description: shop.metaDescription ?? shop.description,
       url: `/shop/${shop.slug}`,

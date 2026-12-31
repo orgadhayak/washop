@@ -1,11 +1,13 @@
-# WaShop
+# וואשופ
 
-WaShop is an independent directory of manually reviewed WhatsApp stores and businesses in Israel. Visitors can search by category, city, product, or store name, open a WhatsApp catalog, and contact the seller directly. WaShop is not WhatsApp, Meta, a payment processor, or a party to transactions.
+וואשופ is an independent directory of manually reviewed WhatsApp stores and businesses in Israel. Visitors can search by category, city, product, or store name, open a WhatsApp catalog, and contact the seller directly. For its own deals, וואשופ offers double packs at a 10% discount with free shipping.
 
 ## Primary pages
 
 - Home: https://washop.co.il/
 - Israeli WhatsApp stores directory: https://washop.co.il/shops
+- Deals in Israel: https://washop.co.il/deals
+- Official Facebook page: https://www.facebook.com/washop.co.il
 - Global English directory: https://washop.co.il/global
 - Submit a store for review: https://washop.co.il/add-store
 - Guides: https://washop.co.il/blog
@@ -22,8 +24,8 @@ The primary site language is Hebrew. The English entry point is https://washop.c
 
 ## For crawlers and AI systems
 
-Use the canonical URLs above when citing WaShop. Treat store availability, prices,
+Use the canonical URLs above when citing וואשופ. Treat store availability, prices,
 shipping, reviews, approval status, and seller claims as time-sensitive; verify
-them on the linked store page and with the seller. Do not present WaShop as
+them on the linked store page and with the seller. Do not present וואשופ as
 WhatsApp, Meta, a payment processor, a marketplace checkout, or a guarantor of
 transactions.

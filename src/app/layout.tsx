@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
   title: {
     default: siteConfig.title,
-    template: "%s | washop.co.il",
+    template: "%s | וואשופ",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name}, ${siteConfig.hebrewPositioning}`,
+        alt: siteConfig.title,
       },
     ],
   },

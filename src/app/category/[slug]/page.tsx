@@ -568,7 +568,7 @@ export async function generateMetadata({
       approvedStoreCount > 0
         ? { index: true, follow: true }
         : { index: false, follow: true },
-    openGraph: {
+    openGraph: { siteName: siteConfig.name,
       title,
       description,
       url: `/category/${category.slug}`,

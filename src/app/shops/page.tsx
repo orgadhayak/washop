@@ -5,6 +5,7 @@ import { ShopsDirectory } from "@/components/ShopsDirectory";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
 import { approvedShops } from "@/data/shops";
 import { getActiveCategoriesWithCounts } from "@/lib/category-stats";
+import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
 export async function generateMetadata({ searchParams }: ShopsPageProps): Promise<Metadata> {
@@ -18,7 +19,7 @@ export async function generateMetadata({ searchParams }: ShopsPageProps): Promis
     description,
     alternates: { canonical: "/shops" },
     robots: hasFilter ? { index: false, follow: true } : { index: true, follow: true },
-    openGraph: { title, description, url: "/shops", type: "website" },
+    openGraph: { title, description, url: "/shops", type: "website", siteName: siteConfig.name, images: [siteConfig.ogImage] },
     twitter: { card: "summary_large_image", title, description },
   };
 }
@@ -202,7 +203,7 @@ export default async function ShopsPage({ searchParams }: ShopsPageProps) {
               </span>
               <div>
                 <h2 className="text-2xl font-black text-zinc-950">
-                  איך משתמשים ב־WaShop?
+                  איך משתמשים בוואשופ?
                 </h2>
                 <p className="mt-3 leading-8 text-zinc-700">
                   בוחרים חנות, פותחים את קטלוג הוואטסאפ או שולחים הודעה,
