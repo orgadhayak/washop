@@ -61,7 +61,7 @@ export default async function DealPage({ params }: Props) {
               <figcaption className="mt-2 text-xs text-zinc-600">
                 {deal.id === "96409" ? (
                   <>© Raimond Spekking · <a href="https://commons.wikimedia.org/wiki/File:Duracell_DL2032_Coin_cell-1231.jpg" className="underline">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline">CC BY-SA 4.0</a> · התמונה הוקטנה והומרה ל־WebP</>
-                ) : "תמונה להמחשה"}
+                ) : story.caption}
               </figcaption>
             </figure>
           )}
@@ -76,7 +76,7 @@ export default async function DealPage({ params }: Props) {
             {deal.id === "9106" && " בכל ערכה בקבוק אחד."}
           </p>
           <p className="mt-2 text-base font-bold">{offerText(deal)}</p>
-          <a href="#order" className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-[var(--brand)] px-3 font-bold text-foreground md:hidden">לבחירת כמות ומחיר סופי</a>
+          <a href="#order" className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-indigo-700 px-3 font-bold text-white md:hidden">לבחירת כמות ומחיר סופי</a>
         </article>
         <DealCheckout key={deal.id} deal={deal} />
       </div>

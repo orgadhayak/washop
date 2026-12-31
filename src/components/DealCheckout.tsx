@@ -68,7 +68,9 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           <h2 className="text-xl font-black">{minimum === maxPacks ? "דיל עשירייה" : `כמה ${unit} תרצו?`}</h2>
           <span className="promo-sticker discount">{offer.discount}% הנחה</span>
         </div>
-        <p className="mt-2 font-bold text-violet-800">{packs > minimum ? `קיבלתם ${offer.discount}% הנחה על כל הכמות!` : offerText(current)}</p>
+        <p className="mt-2 rounded-lg bg-amber-100 px-3 py-2 font-bold text-amber-950">
+          {packs > minimum ? `קיבלתם ${offer.discount}% הנחה על כל הכמות!` : offerText(current)}
+        </p>
         <div className="mt-2">
           <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={setPacks} />
           {deal.count > 1 && <p className="mt-2 text-center font-bold text-emerald-800" aria-live="polite">{offer.details} בסך הכול</p>}

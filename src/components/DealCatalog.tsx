@@ -73,6 +73,7 @@ function DealCard({ deal, quantities, select }: Selection & { deal: Deal }) {
   const { packs } = offer;
   const limit = quote?.available ? quote.stock : minimum;
   const unavailable = quote !== undefined && (!quote?.available || packs > limit);
+  const canIncrease = minimum < maxPacks && (!quote || limit > minimum);
   const url = `/deals/${deal.id}${packs > minimum ? `?packs=${packs}` : ""}`;
   const story = dealStory(deal);
   const Icon = icons[deal.category] ?? Package;
@@ -91,12 +92,22 @@ function DealCard({ deal, quantities, select }: Selection & { deal: Deal }) {
         {story.src ? (
           <>
             <Image src={story.src} alt={story.alt} width={160} height={120} sizes="120px" className="object-contain" />
-            <figcaption>{deal.id === "96409" ? "© Raimond Spekking · CC BY-SA 4.0" : "תמונה להמחשה"}</figcaption>
+            <figcaption>{deal.id === "96409" ? "© Raimond Spekking · CC BY-SA 4.0" : story.caption}</figcaption>
           </>
         ) : <Icon className="size-9 text-violet-800" aria-hidden="true" />}
       </figure>
       <div className="deal-controls">
         <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={(next) => select(deal.id, next)} compact />
+        {canIncrease && !unavailable && (
+          <div className="deal-upgrade" aria-live="polite">
+            {packs === minimum ? (
+              <button type="button" disabled={!quote?.available} onClick={() => select(deal.id, minimum + 1)}>
+                {deal.count === 1 ? "עוד יחידה אחת? " : "עוד מארז אחד? "}
+                <strong>{increasedDiscount}% הנחה על הכול</strong>
+              </button>
+            ) : <strong>קיבלתם {increasedDiscount}% הנחה על הכול</strong>}
+          </div>
+        )}
       </div>
       <div className="deal-details" aria-live="polite" aria-atomic="true">
         {deal.count > 1 && <p className="deal-quantity">{offer.details}</p>}
@@ -308,7 +319,7 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
               <p className="mt-1 text-base font-bold text-zinc-800">{active ? active.headline : "קונים בכמות חכמה וחוסכים על כל יחידה."}</p>
               {!active && <Link href="/deals#all-categories" className="mt-2 inline-flex rounded-full bg-[var(--mango)] px-4 py-2 font-black text-foreground">{deals.length.toLocaleString("he-IL")} דילים ב־{categories.length} קטגוריות</Link>}
               {active && <p className="mt-1 text-base text-zinc-700">{active.intro}</p>}
-              <p className="mt-1 text-sm font-bold text-emerald-800">10% הנחה בכל דיל. בדילים עם בחירת כמות, מוסיפים יחידה או מארז ומקבלים 15% על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
+              <p className="mt-1 text-sm font-bold text-violet-800">מתחילים ב־10% הנחה. עוד יחידה אחת או מארז אחד בדיל עם בחירת כמות? מקבלים 15% הנחה על כל ההזמנה. כולל מע״מ ומשלוח חינם.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">

@@ -63,7 +63,8 @@ export function getOffer(deal: Deal, packs = minimumQuantity(deal)) {
 export function offerText(deal: Deal) {
   const offer = getOffer(deal);
   if (offer.packs === maxPacks) return `${offer.label} ב־${offer.discount}% הנחה. דיל בכמות קבועה.`;
-  return `${offer.label} ב־${offer.discount}% הנחה. מ־${offer.packs + 1} ${orderUnit(deal)} מקבלים ${increasedDiscount}% הנחה על כל ההזמנה.`;
+  const extra = deal.count === 1 ? "עוד יחידה אחת" : "עוד מארז אחד";
+  return `${offer.label} ב־${offer.discount}% הנחה. ${extra}? ${increasedDiscount}% הנחה על כל ההזמנה.`;
 }
 
 export function currentOffer(deal: Deal, price: number | undefined, selected?: number) {
