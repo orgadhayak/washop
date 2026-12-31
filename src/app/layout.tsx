@@ -90,6 +90,11 @@ export default function RootLayout({
         <FloatingWhatsAppButton />
         <Analytics />
         <SpeedInsights />
+        <script
+          src="https://beacon.navines.com/customer-chat.js"
+          data-key="04dd36ea-3ec9-4cad-8d9f-01b30d2568ad"
+          defer
+        />
       </body>
     </html>
   );
