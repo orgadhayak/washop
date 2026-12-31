@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
+import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, LayoutGrid, List, GalleryHorizontal, ArrowLeft, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { averageMoney, currentOffer, deals, increasedDiscount, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
 import { FacebookLink } from "@/components/FacebookLink";
 import { PaymentMarks } from "@/components/PaymentMarks";
@@ -61,8 +61,13 @@ function mixDeals() {
   return result;
 }
 
-function DealCard({ deal }: { deal: Deal }) {
-  const [selected, setPacks] = useState<number>();
+type Selection = {
+  quantities: Record<string, number>;
+  select: (id: string, packs: number) => void;
+};
+
+function DealCard({ deal, quantities, select }: Selection & { deal: Deal }) {
+  const selected = quantities[deal.id];
   const { quote, marker } = useDealQuote(deal);
   const { offer, minimum } = currentOffer(deal, quote?.packAgorot, selected);
   const { packs } = offer;
@@ -71,56 +76,75 @@ function DealCard({ deal }: { deal: Deal }) {
   const url = `/deals/${deal.id}${packs > minimum ? `?packs=${packs}` : ""}`;
   const story = dealStory(deal);
   const Icon = icons[deal.category] ?? Package;
+  const item = deal.count === 1 ? "ליחידה" : "למארז";
   return (
-    <article className="deal-card group relative flex h-full flex-col rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition hover:border-emerald-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-emerald-800">
-      <div className="flex items-center justify-between gap-2">
-        <span className="deal-category flex items-center gap-2 text-sm font-bold text-emerald-800">
-          <span className="deal-icon"><Icon className="size-5" aria-hidden="true" /></span>{deal.category}
-        </span>
-        <span className={offer.discount === increasedDiscount ? "promo-sticker mango" : "promo-sticker discount"}>{offer.discount}% הנחה</span>
+    <article className="deal-card">
+      <div className="deal-meta">
+        <span className="deal-category">{deal.category}</span>
+        <span className={offer.discount === increasedDiscount ? "deal-badge extra" : "deal-badge"}>{offer.discount}% הנחה</span>
       </div>
-      <p className="deal-caption mt-3 text-sm font-bold text-violet-800">{story.headline}</p>
-      <h3 className="mt-1 text-lg font-black leading-7 text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h3>
-      {story.src ? (
-        <figure className="mt-3">
-          <Image src={story.src} alt={story.alt} width={320} height={220} sizes="(max-width: 560px) 75vw, 300px" className="h-28 w-full rounded-xl object-contain" />
-          <figcaption className="mt-1 text-center text-xs text-zinc-500">{deal.id === "96409" ? "© Raimond Spekking · CC BY-SA 4.0" : "תמונה להמחשה"}</figcaption>
-        </figure>
-      ) : (
-        <div className="my-3 grid h-28 place-items-center rounded-xl bg-slate-50 text-violet-800">
-          <Icon className="size-10" aria-hidden="true" />
-          <span className="text-sm font-bold">{deal.category}</span>
-        </div>
-      )}
-      <div className="mt-auto pt-2" aria-live="polite" aria-atomic="true">
-        <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={setPacks} compact />
-        {quote?.available && limit < maxPacks && <p className="text-xs font-bold text-slate-600">עד {limit} {orderUnit(deal)} במלאי</p>}
-        {deal.count > 1 && <p className="deal-quantity mt-1 font-bold text-zinc-700">{offer.details}</p>}
-        <p className="mt-1 text-sm font-bold text-violet-800">
-          {deal.count === 1 ? "ליחידה" : "למארז"} <bdi>{averageMoney(offer.total, packs)}</bdi>
-        </p>
-        <p className="text-sm font-bold text-emerald-800">
-          חוסכים <bdi>{averageMoney(offer.saving, packs)}</bdi> {deal.count === 1 ? "ליחידה" : "למארז"}
-        </p>
-        {deal.count > 1 && <p className="text-xs font-bold text-emerald-800">חיסכון ליחידה במארז <bdi>{averageMoney(offer.saving, offer.itemCount)}</bdi></p>}
-        <span ref={marker} className="mt-2 block text-xs font-bold text-slate-600">{quote ? "מחיר סופי" : "מחיר אחרון"} כולל מע״מ{quote === null && " · לבדיקה"}</span>
-        <div className="mt-1 flex flex-wrap items-baseline gap-2">
-          <strong className="text-3xl font-black text-emerald-800" dir="ltr">{money(offer.total)}</strong>
-          <del className="text-sm text-zinc-500" dir="ltr">{money(offer.regular)}</del>
-        </div>
-        <span className="deal-saving mt-2 block text-sm font-bold text-emerald-800">
-          <span className="shipping rounded-md px-1.5 py-0.5">משלוח חינם</span>{" "}
-          <span>חיסכון כולל <bdi dir="ltr">{money(offer.saving)}</bdi></span>
-        </span>
+      <div className="deal-name">
+        <h3 title={deal.name}>{deal.name}</h3>
+        <p className="deal-caption">{story.headline}</p>
       </div>
-      <Link prefetch={false} href={url} className="deal-action mt-4 rounded-xl px-3 py-3 text-center font-bold text-white after:absolute after:inset-0 after:rounded-2xl">
-        {unavailable ? "בירור זמינות" : "פרטי הדיל ומלאי"}
+      <figure className="deal-photo">
+        {story.src ? (
+          <>
+            <Image src={story.src} alt={story.alt} width={160} height={120} sizes="120px" className="object-contain" />
+            <figcaption>{deal.id === "96409" ? "© Raimond Spekking · CC BY-SA 4.0" : "תמונה להמחשה"}</figcaption>
+          </>
+        ) : <Icon className="size-9 text-violet-800" aria-hidden="true" />}
+      </figure>
+      <div className="deal-controls">
+        <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={(next) => select(deal.id, next)} compact />
+      </div>
+      <div className="deal-details" aria-live="polite" aria-atomic="true">
+        {deal.count > 1 && <p className="deal-quantity">{offer.details}</p>}
+        {quote?.available && limit < maxPacks && <p className="deal-stock">עד {limit} {orderUnit(deal)} במלאי</p>}
+        <p>{item} <bdi>{averageMoney(offer.total, packs)}</bdi> · <span className="whitespace-nowrap">חיסכון <bdi>{averageMoney(offer.saving, packs)}</bdi></span></p>
+        {deal.count > 1 && <p>חיסכון ליחידה במארז <bdi>{averageMoney(offer.saving, offer.itemCount)}</bdi></p>}
+      </div>
+      <div className="deal-total" aria-live="polite" aria-atomic="true">
+        <span ref={marker}>{quote ? "מחיר סופי" : "מחיר אחרון"} כולל מע״מ{quote === null && " · לבדיקה"}</span>
+        <div className="deal-amount">
+          <strong dir="ltr">{money(offer.total)}</strong>
+          <del dir="ltr">{money(offer.regular)}</del>
+        </div>
+        <p>חיסכון כולל <bdi dir="ltr">{money(offer.saving)}</bdi></p>
+        <span className="deal-shipping">משלוח חינם</span>
+      </div>
+      <Link prefetch={false} href={url} className="deal-action" data-inquiry={unavailable} aria-label={`${unavailable ? "בירור זמינות" : "פרטי הדיל ומלאי"} · ${deal.name}`}>
+        {unavailable ? "בירור זמינות" : "פרטי הדיל ומלאי"} <ArrowLeft className="size-4" aria-hidden="true" />
       </Link>
     </article>
   );
 }
 
-function DealCarousel({ deals, featured = false, second = false }: { deals: Deal[]; featured?: boolean; second?: boolean }) {
+const views = [
+  { id: "carousel", label: "גלילה", icon: GalleryHorizontal },
+  { id: "grid", label: "כרטיסים", icon: LayoutGrid },
+  { id: "list", label: "רשימה", icon: List },
+] as const;
+type View = typeof views[number]["id"];
+
+function ViewPicker({ view, onChange }: { view: View; onChange: (view: View) => void }) {
+  return (
+    <div className="deal-views" role="group" aria-label="תצוגת דילים">
+      {views.map(({ id, label, icon: Icon }) => (
+        <button key={id} type="button" aria-pressed={view === id} onClick={() => onChange(id)}>
+          <Icon className="size-4" aria-hidden="true" />{label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function useSelection() {
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
+  return { quantities, select: (id: string, packs: number) => setQuantities((previous) => ({ ...previous, [id]: packs })) };
+}
+
+function DealCarousel({ deals, featured = false, second = false, ...selection }: Selection & { deals: Deal[]; featured?: boolean; second?: boolean }) {
   const [shown, setShown] = useState(Math.min(featured ? 6 : 18, deals.length));
   const rail = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -162,15 +186,15 @@ function DealCarousel({ deals, featured = false, second = false }: { deals: Deal
   }, [paused, hovered, visible, shown, move, second, featured]);
 
   return (
-    <div className="mt-5" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+    <div className="mt-3" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      {deals.length > 1 && <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-bold text-slate-700">{second ? "עוד דילים בשבילכם" : featured ? "החליקו לעוד מבצעים" : "החליקו או גררו לצדדים"}</p>
         <div className="flex items-center gap-2">
           <button className="rail-button" aria-label="דיל קודם" onClick={() => { setPaused(true); move(-1, shown); }}><ChevronRight /></button>
           <button className="rail-button" aria-label={paused ? "הפעלת תנועה" : "עצירת תנועה"} onClick={() => setPaused(!paused)}>{paused ? <Play /> : <Pause />}</button>
           <button className="rail-button" aria-label="דיל הבא" onClick={() => { setPaused(true); move(1, shown); }}><ChevronLeft /></button>
         </div>
-      </div>
+      </div>}
       <div ref={rail} className="deal-rail" aria-label={second ? "עוד דילים מתחלפים" : "דילים מתחלפים"} role="region"
         onScroll={(event) => {
           const el = event.currentTarget;
@@ -209,7 +233,7 @@ function DealCarousel({ deals, featured = false, second = false }: { deals: Deal
           }
         }}
       >
-        {deals.slice(0, shown).map((deal) => <div key={deal.id} className="deal-slide"><DealCard deal={deal} /></div>)}
+        {deals.slice(0, shown).map((deal) => <div key={deal.id} className="deal-slide"><DealCard deal={deal} {...selection} /></div>)}
       </div>
     </div>
   );
@@ -235,10 +259,19 @@ function useMixedDeals() {
 export function DealRecommendations({ id, category }: { id: string; category: string }) {
   const order = useMixedDeals();
   const picks = order.filter((item) => item.id !== id);
+  const [view, setView] = useState<View>("carousel");
+  const selection = useSelection();
   return (
     <section className="mx-auto max-w-[1600px] px-4 pb-10 sm:px-6 lg:px-8">
-      <h2 className="text-2xl font-black">שישה דילים שכדאי להכיר</h2>
-      <DealCarousel deals={picks} featured />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-black">עוד דילים בשבילכם</h2>
+        <ViewPicker view={view} onChange={setView} />
+      </div>
+      {view === "carousel" ? <DealCarousel deals={picks} featured {...selection} /> : (
+        <div className={`deal-${view} mt-4`}>
+          {picks.slice(0, 6).map((deal) => <DealCard key={deal.id} deal={deal} {...selection} />)}
+        </div>
+      )}
       <DealCategoryLinks order={order} current={category} />
     </section>
   );
@@ -250,7 +283,14 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
   const order = useMixedDeals();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState(categoryName ?? "");
-  const [limit, setLimit] = useState(full ? 24 : 6);
+  const [limit, setLimit] = useState(24);
+  const [view, setView] = useState<View>(categoryName ? "grid" : "carousel");
+  const selection = useSelection();
+  function updateFilter(value: string, setFilter: (value: string) => void) {
+    setFilter(value);
+    setLimit(24);
+    if (value.trim() && view === "carousel") setView("grid");
+  }
   const categories = dealCategories.map((item) => item.name);
   const words = query.trim().toLowerCase().split(/\s+/);
   const matches = order.filter((deal) => {
@@ -258,17 +298,17 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
     return (!category || deal.category === category) && words.every((word) => text.includes(word));
   });
   return (
-    <section id="deals" aria-labelledby="deals-heading" className="deal-shelf scroll-mt-36 py-10 sm:py-14">
+    <section id="deals" aria-labelledby="deals-heading" className="deal-shelf scroll-mt-36 py-7 sm:py-9">
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <div className="deal-intro flex flex-wrap items-center justify-between gap-4">
+        <div className="deal-intro flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Image src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
             <div>
               <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">{active ? `דילים על ${active.name}` : "הדילים של וואשופ בישראל"}</Heading>
-              <p className="mt-2 text-lg font-bold text-zinc-800">{active ? active.headline : "קונים בכמות חכמה וחוסכים על כל יחידה."}</p>
+              <p className="mt-1 text-base font-bold text-zinc-800">{active ? active.headline : "קונים בכמות חכמה וחוסכים על כל יחידה."}</p>
               {!active && <Link href="/deals#all-categories" className="mt-2 inline-flex rounded-full bg-[var(--mango)] px-4 py-2 font-black text-foreground">{deals.length.toLocaleString("he-IL")} דילים ב־{categories.length} קטגוריות</Link>}
               {active && <p className="mt-1 text-base text-zinc-700">{active.intro}</p>}
-              <p className="mt-1 text-base font-bold text-emerald-800">10% הנחה בכל דיל. בדילים עם בחירת כמות, מוסיפים יחידה או מארז ומקבלים 15% על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
+              <p className="mt-1 text-sm font-bold text-emerald-800">10% הנחה בכל דיל. בדילים עם בחירת כמות, מוסיפים יחידה או מארז ומקבלים 15% על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -276,26 +316,27 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
             {full && <FacebookLink />}
           </div>
         </div>
-        <div className={active ? "mt-6" : "mt-6 grid gap-3 sm:grid-cols-[1fr_16rem]"}>
-          <label className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4">
+        <div className="deal-toolbar">
+          <label className="flex min-w-0 items-center gap-3 rounded-xl border border-emerald-200 bg-white px-3">
             <Search className="size-5 text-emerald-800" aria-hidden="true" />
-            <input type="search" aria-label="חיפוש בדילים" placeholder="חיפוש מוצר, מותג או מק״ט" className="min-h-12 w-full bg-transparent" value={query} onChange={(event) => { setQuery(event.target.value); setLimit(24); }} />
+            <input type="search" aria-label="חיפוש בדילים" placeholder="חיפוש מוצר, מותג או מק״ט" className="min-h-11 min-w-0 w-full bg-transparent" value={query} onChange={(event) => updateFilter(event.target.value, setQuery)} />
           </label>
-          {!active && <select aria-label="קטגוריית דילים" value={category} onChange={(event) => { setCategory(event.target.value); setLimit(24); }} className="min-h-12 rounded-xl border border-emerald-200 bg-white px-4">
+          {!active && <select aria-label="קטגוריית דילים" value={category} onChange={(event) => updateFilter(event.target.value, setCategory)} className="min-h-11 min-w-0 rounded-xl border border-emerald-200 bg-white px-3">
             <option value="">כל הקטגוריות</option>
             {categories.map((item) => <option key={item}>{item}</option>)}
           </select>}
+          <ViewPicker view={view} onChange={setView} />
         </div>
-        {!query.trim() && !category ? <>
-          <DealCarousel deals={full ? order : order.filter((_, index) => index % 2 === 0)} />
-          {!full && <DealCarousel deals={order.filter((_, index) => index % 2 === 1)} second />}
+        {view === "carousel" && matches.length > 0 ? <>
+          <DealCarousel key={query + category} deals={full ? matches : matches.filter((_, index) => index % 2 === 0)} {...selection} />
+          {!full && matches.length > 1 && <DealCarousel key={query + category + "-second"} deals={matches.filter((_, index) => index % 2 === 1)} second {...selection} />}
         </> : <>
-        <p className="my-4 text-sm text-zinc-700" aria-live="polite">{matches.length ? `מציגים ${Math.min(limit, matches.length)} מתוך ${matches.length} דילים` : "אין תוצאות. נסו מילה אחרת או בחרו את כל הקטגוריות."}</p>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {matches.slice(0, limit).map((deal) => <DealCard key={deal.id} deal={deal} />)}
+        <p className="my-3 text-sm text-zinc-700" aria-live="polite">{matches.length ? `מציגים ${Math.min(limit, matches.length)} מתוך ${matches.length} דילים` : "אין תוצאות. נסו מילה אחרת או בחרו את כל הקטגוריות."}</p>
+        <div className={view === "list" ? "deal-list" : "deal-grid"}>
+          {matches.slice(0, limit).map((deal) => <DealCard key={deal.id} deal={deal} {...selection} />)}
         </div>
         {matches.length > limit && (
-          <button type="button" className="mx-auto mt-6 block rounded-full bg-emerald-900 px-8 py-3 font-bold text-white" onClick={() => setLimit(limit + 24)}>הצגת דילים נוספים</button>
+          <button type="button" className="mx-auto mt-6 block rounded-full bg-emerald-600 px-8 py-3 font-bold text-white" onClick={() => setLimit(limit + 24)}>הצגת דילים נוספים</button>
         )}
         </>}
         {category && !active && <Link href={findDealCategory(category)!.url} className="mx-auto mt-5 block w-fit font-bold text-emerald-900 underline underline-offset-4">לכל הדילים בקטגוריית {category}</Link>}

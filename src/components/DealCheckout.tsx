@@ -63,13 +63,13 @@ export function DealCheckout({ deal }: { deal: Deal }) {
   const item = deal.count === 1 ? "ליחידה" : "למארז";
   return (
     <div className="space-y-4 scroll-mt-36" id="order">
-      <div className="rounded-2xl bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-black">{minimum === maxPacks ? "דיל עשירייה" : `כמה ${unit} תרצו?`}</h2>
           <span className="promo-sticker discount">{offer.discount}% הנחה</span>
         </div>
         <p className="mt-2 font-bold text-violet-800">{packs > minimum ? `קיבלתם ${offer.discount}% הנחה על כל הכמות!` : offerText(current)}</p>
-        <div className="mt-4">
+        <div className="mt-2">
           <PackPicker deal={deal} minimum={minimum} packs={packs} limit={limit} onChange={setPacks} />
           {deal.count > 1 && <p className="mt-2 text-center font-bold text-emerald-800" aria-live="polite">{offer.details} בסך הכול</p>}
         </div>
@@ -79,8 +79,8 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           </span>
           <a className="text-emerald-800 underline underline-offset-4" href={getBulkChat(deal)} target="_blank" rel="noreferrer">הזמנה גדולה בוואטסאפ</a>
         </div>
-        <h3 className="mt-5 text-lg font-black">סיכום ההזמנה · כל המחירים כוללים מע״מ</h3>
-        <dl className="mt-3 space-y-3 text-zinc-800">
+        <h3 className="mt-3 text-base font-black">סיכום ההזמנה · כולל מע״מ</h3>
+        <dl className="mt-2 space-y-2 text-sm sm:text-base text-zinc-800">
           <div className="flex justify-between gap-3">
             <dt>{quote ? `מחיר ${item} לפני הנחה` : `מחיר אחרון ${item} לבדיקה`}</dt>
             <dd dir="ltr">{money(current.packAgorot)}</dd>
@@ -88,7 +88,7 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           <div className="flex justify-between gap-3 font-bold text-violet-800"><dt>מחיר {item} אחרי הנחה</dt><dd><bdi>{averageMoney(offer.total, packs)}</bdi></dd></div>
           <div className="flex justify-between gap-3 font-bold text-emerald-900"><dt>חיסכון {item}</dt><dd><bdi>{averageMoney(offer.saving, packs)}</bdi></dd></div>
           {deal.count > 1 && (
-            <div className="rounded-xl bg-emerald-50 p-3 text-sm">
+            <div className="rounded-xl bg-emerald-50 p-2 text-sm">
               <dt className="font-bold">לכל יחידה במארז · {deal.count} {deal.unit} במארז</dt>
               <dd className="mt-1 flex flex-wrap justify-between gap-2">
                 <span>אחרי הנחה <bdi>{averageMoney(offer.total, offer.itemCount)}</bdi></span>
@@ -99,26 +99,26 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           <div className="flex justify-between gap-3"><dt>{offer.label} לפני ההנחה</dt><dd dir="ltr">{money(offer.regular)}</dd></div>
           <div className="flex justify-between gap-3 font-bold text-emerald-900"><dt>חיסכון כולל ({offer.discount}%)</dt><dd dir="ltr">{money(offer.saving)}</dd></div>
           <div className="flex justify-between gap-3"><dt className="flex items-center gap-2"><Truck className="size-5" aria-hidden="true" /> משלוח חינם</dt><dd>₪0.00</dd></div>
-          <div className="flex flex-col items-center gap-1 rounded-xl bg-emerald-50 p-4 text-center font-black lg:flex-row lg:justify-between lg:gap-3 lg:text-right">
+          <div className="flex flex-col items-center gap-1 rounded-xl bg-emerald-50 px-3 py-2 text-center font-black lg:flex-row lg:justify-between lg:gap-3 lg:text-right">
             <dt>{quote ? "סה״כ לתשלום" : "סה״כ לפי המחיר האחרון"}<span className="block text-sm text-emerald-800">אחרי הנחה · כולל מע״מ · משלוח חינם</span></dt>
-            <dd className="text-3xl text-emerald-900" dir="ltr" aria-live="polite">{money(offer.total)}</dd>
+            <dd className="text-2xl font-black text-emerald-900" dir="ltr" aria-live="polite">{money(offer.total)}</dd>
           </div>
         </dl>
       </div>
-      <section aria-live="polite" className="rounded-2xl border border-emerald-200 bg-white p-6 sm:p-8">
+      <section aria-live="polite" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5">
         {available ? (
           <>
-            <h2 className="text-2xl font-black">תשלום מהיר בשני צעדים</h2>
+            <h2 className="text-xl font-black">תשלום מהיר בשני צעדים</h2>
             <p className="mt-2 text-sm font-bold text-emerald-800">{offer.label} במלאי לפי הבדיקה האחרונה.</p>
             <PaymentNote category={deal.category} />
-            <ol className="mt-5 list-decimal space-y-4 ps-5 leading-7 text-zinc-800">
+            <ol className="mt-3 list-decimal space-y-2 ps-5 leading-6 text-zinc-800">
               <li>העבירו <strong dir="ltr">{money(offer.total)}</strong> כולל מע״מ ומשלוח ב־bit או PayBox למספר <strong dir="ltr">{dealPhone}</strong>.</li>
               <li>שלחו בוואטסאפ צילום מסך של התשלום, שם וכתובת מלאה.</li>
             </ol>
           </>
         ) : (
           <>
-            <h2 className="text-2xl font-black">{loading ? "בודקים מלאי ומחיר" : "בירור זמינות"}</h2>
+            <h2 className="text-xl font-black">{loading ? "בודקים מלאי ומחיר" : "בירור זמינות"}</h2>
             <p className="mt-4 leading-8">
               {loading && `רגע, אנחנו בודקים שיש ${offer.label} במלאי.`}
               {quote?.available && `המלאי השתנה. בחרו עד ${limit} ${unit} או פנו אלינו בוואטסאפ.`}
@@ -128,7 +128,7 @@ export function DealCheckout({ deal }: { deal: Deal }) {
           </>
         )}
         {!available && !loading && <button type="button" onClick={() => { setQuote(undefined); check(); }} className="mt-4 font-bold text-emerald-800 underline">בדיקה חוזרת</button>}
-        <a href={getDealChat(deal, offer, available)} target="_blank" rel="noreferrer" className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-center font-bold text-white hover:bg-emerald-900">
+        <a href={getDealChat(deal, offer, available)} target="_blank" rel="noreferrer" className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 px-4 py-3 text-center font-bold text-white hover:bg-emerald-900">
           <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
           {available ? "שליחת אישור בוואטסאפ" : "בירור זמינות בוואטסאפ"}
         </a>
