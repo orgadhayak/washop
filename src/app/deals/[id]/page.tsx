@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { dealImages } from "@/lib/dealImages";
 import { notFound } from "next/navigation";
 import { MessageCircle, Truck } from "lucide-react";
 import { PaymentMarks } from "@/components/DealCatalog";
@@ -38,6 +40,16 @@ export default async function DealPage({ params }: Props) {
         <article className="rounded-2xl bg-emerald-50 p-6 sm:p-8">
           <p className="font-bold text-emerald-800">{deal.category} · מק״ט {deal.id}</p>
           <h1 className="mt-3 text-3xl font-black leading-tight text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h1>
+          {dealImages[deal.id] && (
+            <figure className="mt-4">
+              <Image src={dealImages[deal.id].src} alt={dealImages[deal.id].alt} width={640} height={480} className="h-52 w-full rounded-xl object-contain" />
+              <figcaption className="mt-2 text-xs text-zinc-600">
+                {deal.id === "96409" ? (
+                  <>© Raimond Spekking · <a href="https://commons.wikimedia.org/wiki/File:Duracell_DL2032_Coin_cell-1231.jpg" className="underline">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline">CC BY-SA 4.0</a> · התמונה הוקטנה והומרה ל־WebP</>
+                ) : "תמונה להמחשה"}
+              </figcaption>
+            </figure>
+          )}
           <p className="mt-3 text-xl font-black text-emerald-900">{offer.quantity} בדיל הכפול</p>
           <p className="mt-4 text-lg leading-8">
             מקבלים שני מארזים של אותו דגם{deal.count ? `, בכל מארז ${deal.count} ${deal.unit}` : ""}.

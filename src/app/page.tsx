@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title: {
     absolute: "וואשופ – אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל",
   },
-  description: siteConfig.description,
+  description: "גלו חנויות ועסקים ישראליים בוואטסאפ ואת הדילים של וואשופ. שני מארזים מאותו מוצר ב־10% הנחה, משלוח חינם ותשלום ב־bit או PayBox.",
   alternates: {
     canonical: "/",
     languages: {

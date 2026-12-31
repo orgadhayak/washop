@@ -10,7 +10,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-rubik), "Rubik", "Noto Sans Hebrew", "Heebo", "Segoe UI", Arial, sans-serif;
+  --font-sans: var(--font-heebo), "Heebo", "Noto Sans Hebrew", "Segoe UI", Arial, sans-serif;
   --font-mono: "Segoe UI Mono", Consolas, monospace;
 }
 
@@ -18,7 +18,7 @@ body {
   background-color: var(--background);
   background-image: none;
   color: var(--foreground);
-  font-family: var(--font-rubik), "Rubik", "Noto Sans Hebrew", "Heebo", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-heebo), "Heebo", "Noto Sans Hebrew", "Segoe UI", Arial, sans-serif;
   overflow-x: hidden;
 }
 
@@ -311,13 +311,6 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
   min-height: 10rem;
 }
 
-.deal-art {
-  width: min(30%, 20rem);
-  height: auto;
-  border-radius: 2rem;
-  mix-blend-mode: multiply;
-}
-
 .deal-shelf :is(input, select) {
   color: #201855;
   outline-offset: 3px;
@@ -401,11 +394,81 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
 }
 
 @media (max-width: 640px) {
-  .deal-art { width: 10rem; margin-inline: auto; }
   .deal-intro { gap: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .deal-card, .deal-action { transition: none; }
+}
+
+:root {
+  --spectrum: linear-gradient(100deg, #ff746b, #ffbc57, #f5d654, #43cda4, #29b5ed, #7261dc, #d654af);
+}
+
+header.sticky::after, .deal-board::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--spectrum);
+}
+
+.home-hero-shell {
+  background: linear-gradient(115deg, #fff3ea, #f8f6ff 45%, #e8f9ff 75%, #edfdf4);
+}
+
+.deal-shelf {
+  background: linear-gradient(145deg, #fff6f1, #f4f1ff 40%, #e8fafc 75%, #f9f9ed);
+}
+
+.deal-intro { min-height: 0; }
+.deal-intro h1, .deal-intro h2 { color: #181b36; }
+.deal-card { border-radius: 1.2rem; box-shadow: 0 7px 21px #25195210; }
+.deal-card .deal-action, .home-hero-shell a[href="#deals"] {
+  background: linear-gradient(110deg, #372782, #6944c0);
+  box-shadow: 0 5px 12px #5243bc28;
+}
+.deal-card:hover .deal-action, .home-hero-shell a[href="#deals"]:hover { background: #352277; }
+main :is(a,button).bg-emerald-600, header a.bg-emerald-600, main :is(a,button).bg-emerald-800 {
+  box-shadow: 0 5px 14px #055f4b21;
+  border-radius: 0.95rem;
+}
+main :is(a,button).rounded-full, header a.rounded-full { transition: background-color .18s, box-shadow .18s, transform .18s; }
+main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow: 0 5px 12px #3134581a; }
+.deal-slide:nth-child(4n+2) .deal-icon { background: #ffe1d0; color: #8e3a21; box-shadow: none; }
+.deal-slide:nth-child(4n+3) .deal-icon { background: #e8dcff; color: #543094; box-shadow: none; }
+.deal-slide:nth-child(4n+4) .deal-icon { background: #d7ecff; color: #144c85; box-shadow: none; }
+.deal-board {
+  background: #171c32;
+  color: #f8f9ff;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 50px #2420471c;
+}
+.board-head, .board-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.2fr) 1fr .8fr 1fr 1fr;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+.board-head { color: #c5cbe0; font-size: .95rem; background: #232b45; }
+.board-row { border-top: 1px solid #ffffff1c; min-height: 4.7rem; }
+.board-row:hover, .board-row:focus-visible { background: #343d5a; }
+.board-row:focus-visible { outline: 2px solid #b8f8de; outline-offset: -3px; }
+.board-row strong { color: #77efcc; font-size: 1.35rem; }
+.board-row del { color: #c5cbe0; }
+.board-row .board-discount { color: #ffda82; }
+.board-rows { max-height: 32rem; overflow-y: auto; scrollbar-color: #8297d4 #232b45; }
+.board-row .board-name { overflow-wrap: anywhere; font-weight: 700; }
+.board-row:nth-child(4n+1) .board-name { color: #fff; }
+.board-row:nth-child(4n+2) .board-name { color: #cbeaff; }
+.board-row:nth-child(4n+3) .board-name { color: #f2dcff; }
+.board-row:nth-child(4n+4) .board-name { color: #ffebc6; }
+@media (max-width: 820px) {
+  .board-head { display: none; }
+  .board-row { grid-template-columns: 1fr auto; gap: 0.45rem 1rem; padding: 1rem; }
+  .board-name { grid-column: 1 / -1; }
+  .board-row .board-status { grid-column: 1 / -1; font-size: .875rem; }
+  .board-row del, .board-row strong { justify-self: end; }
 }

@@ -5,6 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, Package, Pause, Play, Search, Sparkles, Truck, type LucideIcon } from "lucide-react";
 import { deals, getOffer, money, type Deal } from "@/lib/deals";
+import { DealBoard } from "@/components/DealBoard";
+import { dealImages } from "@/lib/dealImages";
 
 const icons: Record<string, LucideIcon> = {
   תינוקות: Baby,
@@ -35,6 +37,12 @@ function DealCard({ deal }: { deal: Deal }) {
         <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-950">10% הנחה</span>
       </div>
       <h3 className="mt-4 text-lg font-black leading-7 text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h3>
+      {dealImages[deal.id] && (
+        <figure className="mt-3">
+          <Image src={dealImages[deal.id].src} alt={dealImages[deal.id].alt} width={320} height={220} className="h-36 w-full rounded-xl object-contain" />
+          <figcaption className="mt-1 text-center text-xs text-zinc-500">{deal.id === "96409" ? "© Raimond Spekking · CC BY-SA 4.0" : "תמונה להמחשה"}</figcaption>
+        </figure>
+      )}
       <p className="mb-5 mt-2 font-bold text-zinc-700">{deal.count ? `2 מארזים · ${offer.quantity} בסך הכול` : offer.quantity}</p>
       <div className="mt-auto flex flex-wrap items-baseline gap-3">
         <strong className="text-3xl font-black text-emerald-800" dir="ltr">{money(offer.total)}</strong>
@@ -51,6 +59,7 @@ function DealCard({ deal }: { deal: Deal }) {
 }
 
 function DealCarousel() {
+  const [shown, setShown] = useState(18);
   const rail = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
   const moved = useRef(false);
@@ -68,13 +77,16 @@ function DealCarousel() {
     return () => observer.disconnect();
   }, []);
 
-  function move(direction: number) {
+  function move(direction: number, loaded: number) {
     const element = rail.current;
     if (!element || !element.firstElementChild) return;
     const step = element.firstElementChild.getBoundingClientRect().width + 16;
     const end = element.scrollWidth - element.clientWidth;
     const current = -element.scrollLeft;
-    const next = direction > 0 && current >= end - 2 ? 0 :
+    if (direction > 0 && current >= end - step * 3 && loaded < deals.length) {
+      setShown(Math.min(deals.length, loaded + 24));
+    }
+    const next = direction > 0 && current >= end - 2 && loaded === deals.length ? 0 :
       direction < 0 && current <= 2 ? end : current + step * direction;
     element.scrollTo({ left: -next, behavior: Math.abs(next - current) > step * 2 ? "instant" : "smooth" });
   }
@@ -82,22 +94,28 @@ function DealCarousel() {
   useEffect(() => {
     if (paused || hovered || !visible) return;
     const timer = window.setInterval(() => {
-      if (!document.hidden) move(1);
+      if (!document.hidden) move(1, shown);
     }, 2400);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, visible]);
+  }, [paused, hovered, visible, shown]);
 
   return (
     <div className="mt-5" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-bold text-slate-700">{deals.length} דילים · החליקו או גררו לצדדים</p>
         <div className="flex items-center gap-2">
-          <button className="rail-button" aria-label="דיל קודם" onClick={() => { setPaused(true); move(-1); }}><ChevronRight /></button>
+          <button className="rail-button" aria-label="דיל קודם" onClick={() => { setPaused(true); move(-1, shown); }}><ChevronRight /></button>
           <button className="rail-button" aria-label={paused ? "הפעלת תנועה" : "עצירת תנועה"} onClick={() => setPaused(!paused)}>{paused ? <Play /> : <Pause />}</button>
-          <button className="rail-button" aria-label="דיל הבא" onClick={() => { setPaused(true); move(1); }}><ChevronLeft /></button>
+          <button className="rail-button" aria-label="דיל הבא" onClick={() => { setPaused(true); move(1, shown); }}><ChevronLeft /></button>
         </div>
       </div>
       <div ref={rail} className="deal-rail" aria-label="דילים מתחלפים" role="region"
+        onScroll={(event) => {
+          const el = event.currentTarget;
+          if (el.scrollWidth - el.clientWidth + el.scrollLeft < el.clientWidth && shown < deals.length) {
+            setShown(Math.min(deals.length, shown + 24));
+          }
+        }}
         onFocus={() => setPaused(true)}
         onTouchStart={() => setPaused(true)}
         onDragStart={(event) => event.preventDefault()}
@@ -125,7 +143,7 @@ function DealCarousel() {
           }
         }}
       >
-        {deals.map((deal) => <div key={deal.id} className="deal-slide"><DealCard deal={deal} /></div>)}
+        {deals.slice(0, shown).map((deal) => <div key={deal.id} className="deal-slide"><DealCard deal={deal} /></div>)}
       </div>
     </div>
   );
@@ -144,14 +162,13 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
   });
   return (
     <section id="deals" aria-labelledby="deals-heading" className="deal-shelf scroll-mt-36 py-10 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="deal-intro flex flex-wrap items-center justify-between gap-4">
           <div>
             <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">הדילים של וואשופ</Heading>
             <p className="mt-2 text-lg font-bold text-zinc-800">שני מארזים מאותו מוצר, 10% הנחה ומשלוח חינם</p>
-            <div className="mt-4 flex items-center gap-3"><PaymentMarks /></div>
           </div>
-          <Image src="/brand/deal-boxes.webp" alt="" width={1080} height={720} sizes="(max-width: 640px) 200px, 320px" className="deal-art" />
+          <PaymentMarks />
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_16rem]">
           <label className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-white px-4">
@@ -173,6 +190,7 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
         )}
         </>}
         {!full && <Link href="/deals" className="mx-auto mt-5 block w-fit font-bold text-emerald-900 underline underline-offset-4">לכל הדילים לפי קטגוריה</Link>}
+        {!full && !query.trim() && !category && <DealBoard />}
       </div>
     </section>
   );

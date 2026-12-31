@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Rubik } from "next/font/google";
+import { Heebo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
@@ -9,10 +9,9 @@ import { getActiveCategoriesWithCounts } from "@/lib/category-stats";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const rubik = Rubik({
+const heebo = Heebo({
   subsets: ["hebrew", "latin"],
-  variable: "--font-rubik",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-heebo",
   display: "swap",
 });
 
@@ -79,7 +78,7 @@ export default function RootLayout({
     .map(({ slug, name }) => ({ slug, name }));
 
   return (
-    <html lang="he" dir="rtl" className={`${rubik.variable} h-full antialiased`}>
+    <html lang="he" dir="rtl" className={`${heebo.variable} h-full antialiased`}>
       <head>
         <link rel="alternate" type="text/markdown" href="/llms.txt" />
         <link rel="describedby" type="text/markdown" href="/llms.txt" />
