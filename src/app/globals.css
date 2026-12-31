@@ -4,7 +4,7 @@
   --brand: #35C86A;
   --sky: #8EDFF2;
   --mango: #FF9B58;
-  --background: #FFF9EE;
+  --background: #FFFFFF;
   --foreground: #252445;
   --deal: #A77BEB;
   --discount: #FF6B8B;
@@ -82,7 +82,7 @@ html {
 .home-hero-shell {
   isolation: isolate;
   position: relative;
-  background: radial-gradient(ellipse at 18% 52%, #8edff444, transparent 43%), var(--background);
+  background: var(--background);
 }
 
 .home-hero-shell::before {
@@ -103,7 +103,7 @@ html {
 }
 
 .home-fresh-band {
-  background: #f1edff;
+  background: var(--background);
 }
 
 .home-whatsapp-band {
@@ -347,7 +347,7 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
 
 .deal-shelf {
   background: var(--background);
-  border-block: 1px solid #f1dfbd;
+  border-block: 1px solid #e5e5ef;
 }
 
 .deal-intro {
@@ -386,7 +386,7 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
 
 .deal-card {
   background: var(--card);
-  border-color: #f3dfbf;
+  border-color: #e8e7f0;
   border-radius: 1.2rem;
   box-shadow: 0 7px 21px #1e1b4b0d;
 }
@@ -488,8 +488,9 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
 main :is(a,button).rounded-full, header a.rounded-full { transition: background-color .18s, box-shadow .18s, transform .18s; }
 main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow: 0 5px 12px #3134581a; }
 .deal-board {
-  background: var(--foreground);
-  color: #f8f9ff;
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid #e6e5ef;
   border-radius: 1.5rem;
   overflow: hidden;
   box-shadow: 0 20px 50px #2420471c;
@@ -533,14 +534,14 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
   column-gap: 1rem;
   padding: 1rem 1.5rem;
 }
-.board-head { color: #c5cbe0; font-size: .95rem; background: #29265a; }
-.board-row { border-top: 1px solid #ffffff1c; min-height: 4.7rem; }
-.board-row:hover, .board-row:focus-visible { background: #38336c; }
-.board-row:focus-visible { outline: 2px solid #b8f8de; outline-offset: -3px; }
-.board-row strong { color: #77efcc; font-size: 1.35rem; }
-.board-row del { color: #c5cbe0; }
-.board-row .board-discount { color: #ff9bb2; }
-.board-rows { max-height: 32rem; overflow-y: auto; scrollbar-color: #8297d4 #232b45; }
+.board-head { color: var(--foreground); font-size: .95rem; background: #e4f8fd; }
+.board-row { border-top: 1px solid #e6e5ef; min-height: 4.7rem; }
+.board-row:hover, .board-row:focus-visible { background: #f1edff; }
+.board-row:focus-visible { outline: 2px solid #6840a5; outline-offset: -3px; }
+.board-row strong { color: #006841; font-size: 1.35rem; }
+.board-row del { color: #5d5b73; }
+.board-row .board-discount { color: #ae224c; font-weight: 800; }
+.board-rows { max-height: 32rem; overflow-y: auto; scrollbar-color: var(--deal) #efe5ff; }
 .board-row .board-name { overflow-wrap: anywhere; font-weight: 700; }
 @media (max-width: 820px) {
   .board-head { display: none; }
@@ -550,6 +551,7 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
   .board-row del, .board-row strong { justify-self: end; }
 }
 
+.pack-picker { background: #f1f9fb; }
 .deal-card .pack-picker { position: relative; z-index: 1; }
 .pack-picker button:enabled { color: var(--foreground); background: var(--deal); }
 .deal-category-tile {
@@ -590,9 +592,9 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
 .deal-board .board-row { min-height: 5.2rem; }
 .deal-board .board-row strong { font-size: 1.55rem; }
 .deal-board .board-row small { margin-top: .15rem; }
-.deal-board .board-row:nth-child(even) { background: #252253; }
-.deal-board .board-row:hover { background: #38336c; }
-.deal-board .board-row .board-status { color: #8bead7; font-weight: 700; }
+.deal-board .board-row:nth-child(even) { background: #f8fbff; }
+.deal-board .board-row:hover { background: #f1edff; }
+.deal-board .board-row .board-status { color: #6840a5; font-weight: 700; }
 .deal-board .board-head { font-weight: 700; }
 @media (min-width: 560px) {
   .deal-slide { flex-basis: calc((100% - 1rem) / 2); }

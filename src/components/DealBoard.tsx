@@ -40,9 +40,9 @@ export function DealBoard({ deals }: { deals: Deal[] }) {
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
         <div>
           <h2 id="board-title" className="text-3xl font-black sm:text-5xl">לוח הדילים של וואשופ</h2>
-          <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · מחיר לכמות המוצגת · עד 50% הנחה · משלוח חינם · כולל מע״מ</p>
+          <p className="mt-2 text-sm text-slate-600">{deals.length} דילים · מחיר לכמות המוצגת · עד 50% הנחה · משלוח חינם · כולל מע״מ</p>
         </div>
-        <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-bold text-slate-900" onClick={() => setPaused(!paused)}>
+        <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#A77BEB] px-4 font-bold text-foreground" onClick={() => setPaused(!paused)}>
           {paused ? <Play size={18} /> : <Pause size={18} />}
           {paused ? "הפעלת הלוח" : "עצירת הלוח"}
         </button>
@@ -61,7 +61,7 @@ export function DealBoard({ deals }: { deals: Deal[] }) {
         {deals.slice(0, shown).map((deal) => {
           return (
             <Link key={deal.id} prefetch={false} href={`/deals/${deal.id}`} className="board-row">
-              <span className="board-name">{deal.name}<small className="block text-sm font-normal text-slate-300">{dealStory(deal).headline}</small></span>
+              <span className="board-name">{deal.name}<small className="block text-sm font-normal text-slate-600">{dealStory(deal).headline}</small></span>
               <DealPrice deal={deal} />
             </Link>
           );

@@ -220,7 +220,7 @@ export default function Home() {
         <Link href="/deals/89141" className="underline underline-offset-4">שמיכות במבוק</Link>
         <Link href="/deals/96409" className="underline underline-offset-4">סוללות דוראסל 2032</Link>
       </nav>
-      <section aria-labelledby="join-washop-heading" className="border-b border-emerald-100 bg-emerald-50 py-10 sm:py-12">
+      <section aria-labelledby="join-washop-heading" className="border-b border-emerald-100 bg-white py-10 sm:py-12">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
           <div>
             <p className="text-sm font-black text-emerald-700">בונים יחד מקום לגילוי עסקים בישראל</p>
@@ -328,7 +328,7 @@ export default function Home() {
 
       <HomeStoresMomentum />
 
-      <section className="bg-[#35C86A] py-8 sm:py-10">
+      <section className="bg-white py-8 sm:py-10">
         <div className="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="rounded-2xl border border-white/70 bg-white p-6 shadow-sm shadow-emerald-950/10">
             <h2 className="text-2xl font-black text-zinc-950">

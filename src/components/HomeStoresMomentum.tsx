@@ -26,7 +26,7 @@ const stats = [
 
 export function HomeStoresMomentum() {
   return (
-    <section className="bg-[#35C86A] py-6 sm:py-8">
+    <section className="bg-white py-6 sm:py-8">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-white/75 bg-white p-4 shadow-lg shadow-emerald-950/10 sm:p-5">
           <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr] lg:items-center">
