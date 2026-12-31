@@ -539,6 +539,12 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
   .board-row del, .board-row strong { justify-self: end; }
 }
 
+.deal-card .pack-picker { position: relative; z-index: 1; }
+.deal-card .deal-action:focus-visible { outline: 3px solid var(--foreground); outline-offset: 2px; }
+.deal-card .pack-picker button { width: 2.5rem; height: 2.5rem; }
+.deal-card .pack-picker button:enabled:hover { background: #5230b4; }
+.deal-card .pack-picker button:disabled { cursor: default; }
+.deal-card .pack-picker button:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 .deal-slide .deal-card { padding: .9rem; }
 .deal-slide .deal-icon { width: 1.85rem; height: 1.85rem; }
 .deal-slide .promo-sticker { padding: .25rem .55rem; font-size: .78rem; white-space: nowrap; }
@@ -592,6 +598,9 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
   .deal-rail { gap: .625rem; }
   .deal-slide { flex-basis: calc((100% - .625rem) / 2); }
   .deal-slide .deal-card { padding: .65rem; }
+  .deal-slide .pack-picker { padding: .25rem; }
+  .deal-slide .pack-picker span { font-size: .8rem; }
+  .deal-slide .pack-picker button { width: 2.2rem; height: 2.4rem; }
   .deal-slide .deal-icon { display: none; }
   .deal-slide .deal-card > div:first-child { gap: .25rem; }
   .deal-slide .promo-sticker { font-size: .72rem; padding: .15rem .35rem; }

@@ -27,7 +27,7 @@ import { approvedShops, featuredShops } from "@/data/shops";
 import { siteConfig } from "@/lib/site";
 import { absoluteUrl } from "@/lib/utils";
 
-const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ על מארזים כפולים. 10% הנחה, מחיר סופי כולל מע״מ ומשלוח חינם. עקבו אחרי וואשופ בפייסבוק.";
+const description = "גלו חנויות וואטסאפ בישראל ודילים של וואשופ. 10% הנחה על שני מארזים ועוד 5% לכל מארז נוסף, עד 50%. המחיר הסופי כולל מע״מ ומשלוח חינם.";
 
 export const metadata: Metadata = {
   title: { absolute: siteConfig.title },
@@ -66,7 +66,7 @@ const benefits = [
 
 export default function Home() {
   const faqItems = [
-    ["מהו וואשופ?", "וואשופ היא ספרייה של חנויות ועסקים עם קשר ישיר בוואטסאפ. לצד האינדקס, צוות וואשופ מציע דילים על מארזים כפולים עם משלוח חינם."],
+    ["מהו וואשופ?", "וואשופ היא ספרייה של חנויות ועסקים עם קשר ישיר בוואטסאפ. לצד האינדקס, צוות וואשופ מציע דילים על 2 עד 10 מארזים עם משלוח חינם."],
     ["איך מוצאים חנות בוואשופ?", "מחפשים לפי קטגוריה, עיר, מוצר או שם עסק, פותחים את הכרטיס ובודקים את הקטלוג או פונים ישירות לבית העסק."],
     ["איך מוסיפים עסק או חנות?", "שולחים פרטים דרך עמוד הוספת החנות. צוות וואשופ בודק את העסק ידנית, והגשה אינה מבטיחה אישור או פרסום."],
     ["האם וואשופ מתאימה גם לנותני שירות ולעסקים בלי אתר?", "כן. אפשר לשלוח בקשה גם לעסק שנותן שירות דרך וואטסאפ וגם אם אין עדיין אתר או קטלוג מוכן. מתחילים במייל ליצירת קשר, והצוות בודק אילו פרטים דרושים לפני פרסום."],
@@ -148,12 +148,16 @@ export default function Home() {
               כל חנויות הוואטסאפ הכי טובות בישראל ודילים עם משלוח חינם.
             </p>
             <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-              <span className="promo-sticker hot">דיל חם · מארז כפול</span>
-              <span className="promo-sticker discount">10% הנחה</span>
+              <span className="promo-sticker hot">דיל חם · עד 50%</span>
+              <span className="promo-sticker discount">עוד 5% לכל מארז נוסף</span>
               <span className="promo-sticker shipping">משלוח חינם</span>
             </div>
             <p className="mt-5 text-lg font-bold text-zinc-800">
-              מחיר סופי כולל מע״מ. בוחרים דיל, בודקים מלאי ומשלמים ב־bit או PayBox.
+              מתחילים ב־2 מארזים עם 10% הנחה. ב־10 מארזים משלמים חצי מחיר! המחיר הסופי כולל מע״מ ומשלוח.
+            </p>
+            <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
+              <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />
+              משלמים ב־bit או PayBox, בלי הרשמה ובלי להזין אשראי בוואשופ.
             </p>
             <div className="hero-actions mt-7 flex flex-wrap gap-3">
               <Link href="#deals" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-950 px-6 font-black text-white hover:bg-emerald-800">

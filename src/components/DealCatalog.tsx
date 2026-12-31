@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { deals, getOffer, type Deal } from "@/lib/deals";
+import { deals, getOffer, maxPacks, minPacks, money, type Deal } from "@/lib/deals";
 import { FacebookLink } from "@/components/FacebookLink";
 import { PaymentMarks } from "@/components/PaymentMarks";
-import { DealPrice } from "@/components/DealPrice";
+import { useDealQuote } from "@/components/DealPrice";
+import { PackPicker } from "@/components/PackPicker";
 import { DealBoard } from "@/components/DealBoard";
 import { dealStory } from "@/lib/dealImages";
 
@@ -19,17 +20,56 @@ const icons: Record<string, LucideIcon> = {
   "טיפוח ורחצה": Sparkles,
 };
 
+function mixDeals() {
+  const pool = deals.map((deal) => ({ deal, image: dealStory(deal).src }));
+  const result: Deal[] = [];
+  const recentImages: (string | null)[] = [];
+  const recentCategories: string[] = [];
+  const counts = new Map<string | null, number>();
+  for (const { image } of pool) counts.set(image, (counts.get(image) ?? 0) + 1);
+  while (pool.length) {
+    // Keep large groups spread across the whole list, including its last few cards.
+    let best = 0;
+    let bestScore = -Infinity;
+    for (const [index, { deal, image }] of pool.entries()) {
+      const categoryIndex = recentCategories.indexOf(deal.category);
+      const imageIndex = recentImages.indexOf(image);
+      let score = Math.random();
+      if ((counts.get(image) ?? 0) > pool.length / 4) score += 0.7;
+      if (categoryIndex >= 0) score -= 0.35 / (categoryIndex + 1);
+      if (imageIndex >= 0) score -= 1.8 / (imageIndex + 1);
+      if (score > bestScore) {
+        best = index;
+        bestScore = score;
+      }
+    }
+    const [next] = pool.splice(best, 1);
+    counts.set(next.image, (counts.get(next.image) ?? 1) - 1);
+    result.push(next.deal);
+    recentCategories.unshift(next.deal.category);
+    recentImages.unshift(next.image);
+    recentCategories.splice(3);
+    recentImages.splice(5);
+  }
+  return result;
+}
+
 function DealCard({ deal }: { deal: Deal }) {
-  const offer = getOffer(deal);
+  const [packs, setPacks] = useState(minPacks);
+  const { quote, marker } = useDealQuote(deal);
+  const limit = quote?.available ? quote.stock : minPacks;
+  const offer = getOffer({ ...deal, packAgorot: quote?.packAgorot ?? deal.packAgorot }, packs);
+  const unavailable = quote !== undefined && (!quote?.available || packs > limit);
+  const url = `/deals/${deal.id}${packs > minPacks ? `?packs=${packs}` : ""}`;
   const story = dealStory(deal);
   const Icon = icons[deal.category] ?? Package;
   return (
-    <Link prefetch={false} href={`/deals/${deal.id}`} className="deal-card group flex h-full flex-col rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition hover:border-emerald-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-emerald-800">
+    <article className="deal-card group relative flex h-full flex-col rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition hover:border-emerald-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-emerald-800">
       <div className="flex items-center justify-between gap-2">
         <span className="deal-category flex items-center gap-2 text-sm font-bold text-emerald-800">
           <span className="deal-icon"><Icon className="size-5" aria-hidden="true" /></span>{deal.category}
         </span>
-        <span className="promo-sticker discount">10% הנחה</span>
+        <span className="promo-sticker discount">{offer.discount}% הנחה</span>
       </div>
       <p className="deal-caption mt-3 text-sm font-bold text-violet-800">{story.headline}</p>
       <h3 className="mt-1 text-lg font-black leading-7 text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h3>
@@ -44,13 +84,29 @@ function DealCard({ deal }: { deal: Deal }) {
           <span className="text-sm font-bold">{deal.category}</span>
         </div>
       )}
-      <p className="deal-quantity mb-5 mt-2 font-bold text-zinc-700">{deal.count ? `2 מארזים · ${offer.quantity}` : offer.quantity}</p>
-      <DealPrice deal={deal} />
-    </Link>
+      <div className="mt-auto pt-2" aria-live="polite" aria-atomic="true">
+        <PackPicker packs={packs} limit={limit} onChange={setPacks} compact />
+        {quote?.available && limit < maxPacks && <p className="text-xs font-bold text-slate-600">עד {limit} מארזים במלאי</p>}
+        <p className="deal-quantity mt-1 font-bold text-zinc-700">{offer.details}</p>
+        <p className="mt-1 text-sm font-bold text-violet-800"><bdi dir="ltr">{money(offer.perPack)}</bdi> למארז</p>
+        <span ref={marker} className="mt-2 block text-xs font-bold text-slate-600">מחיר סופי כולל מע״מ{quote === null && " · לבדיקה"}</span>
+        <div className="mt-1 flex flex-wrap items-baseline gap-2">
+          <strong className="text-3xl font-black text-emerald-800" dir="ltr">{money(offer.total)}</strong>
+          <del className="text-sm text-zinc-500" dir="ltr">{money(offer.regular)}</del>
+        </div>
+        <span className="deal-saving mt-2 block text-sm font-bold text-emerald-800">
+          <span className="shipping rounded-md px-1.5 py-0.5">משלוח חינם</span>{" "}
+          <span>חיסכון <bdi dir="ltr">{money(offer.regular - offer.total)}</bdi></span>
+        </span>
+      </div>
+      <Link prefetch={false} href={url} className="deal-action mt-4 rounded-xl px-3 py-3 text-center font-bold text-white after:absolute after:inset-0 after:rounded-2xl">
+        {unavailable ? "בירור זמינות" : "פרטי הדיל ומלאי"}
+      </Link>
+    </article>
   );
 }
 
-function DealCarousel() {
+function DealCarousel({ deals }: { deals: Deal[] }) {
   const [shown, setShown] = useState(18);
   const rail = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -69,7 +125,7 @@ function DealCarousel() {
     return () => observer.disconnect();
   }, []);
 
-  function move(direction: number, loaded: number) {
+  const move = useCallback((direction: number, loaded: number) => {
     const element = rail.current;
     if (!element || !element.firstElementChild) return;
     const step = element.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(element).columnGap);
@@ -81,7 +137,7 @@ function DealCarousel() {
     const next = direction > 0 && current >= end - 2 && loaded === deals.length ? 0 :
       direction < 0 && current <= 2 ? end : current + step * direction;
     element.scrollTo({ left: -next, behavior: Math.abs(next - current) > step * 2 ? "instant" : "smooth" });
-  }
+  }, [deals.length]);
 
   useEffect(() => {
     if (paused || hovered || !visible) return;
@@ -89,7 +145,7 @@ function DealCarousel() {
       if (!document.hidden) move(1, shown);
     }, 1050);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, visible, shown]);
+  }, [paused, hovered, visible, shown, move]);
 
   return (
     <div className="mt-5" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
@@ -113,6 +169,10 @@ function DealCarousel() {
         onDragStart={(event) => event.preventDefault()}
         onPointerDown={(event) => {
           moved.current = false;
+          if (event.target instanceof Element && event.target.closest("button")) {
+            setPaused(true);
+            return;
+          }
           if (event.pointerType === "mouse" && event.button === 0) {
             drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
           }
@@ -143,12 +203,25 @@ function DealCarousel() {
 
 export function DealCatalog({ full = false }: { full?: boolean }) {
   const Heading = full ? "h1" : "h2";
+  const [order, setOrder] = useState(deals);
+  useEffect(() => {
+    const shuffle = () => setOrder(mixDeals());
+    const frame = requestAnimationFrame(shuffle);
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) shuffle();
+    };
+    window.addEventListener("pageshow", restore);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", restore);
+    };
+  }, []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [limit, setLimit] = useState(full ? 24 : 6);
   const categories = Array.from(new Set(deals.map((deal) => deal.category)));
   const words = query.trim().toLowerCase().split(/\s+/);
-  const matches = deals.filter((deal) => {
+  const matches = order.filter((deal) => {
     const text = `${deal.name} ${deal.unit} ${deal.id} ${deal.category}`.toLowerCase();
     return (!category || deal.category === category) && words.every((word) => text.includes(word));
   });
@@ -160,8 +233,8 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
             <Image src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
             <div>
               <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">הדילים של וואשופ בישראל</Heading>
-              <p className="mt-2 text-lg font-bold text-zinc-800">שני מארזים, 10% הנחה ומשלוח חינם. בבית או בעבודה, אנחנו מגיעים אליכם!</p>
-              <p className="mt-1 text-base font-bold text-emerald-800">כל המחירים כוללים מע״מ. בוחרים, מעבירים ושולחים אישור בוואטסאפ.</p>
+              <p className="mt-2 text-lg font-bold text-zinc-800">2 מארזים ב־10% הנחה. כל מארז נוסף מוסיף 5% הנחה על כל ההזמנה, עד 50%!</p>
+              <p className="mt-1 text-base font-bold text-emerald-800">לחצו על הפלוס וראו איך המחיר למארז יורד. המחיר הסופי כולל מע״מ ומשלוח חינם.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -179,7 +252,7 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
             {categories.map((item) => <option key={item}>{item}</option>)}
           </select>
         </div>
-        {!query.trim() && !category ? <DealCarousel /> : <>
+        {!query.trim() && !category ? <DealCarousel deals={order} /> : <>
         <p className="my-4 text-sm text-zinc-700" aria-live="polite">{matches.length ? `מציגים ${Math.min(limit, matches.length)} מתוך ${matches.length} דילים` : "אין תוצאות. נסו מילה אחרת או בחרו את כל הקטגוריות."}</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {matches.slice(0, limit).map((deal) => <DealCard key={deal.id} deal={deal} />)}
@@ -190,7 +263,7 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
         </>}
         {full && !query.trim() && !category && <Link href="#deal-categories" className="mx-auto mt-5 block w-fit font-bold text-emerald-900 underline underline-offset-4">לכל המארזים לפי קטגוריה</Link>}
         {!full && <Link href="/deals" className="mx-auto mt-5 block w-fit font-bold text-emerald-900 underline underline-offset-4">לכל הדילים לפי קטגוריה</Link>}
-        {!query.trim() && !category && <DealBoard />}
+        {!query.trim() && !category && <DealBoard deals={order} />}
       </div>
     </section>
   );

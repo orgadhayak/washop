@@ -1,5 +1,6 @@
 export type Quote = {
   packAgorot: number;
+  stock: number;
   available: boolean;
   checkedAt: number;
 };
@@ -14,7 +15,10 @@ export function parseTopmed(html: string, id: string): Quote | null {
   if (code !== id || !price || !stock || !input || /\bdisabled\b/i.test(input)) return null;
   const packAgorot = Math.round(Number(price) * 100);
   if (!Number.isSafeInteger(packAgorot) || packAgorot < 1) return null;
-  return { packAgorot, available: Number(stock) >= 2 && !html.includes('id="product-last-unit"'), checkedAt: Date.now() };
+  const availablePacks = Number(stock);
+  if (!Number.isSafeInteger(availablePacks)) return null;
+  const available = availablePacks >= 2 && !html.includes('id="product-last-unit"');
+  return { packAgorot, stock: available ? availablePacks : 0, available, checkedAt: Date.now() };
 }
 
 export async function readTopmed(id: string): Promise<Quote | null> {
