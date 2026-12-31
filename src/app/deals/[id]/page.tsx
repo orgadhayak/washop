@@ -70,11 +70,12 @@ export default async function DealPage({ params }: Props) {
         <section className="rounded-2xl border border-emerald-200 p-6 sm:p-8">
           {deal.available ? (
             <>
-              <h2 className="text-2xl font-black">תשלום בשני צעדים</h2>
+              <h2 className="text-2xl font-black">תשלום מהיר בשני צעדים</h2>
+              <p className="mt-1 font-bold text-zinc-700">טק טק, בלי להזין אשראי באתר.</p>
               <div className="mt-4"><PaymentMarks /></div>
               <ol className="mt-5 list-decimal space-y-4 ps-5 leading-7 text-zinc-800">
                 <li>העבירו <strong dir="ltr">{money(offer.total)}</strong> ב־bit או PayBox למספר <strong dir="ltr">{dealPhone}</strong>.</li>
-                <li>שלחו בוואטסאפ צילום מסך של אישור התשלום, שם מלא וכתובת מלאה למשלוח.</li>
+                <li>שלחו בוואטסאפ צילום מסך של התשלום, שם וכתובת מלאה.</li>
               </ol>
             </>
           ) : (
@@ -87,7 +88,7 @@ export default async function DealPage({ params }: Props) {
             <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
             {deal.available ? "שליחת אישור בוואטסאפ" : "בירור זמינות בוואטסאפ"}
           </a>
-          {deal.available && <p className="mt-4 font-bold text-emerald-900">אחרי אימות התשלום, המוצר בדרך אליכם במשלוח חינם.</p>}
+          {deal.available && <p className="mt-4 text-lg font-black text-emerald-900">אחרי האישור, השליח בדרך אליכם מהמחסן. לבית או לעבודה, בחינם ומכל הלב!</p>}
           <p className="mt-4 text-sm leading-6 text-zinc-600">לשאלות, הזמנה בכמות גדולה או ביטול, פנו לצוות וואשופ במספר <bdi dir="ltr">{dealPhone}</bdi>. <Link href="/terms" className="underline">תנאי הרכישה</Link></p>
         </section>
       </div>

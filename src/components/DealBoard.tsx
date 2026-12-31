@@ -37,7 +37,7 @@ export function DealBoard() {
     <section className="deal-board mt-10" aria-labelledby="board-title">
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
         <div>
-          <h2 id="board-title" className="text-2xl font-black sm:text-4xl">לוח הדילים של וואשופ</h2>
+          <h2 id="board-title" className="text-3xl font-black sm:text-5xl">לוח הדילים של וואשופ</h2>
           <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · שני מארזים · משלוח חינם · מחירים נבדקו ב־31.12.2026</p>
         </div>
         <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-bold text-slate-900" onClick={() => setPaused(!paused)}>

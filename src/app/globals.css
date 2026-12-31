@@ -417,6 +417,51 @@ header.sticky::after, .deal-board::before {
   background: linear-gradient(115deg, #fff3ea, #f8f6ff 45%, #e8f9ff 75%, #edfdf4);
 }
 
+.home-hero-shell h1 {
+  font-size: clamp(2.5rem, 6.3vw, 5.8rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+
+.home-hero-shell .deal-headline {
+  color: #5124a6;
+  background: linear-gradient(100deg, #bb265e, #7735c9 48%, #155d98);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-block: .04em .1em;
+}
+
+.deal-intro :is(h1, h2) {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+
+.deal-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+.deal-card strong {
+  font-size: clamp(2rem, 2.8vw, 2.6rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.deal-card .deal-action {
+  padding-block: .95rem;
+  font-size: 1.15rem;
+}
+
+.deal-shelf .deal-intro { padding-block: .5rem; }
+.deal-board .board-row { font-size: 1.05rem; }
+.deal-board .board-row strong { font-size: 1.5rem; }
+.deal-board .board-row .board-name { line-height: 1.4; }
+
+@media (forced-colors: active) {
+  .home-hero-shell .deal-headline { -webkit-text-fill-color: currentColor; }
+}
+
 .deal-shelf {
   background: linear-gradient(145deg, #fff6f1, #f4f1ff 40%, #e8fafc 75%, #f9f9ed);
 }
@@ -444,6 +489,39 @@ main :is(a,button).rounded-full:hover, header a.rounded-full:hover { box-shadow:
   border-radius: 1.5rem;
   overflow: hidden;
   box-shadow: 0 20px 50px #2420471c;
+}
+
+.deal-headline {
+  display: block;
+  color: #5628ba;
+  font-weight: 900;
+}
+
+.promo-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .4rem .9rem;
+  border-radius: 1rem;
+  background: #ffdb64;
+  color: #332150;
+  font-size: 1rem;
+  font-weight: 900;
+  border: 2px solid white;
+  box-shadow: 0 3px 0 #24144520;
+  transform: rotate(-3deg);
+}
+
+.promo-sticker:nth-child(2) { background: #ff9aaf; transform: rotate(2deg); }
+.promo-sticker:nth-child(3) { background: #83f1d4; transform: rotate(-2deg); }
+.deal-card .promo-sticker { font-size: .9rem; padding: .3rem .7rem; }
+.deal-slide:nth-child(3n+1) .promo-sticker { background: #ffd664; }
+.deal-slide:nth-child(3n+2) .promo-sticker { background: #ffaabb; }
+.deal-slide:nth-child(3n+3) .promo-sticker { background: #97eadb; }
+.deal-shelf .deal-action { font-size: 1.05rem; }
+.deal-board .board-row strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .promo-sticker { font-size: .9rem; padding: .35rem .65rem; }
 }
 .board-head, .board-row {
   display: grid;

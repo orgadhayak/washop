@@ -136,18 +136,21 @@ export default function Home() {
               <ShieldCheck className="size-4" aria-hidden="true" />
               {siteConfig.trustLine}
             </div>
-            <p className="mt-5 text-sm font-black text-emerald-700">
-              וואשופ — אינדקס חנויות וירטואליות ומקוונות בוואטסאפ בישראל
-            </p>
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-tight text-zinc-950 sm:text-6xl">
-              חנויות וירטואליות ועסקים בישראל שאפשר למצוא וליצור איתם קשר בוואטסאפ
+              וואשופ ישראל <span className="deal-headline">דילים לפנים!</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-9 text-zinc-600 sm:text-xl">
-              וואשופ היא ספרייה של חנויות ונותני שירות ישראליים שנבדקים ידנית.
-              מחפשים לפי תחום, עיר או מוצר, פותחים קטלוג וואטסאפ ופונים ישירות
-              לעסק. בדילים של וואשופ קונים ישירות מצוות האתר.
+            <p className="mt-4 max-w-2xl text-xl font-bold leading-8 text-zinc-800 sm:text-2xl">
+              אנחנו מחפשים לכם את הדילים הכי טובים במדינה. אתם בוחרים, אנחנו שולחים!
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 flex flex-wrap gap-3">
+              <span className="promo-sticker">מארז כפול</span>
+              <span className="promo-sticker">10% הנחה</span>
+              <span className="promo-sticker">משלוח חינם</span>
+            </div>
+            <p className="mt-5 text-lg font-bold text-zinc-800">
+              תשלום מהיר! בוחרים דיל, מעבירים ב־bit או PayBox ושולחים אישור וכתובת בוואטסאפ.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="#deals" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-950 px-6 font-black text-white hover:bg-emerald-800">
                 <Tags className="size-5" aria-hidden="true" /> הדילים של וואשופ
               </Link>
@@ -175,7 +178,10 @@ export default function Home() {
                 Global · English
               </TrackedActionLink>
             </div>
-            <p className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-zinc-600">
+            <p className="mt-5 text-base font-bold text-zinc-700">
+              באינדקס של וואשופ תמצאו חנויות וירטואליות ועסקים בישראל עם קשר ישיר בוואטסאפ.
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-zinc-600">
               <BadgeCheck className="size-4 text-emerald-600" aria-hidden="true" />
               כל חנות נבדקת ידנית לפני שהיא מופיעה באתר.
             </p>

@@ -34,7 +34,7 @@ function DealCard({ deal }: { deal: Deal }) {
         <span className="flex items-center gap-2 text-sm font-bold text-emerald-800">
           <span className="deal-icon"><Icon className="size-5" aria-hidden="true" /></span>{deal.category}
         </span>
-        <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-950">10% הנחה</span>
+        <span className="promo-sticker rounded-full bg-amber-100 px-3 py-1 text-sm font-black text-amber-950">10% הנחה</span>
       </div>
       <h3 className="mt-4 text-lg font-black leading-7 text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h3>
       {dealImages[deal.id] && (
@@ -166,7 +166,8 @@ export function DealCatalog({ full = false }: { full?: boolean }) {
         <div className="deal-intro flex flex-wrap items-center justify-between gap-4">
           <div>
             <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">הדילים של וואשופ</Heading>
-            <p className="mt-2 text-lg font-bold text-zinc-800">שני מארזים מאותו מוצר, 10% הנחה ומשלוח חינם</p>
+            <p className="mt-2 text-lg font-bold text-zinc-800">שני מארזים, 10% הנחה ומשלוח חינם. בבית או בעבודה, אנחנו מגיעים אליכם!</p>
+            <p className="mt-1 text-base font-bold text-emerald-800">בלי להזין אשראי באתר. בוחרים, מעבירים ושולחים אישור בוואטסאפ.</p>
           </div>
           <PaymentMarks />
         </div>
