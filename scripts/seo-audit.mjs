@@ -23,6 +23,7 @@ const staticRoutes = [
   "/contact",
   "/blog",
   "/partners",
+  "/deals",
   "/privacy",
   "/terms",
   "/accessibility",
@@ -203,10 +204,11 @@ function csvEscape(value) {
   return `"${text.replaceAll('"', '""')}"`;
 }
 
-const [categorySource, shopSource, blogSource] = await Promise.all([
+const [categorySource, shopSource, blogSource, dealSource] = await Promise.all([
   readFile("src/data/categories.ts", "utf8"),
   readFile("src/data/shops.ts", "utf8"),
   readFile("src/data/blog.ts", "utf8"),
+  readFile("src/data/deals.json", "utf8"),
 ]);
 
 const routes = [
@@ -214,6 +216,7 @@ const routes = [
   ...extractSlugs(categorySource).map((slug) => `/category/${slug}`),
   ...extractSlugs(shopSource).map((slug) => `/shop/${slug}`),
   ...extractSlugs(blogSource).map((slug) => `/blog/${slug}`),
+  ...JSON.parse(dealSource).map(({ id }) => `/deals/${id}`),
 ].filter((value, index, all) => all.indexOf(value) === index);
 
 const sitemapResponse = await fetchWithTimeout(new URL("/sitemap.xml", baseUrl));

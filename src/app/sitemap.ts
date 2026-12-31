@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
+import { deals } from "@/lib/deals";
 import { shops } from "@/data/shops";
 import {
   getActiveCategoriesWithCounts,
@@ -8,16 +9,17 @@ import {
 import { siteConfig } from "@/lib/site";
 
 const staticRoutes = [
-  { route: "", priority: 1, lastModified: "2026-12-03" },
+  { route: "", priority: 1, lastModified: "2026-12-31" },
+  { route: "/deals", priority: 0.9, lastModified: "2026-12-31" },
   { route: "/global", priority: 0.8, lastModified: "2026-12-12" },
   { route: "/shops", priority: 0.7, lastModified: "2026-12-03" },
   { route: "/add-store", priority: 0.7, lastModified: "2026-12-12" },
-  { route: "/about", priority: 0.7, lastModified: "2026-12-03" },
+  { route: "/about", priority: 0.7, lastModified: "2026-12-31" },
   { route: "/contact", priority: 0.7 },
   { route: "/blog", priority: 0.7, lastModified: "2026-12-04" },
   { route: "/partners", priority: 0.7, lastModified: "2026-12-12" },
-  { route: "/privacy", priority: 0.7 },
-  { route: "/terms", priority: 0.7 },
+  { route: "/privacy", priority: 0.7, lastModified: "2026-12-31" },
+  { route: "/terms", priority: 0.7, lastModified: "2026-12-31" },
   { route: "/accessibility", priority: 0.7 },
 ];
 
@@ -58,6 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(lastModified ? { lastModified: new Date(lastModified) } : {}),
       changeFrequency: "weekly" as const,
       priority,
+    })),
+    ...deals.map((deal) => ({
+      url: `${siteConfig.domain}/deals/${deal.id}`,
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
     })),
     ...activeCategories.map((category) => ({
       url: `${siteConfig.domain}/category/${category.slug}`,

@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { CategoryGrid } from "@/components/CategoryGrid";
+import { DealCatalog } from "@/components/DealCatalog";
 import { HeroVisual } from "@/components/HeroVisual";
 import { HomeStoresMomentum } from "@/components/HomeStoresMomentum";
 import { ResponsiveSearchInput } from "@/components/ResponsiveSearchInput";
@@ -60,12 +61,12 @@ const benefits = [
 
 export default function Home() {
   const faqItems = [
-    ["מהו וואשופ?", "וואשופ היא ספריית גילוי ואינדקס של חנויות ועסקים שמציגים מוצרים או שירותים ומאפשרים קשר ישיר בוואטסאפ. וואשופ אינה צד בעסקה ואינה מבצעת תשלומים."],
+    ["מהו וואשופ?", "וואשופ היא ספרייה של חנויות ועסקים עם קשר ישיר בוואטסאפ. לצד האינדקס, צוות וואשופ מציע דילים על מארזים כפולים עם משלוח חינם."],
     ["איך מוצאים חנות בוואשופ?", "מחפשים לפי קטגוריה, עיר, מוצר או שם עסק, פותחים את הכרטיס ובודקים את הקטלוג או פונים ישירות לבית העסק."],
     ["איך מוסיפים עסק או חנות?", "שולחים פרטים דרך עמוד הוספת החנות. צוות וואשופ בודק את העסק ידנית, והגשה אינה מבטיחה אישור או פרסום."],
     ["האם וואשופ מתאימה גם לנותני שירות ולעסקים בלי אתר?", "כן. אפשר לשלוח בקשה גם לעסק שנותן שירות דרך וואטסאפ וגם אם אין עדיין אתר או קטלוג מוכן. מתחילים במייל ליצירת קשר, והצוות בודק אילו פרטים דרושים לפני פרסום."],
     ["האם אפשר ליצור קשר עם העסק דרך וואטסאפ?", "כן. בכרטיסים המאושרים אפשר לפתוח קטלוג או לשלוח הודעה ישירה, ולאשר מול העסק את כל פרטי ההתקשרות."],
-    ["האם וואשופ מבצעת את התשלום?", "לא. התשלום, המשלוח, ההחזרות והשירות מסוכמים ישירות בין הלקוח לבין העסק."],
+    ["איך משלמים על דיל של וואשופ?", "בדילים של וואשופ מעבירים את הסכום המופיע בעמוד הדיל ב־bit או PayBox ומצרפים אישור בוואטסאפ. בקנייה מחנות באינדקס התשלום והמשלוח מסוכמים ישירות מול החנות."],
     ["האם וואשופ אחראית לשירות שהעסק מספק?", "לא. וואשופ בודקת חנויות לפני פרסום, אך העסק אחראי למוצרים, למחירים, לתנאים ולשירות שהוא מספק."],
   ];
   const jsonLd = [
@@ -144,9 +145,12 @@ export default function Home() {
             <p className="mt-6 max-w-2xl text-lg leading-9 text-zinc-600 sm:text-xl">
               וואשופ היא ספרייה של חנויות ונותני שירות ישראליים שנבדקים ידנית.
               מחפשים לפי תחום, עיר או מוצר, פותחים קטלוג וואטסאפ ופונים ישירות
-              לעסק. וואשופ אינה חנות, מערכת סליקה או צד בעסקה.
+              לעסק. בדילים של וואשופ קונים ישירות מצוות האתר.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="#deals" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-950 px-6 font-black text-white hover:bg-emerald-800">
+                <Tags className="size-5" aria-hidden="true" /> הדילים של וואשופ
+              </Link>
               <TrackedActionLink
                 href="/add-store"
                 eventName="seller_cta_click"
@@ -190,6 +194,7 @@ export default function Home() {
         </div>
       </section>
 
+      <DealCatalog />
       <section aria-labelledby="join-washop-heading" className="border-b border-emerald-100 bg-emerald-50 py-10 sm:py-12">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
           <div>
@@ -343,7 +348,7 @@ export default function Home() {
           <SectionHeader
             eyebrow="מדריך קצר"
             title="איך מגלים חנויות וואטסאפ בוואשופ?"
-            description="הספרייה נועדה לעזור ללקוחות למצוא עסקים פעילים ולפנות אליהם ישירות, בלי להפוך את וואשופ לצד בעסקה."
+            description="בספריית החנויות אפשר למצוא עסקים פעילים ולפנות אליהם ישירות."
           />
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <div className="rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">

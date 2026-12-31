@@ -6,7 +6,7 @@ import { Mail, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { HomeLogoLink } from "@/components/HomeLogoLink";
 import { createChatUrl } from "@/lib/whatsapp";
-import { siteConfig } from "@/lib/site";
+import { dealPhone, siteConfig } from "@/lib/site";
 
 const footerLinks = [
   { label: "אודות", href: "/about" },
@@ -30,6 +30,7 @@ type FooterProps = {
 
 export function Footer({ activeCategories }: FooterProps) {
   const pathname = usePathname();
+  const isDeal = pathname === "/deals" || pathname.startsWith("/deals/");
   const isGlobal = pathname === "/global" || englishArticleRoutes.includes(pathname);
 
   if (isGlobal) {
@@ -180,8 +181,8 @@ export function Footer({ activeCategories }: FooterProps) {
           <div className="mt-3 space-y-3 text-sm text-zinc-600">
             <a
               href={createChatUrl(
-                siteConfig.whatsappIntlPhone,
-                siteConfig.whatsappIntroMessage,
+                isDeal ? dealPhone : siteConfig.whatsappIntlPhone,
+                isDeal ? "שלום, יש לי שאלה על הדילים של וואשופ." : siteConfig.whatsappIntroMessage,
               )}
               className="flex items-center gap-2 transition hover:text-emerald-700"
               target="_blank"

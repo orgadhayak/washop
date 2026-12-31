@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fbfaff;
+  --foreground: #181b36;
   --whatsapp-green: #00a884;
   --whatsapp-green-dark: #008f72;
 }
@@ -69,7 +69,7 @@ html {
 .home-hero-shell {
   isolation: isolate;
   position: relative;
-  background: #ffffff;
+  background: radial-gradient(ellipse at 14% 45%, #ffe3c4, transparent 40%), linear-gradient(130deg, #d6fbf6, #f0eaff 65%, #fff5dd);
 }
 
 .home-hero-shell::before {
@@ -81,31 +81,20 @@ html {
 }
 
 .home-search-band {
-  background-color: var(--whatsapp-green);
-  background-image: none;
+  background: linear-gradient(112deg, #126258, #264f7e 58%, #6540b7);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
 }
 
 .home-mint-band {
-  background: #ffffff;
+  background: #e8fcf6;
 }
 
 .home-fresh-band {
-  background: #ffffff;
+  background: #f4efff;
 }
 
 .home-whatsapp-band {
-  background-color: var(--whatsapp-green);
-  background-image: none;
-}
-
-/* Keep the public palette crisp: surfaces are white, while green is reserved
-   for intentional bands, actions and accents. */
-.bg-emerald-50,
-.bg-emerald-50\/50,
-.bg-emerald-50\/60,
-.bg-emerald-50\/80 {
-  background-color: #ffffff !important;
+  background: linear-gradient(120deg, #193757, #006d60);
 }
 
 .home-mascot-stage {
@@ -267,4 +256,156 @@ html {
 .brand-symbol {
   flex: 0 0 auto;
   object-fit: contain;
+}
+
+header.sticky {
+  border-bottom: 1px solid #ded5f7;
+  box-shadow: 0 5px 18px #3225630b;
+}
+
+header nav a:hover, header nav a[href="/deals"] {
+  background: #eee7ff;
+  color: #532aa1;
+}
+
+main :is(a, button).bg-emerald-600,
+header a.bg-emerald-600 {
+  background: linear-gradient(145deg, #008472, #006b60);
+  box-shadow: 0 4px 0 #034d45, 0 9px 18px #005e461f;
+}
+
+main :is(a, button).bg-emerald-600:hover,
+header a.bg-emerald-600:hover {
+  background: linear-gradient(145deg, #087563, #00594e);
+}
+
+main :is(a, button).bg-emerald-600:active,
+header a.bg-emerald-600:active,
+.rail-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #034d45;
+}
+
+main :is(article, section, aside, div).bg-white.rounded-xl {
+  box-shadow: 0 8px 22px #3027610d;
+}
+
+.home-hero-shell h1 {
+  color: #1c1b41;
+  text-wrap: balance;
+}
+
+.home-hero-shell a[href="#deals"], .deal-action {
+  background: linear-gradient(135deg, #6742c8, #47249e);
+  box-shadow: 0 4px 0 #361c77, 0 8px 15px #4b219423;
+}
+
+.deal-shelf {
+  background: linear-gradient(145deg, #ede9fe, #f6f1ff 55%, #e2f9f7);
+  border-block: 1px solid #dfd8f6;
+}
+
+.deal-intro {
+  position: relative;
+  isolation: isolate;
+  min-height: 10rem;
+}
+
+.deal-art {
+  width: min(30%, 20rem);
+  height: auto;
+  border-radius: 2rem;
+  mix-blend-mode: multiply;
+}
+
+.deal-shelf :is(input, select) {
+  color: #201855;
+  outline-offset: 3px;
+}
+
+.deal-rail {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0 1.25rem;
+  cursor: grab;
+  user-select: none;
+  scrollbar-color: #987add #ebe5fc;
+}
+
+.deal-rail:active {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.deal-slide {
+  flex: 0 0 min(88%, 23rem);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.deal-card {
+  background: linear-gradient(165deg, #fff, #fff 65%, #f9f7ff);
+  border-color: #e0d8f4;
+  box-shadow: 0 5px 0 #dcd3f1, 0 10px 16px #41256910;
+}
+
+.deal-card:hover {
+  border-color: #9680dc;
+  box-shadow: 0 6px 0 #bca8f1, 0 12px 20px #4d25851f;
+}
+
+.deal-icon {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #aaf6de, #64d6c8);
+  color: #064840;
+  border-radius: 0.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  box-shadow: inset 0 2px 2px #ffffffa1, 0 3px 0 #3ca49b;
+}
+
+.deal-card .bg-amber-100 {
+  background: #ffd578;
+  color: #512a05;
+  box-shadow: 0 2px 0 #e9a744;
+}
+
+.rail-button {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #452581;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid #d4c6f8;
+  box-shadow: 0 3px 0 #cfbff0;
+  cursor: pointer;
+}
+
+.rail-button:hover {
+  background: #512c98;
+  color: white;
+}
+
+@media (min-width: 720px) {
+  .deal-slide { flex-basis: calc((100% - 1rem) / 2); }
+}
+
+@media (min-width: 1024px) {
+  .deal-slide { flex-basis: calc((100% - 2rem) / 3); }
+}
+
+@media (max-width: 640px) {
+  .deal-art { width: 10rem; margin-inline: auto; }
+  .deal-intro { gap: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .deal-card, .deal-action { transition: none; }
 }

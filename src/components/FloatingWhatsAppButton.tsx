@@ -1,14 +1,19 @@
+"use client";
+
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
-import { siteConfig } from "@/lib/site";
+import { dealPhone, siteConfig } from "@/lib/site";
 import { createChatUrl } from "@/lib/whatsapp";
 
 export function FloatingWhatsAppButton() {
+  const pathname = usePathname();
+  const isDeal = pathname === "/deals" || pathname.startsWith("/deals/");
   return (
     <TrackedActionLink
       href={createChatUrl(
-        siteConfig.whatsappIntlPhone,
-        siteConfig.whatsappIntroMessage,
+        isDeal ? dealPhone : siteConfig.whatsappIntlPhone,
+        isDeal ? "שלום, יש לי שאלה על הדילים של וואשופ." : siteConfig.whatsappIntroMessage,
       )}
       target="_blank"
       rel="noreferrer"
