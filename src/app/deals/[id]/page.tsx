@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const deal = await findDeal(params);
   const story = dealStory(deal);
   const title = `${getOffer(deal).title} | דיל בוואשופ`;
-  const description = `${deal.name} · ${offerText(deal)} מחיר סופי כולל מע״מ ומשלוח חינם. ${canOrderDirectly(deal) ? "תשלום ב־bit או PayBox." : "לבדיקת זמינות בוואטסאפ."}`;
+  const description = `${deal.name} · ${offerText(deal)} מחיר סופי כולל מע״מ ומשלוח חינם. ${canOrderDirectly(deal) ? "תשלום ב־bit, ב־PayBox או בהעברה בנקאית." : "לבדיקת זמינות בוואטסאפ."}`;
   const url = `/deals/${deal.id}`;
   const images = story.src ? [{ url: story.src, alt: story.alt }] : [siteConfig.ogImage];
   return {

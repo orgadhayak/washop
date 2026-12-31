@@ -32,7 +32,7 @@ export function PaymentNote({ category }: { category: string }) {
     <div className="mt-4 rounded-xl bg-emerald-50 p-4">
       <p className="flex items-center gap-2 font-black text-emerald-900">
         <ShieldCheck className="size-6 shrink-0" aria-hidden="true" />
-        תשלום מאובטח באפליקציית bit או PayBox
+        תשלום מאובטח באפליקציית הבנק, ב־bit או ב־PayBox
       </p>
       <p className="mt-1 text-sm font-bold text-zinc-800">בלי לפתוח חשבון בוואשופ ובלי להזין כאן פרטי אשראי.</p>
       <p className="mt-2 font-bold text-violet-800">{message}</p>

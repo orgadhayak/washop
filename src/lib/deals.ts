@@ -78,13 +78,17 @@ export function dealPath(deal: Deal, packs?: number) {
   return `/deals/${deal.id}${packs === undefined ? "" : `?packs=${packs}`}`;
 }
 
-export type PaymentMethod = "bit" | "PayBox";
+export const paymentMethods = ["bit", "PayBox", "העברה בנקאית"] as const;
+export type PaymentMethod = typeof paymentMethods[number];
 
 export function getPaymentRequestChat(deal: Deal, offer: ReturnType<typeof getOffer>, method: PaymentMethod) {
   const link = new URL(dealPath(deal, offer.packs), siteConfig.domain);
   link.hash = "order";
+  const request = method === "העברה בנקאית"
+    ? "שלום וואשופ, אשמח לקבל בקשת תשלום בהעברה בנקאית עם פרטי החשבון להעברה."
+    : `שלום וואשופ, אשמח לקבל בקשת תשלום ב־${method} למספר שממנו אני כותב/ת.`;
   const message = [
-    `שלום וואשופ, אשמח לקבל בקשת תשלום ב־${method} למספר שממנו אני כותב/ת.`,
+    request,
     `${deal.name} · מק״ט ${deal.id}`,
     `כמות: ${offer.label}${deal.count > 1 ? ` · סה״כ ${offer.details}` : ""}`,
     `לתשלום: ${money(offer.total)} אחרי ${offer.discount}% הנחה, כולל מע״מ ומשלוח חינם.`,

@@ -6,7 +6,7 @@ import { MessageCircle, Truck } from "lucide-react";
 import { PackPicker } from "@/components/PackPicker";
 import { PaymentNote } from "@/components/PaymentNote";
 import { PaymentMark } from "@/components/PaymentMarks";
-import { averageMoney, currentOffer, dealPhone, getBulkChat, getDealChat, getPaymentRequestChat, maxPacks, money, offerText, orderUnit, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, dealPhone, getBulkChat, getDealChat, getPaymentRequestChat, maxPacks, money, offerText, orderUnit, paymentMethods, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
 
 export function DealCheckout({ deal }: { deal: Deal }) {
@@ -116,19 +116,19 @@ export function DealCheckout({ deal }: { deal: Deal }) {
             <div className="mt-3 rounded-xl bg-indigo-50 p-3 sm:p-4">
               <h3 className="font-black text-indigo-950">קבלו בקשת תשלום מאיתנו</h3>
               <p className="mt-1 text-sm leading-6">
-                בחרו אפליקציה ושלחו את ההודעה המוכנה בוואטסאפ. נשלח בקשת תשלום בסך <bdi dir="ltr" className="font-black">{money(offer.total)}</bdi> למספר שממנו כתבתם.
+                בחרו איך לשלם ושלחו את ההודעה המוכנה בוואטסאפ. נשלח לכם בקשת תשלום בסך <bdi dir="ltr" className="font-black">{money(offer.total)}</bdi> לפי הבחירה שלכם.
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                {(["bit", "PayBox"] as const).map((method) => (
+              <div className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2">
+                {paymentMethods.map((method) => (
                   <a key={method} href={getPaymentRequestChat(deal, offer, method)} target="_blank" rel="noreferrer"
-                    aria-label={`בקשת תשלום ב־${method} דרך וואטסאפ`}
-                    className="flex min-h-22 flex-col items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-white px-1 py-2 text-sm font-bold text-indigo-800 hover:border-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-700">
-                    <span className="flex h-10 items-center"><PaymentMark method={method} /></span>
+                    aria-label={method === "העברה בנקאית" ? "בקשת תשלום בהעברה בנקאית דרך וואטסאפ" : `בקשת תשלום ב־${method} דרך וואטסאפ`}
+                    className="flex min-h-24 min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-indigo-200 bg-white px-1 py-2 text-center text-xs font-bold text-indigo-800 hover:border-indigo-600 focus-visible:outline-2 focus-visible:outline-indigo-700 sm:text-sm">
+                    <span className="flex min-h-12 max-w-full items-center"><PaymentMark method={method} /></span>
                     <span>בקשת תשלום</span>
                   </a>
                 ))}
               </div>
-              <p className="mt-2 text-sm leading-6">אחרי התשלום, שלחו שם מלא וכתובת למשלוח באותו צ׳אט.</p>
+              <p className="mt-2 text-sm leading-6">בהעברה בנקאית תקבלו את פרטי החשבון בוואטסאפ. אחרי התשלום שלחו שם מלא וכתובת למשלוח באותו צ׳אט.</p>
             </div>
             <h3 className="mt-5 font-black">מעדיפים להעביר ישירות?</h3>
             <ol className="mt-3 list-decimal space-y-2 ps-5 leading-6 text-zinc-800">
