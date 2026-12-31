@@ -35,6 +35,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Beacon sets its position inline after loading. Keep the right side clear for WhatsApp. */
+iframe[data-beacon-chat] {
+  left: 0 !important;
+  right: auto !important;
+}
+
 ::selection {
   background: #bbf7d0;
   color: #052e16;
