@@ -1,0 +1,33 @@
+export type Quote = {
+  packAgorot: number;
+  available: boolean;
+  checkedAt: number;
+};
+
+// Only use the selected product's purchase box. Related items have their own prices and stock.
+export function parseTopmed(html: string, id: string): Quote | null {
+  const code = html.match(/<span\s+id="product-page-barcode"[^>]*>\s*([^<]+)</i)?.[1].trim();
+  const price = html.match(/<div\s+class="single-price"[^>]*>\s*<span\s+class="price"[^>]*>\s*(\d+(?:\.\d{1,2})?)\s*₪\s*<\/span>/i)?.[1];
+  const purchase = html.match(/<div\s+id="product-purchase"[^>]*>([\s\S]*?)<button\s+class="add-to-cart-button\b/i)?.[1];
+  const input = purchase?.match(/<input\b[^>]*\bid="product-quantity"[^>]*>/i)?.[0];
+  const stock = input?.match(/\bmax="(\d+)"/i)?.[1];
+  if (code !== id || !price || !stock || !input || /\bdisabled\b/i.test(input)) return null;
+  const packAgorot = Math.round(Number(price) * 100);
+  if (!Number.isSafeInteger(packAgorot) || packAgorot < 1) return null;
+  return { packAgorot, available: Number(stock) >= 2 && !html.includes('id="product-last-unit"'), checkedAt: Date.now() };
+}
+
+export async function readTopmed(id: string): Promise<Quote | null> {
+  try {
+    const response = await fetch(`https://www.topmed.co.il/product/${id}`, {
+      cache: "no-store",
+      redirect: "error",
+      signal: AbortSignal.timeout(6500),
+      headers: { "User-Agent": "WaShop/1.0 (+https://washop.co.il/)" },
+    });
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return null;
+    return parseTopmed(await response.text(), id);
+  } catch {
+    return null;
+  }
+}

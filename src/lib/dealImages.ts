@@ -1,7 +1,14 @@
-type DealImage = { src: string; alt: string };
+import media from "@/data/deal-media.json";
+import type { Deal } from "@/lib/deals";
 
-export const dealImages: Record<string, DealImage> = {
-  "804": { src: "/brand/deal-muslin.webp", alt: "המחשה של שני מארזי חיתולי טטרה מבד" },
-  "805": { src: "/brand/deal-flannel.webp", alt: "המחשה של שני מארזי חיתולי פלנל" },
-  "96409": { src: "/brand/deal-2032.webp", alt: "סוללת כפתור Duracell מסדרת 2032" },
-};
+const entries: Record<string, { image: string; headline: string; copy: string }> = media;
+
+export function dealStory(deal: Deal) {
+  const { image, headline, copy } = entries[deal.id];
+  return {
+    headline,
+    copy,
+    src: image ? `/brand/deal-${image}.webp` : null,
+    alt: `המחשה של ${deal.name}`,
+  };
+}

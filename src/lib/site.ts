@@ -29,6 +29,8 @@ export const siteConfig = {
 export const mainNavigation = [
   { label: "ראשי", href: "/" },
   { label: "דילים", href: "/deals" },
+  { label: "לוח המבצעים", href: "/deals#deal-board" },
+  { label: "כל המארזים", href: "/deals#deal-categories" },
   { label: "חנויות", href: "/shops" },
   { label: "קטגוריות", href: "/#categories" },
   { label: "הוספת חנות", href: "/add-store" },

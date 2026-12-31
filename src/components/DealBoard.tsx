@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import { deals, getOffer, money } from "@/lib/deals";
+import { dealStory } from "@/lib/dealImages";
+import { DealPrice } from "@/components/DealPrice";
+import { deals, getOffer } from "@/lib/deals";
 
 export function DealBoard() {
   const list = useRef<HTMLDivElement>(null);
@@ -29,16 +31,16 @@ export function DealBoard() {
       const atEnd = element.scrollTop + element.clientHeight >= element.scrollHeight - 2;
       const row = Array.from(element.children).find((child) => (child as HTMLElement).offsetTop > element.scrollTop + 2);
       element.scrollTo({ top: atEnd ? 0 : (row as HTMLElement | undefined)?.offsetTop ?? 0, behavior: atEnd ? "instant" : "smooth" });
-    }, 1600);
+    }, 800);
     return () => window.clearInterval(timer);
   }, [paused, visible, hovered]);
 
   return (
-    <section className="deal-board mt-10" aria-labelledby="board-title">
+    <section id="deal-board" className="deal-board mt-10 scroll-mt-36" aria-labelledby="board-title">
       <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8">
         <div>
           <h2 id="board-title" className="text-3xl font-black sm:text-5xl">לוח הדילים של וואשופ</h2>
-          <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · שני מארזים · משלוח חינם · מחירים נבדקו ב־31.12.2026</p>
+          <p className="mt-2 text-sm text-slate-300">{deals.length} דילים · שני מארזים · משלוח חינם · המחירים כוללים מע״מ</p>
         </div>
         <button className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 font-bold text-slate-900" onClick={() => setPaused(!paused)}>
           {paused ? <Play size={18} /> : <Pause size={18} />}
@@ -46,7 +48,7 @@ export function DealBoard() {
         </button>
       </div>
       <div className="board-head" aria-hidden="true">
-        <span>מוצר</span><span>כמות בדיל</span><span>לפני הנחה</span><span>הנחה</span><span>מחיר סופי</span><span>הזמנה</span>
+        <span>מוצר</span><span>כמות בדיל</span><span>לפני הנחה</span><span>הנחה</span><span>מחיר סופי כולל מע״מ</span><span>הזמנה</span>
       </div>
       <div className="board-rows relative" ref={list} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         onScroll={(event) => {
@@ -60,12 +62,9 @@ export function DealBoard() {
           const offer = getOffer(deal);
           return (
             <Link key={deal.id} prefetch={false} href={`/deals/${deal.id}`} className="board-row">
-              <span className="board-name">{deal.name}</span>
+              <span className="board-name">{deal.name}<small className="block text-sm font-normal text-slate-300">{dealStory(deal).headline}</small></span>
               <span>{offer.quantity}</span>
-              <del dir="ltr">{money(offer.regular)}</del>
-              <span className="board-discount">10% הנחה</span>
-              <strong dir="ltr">{money(offer.total)}</strong>
-              <span className="board-status">{deal.available ? "לפרטי הדיל ←" : "בירור זמינות ←"}</span>
+              <DealPrice deal={deal} row />
             </Link>
           );
         })}

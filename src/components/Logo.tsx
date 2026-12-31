@@ -21,7 +21,7 @@ export function Logo() {
         priority
       />
       <span dir="ltr" className="brand-wordmark inline-flex items-baseline">
-        <span className="text-[#232326]">wa</span><span className="text-[#00bf36]">shop</span><span className="text-xs font-bold text-[#2f2f32] sm:text-base">.co.il</span>
+        <span className="text-[#1E1B4B]">wa</span><span className="text-[#00A86B]">shop</span><span className="text-xs font-bold text-[#2f2f32] sm:text-base">.co.il</span>
       </span>
     </HomeLogoLink>
   );

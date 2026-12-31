@@ -27,22 +27,24 @@ export function Header() {
   const actionHref = isGlobal ? "/global#apply" : "/add-store";
   const actionLabel = isGlobal ? "Apply" : "הוספת חנות";
 
+  const currentPage = pathname.startsWith("/deals/") ? "/deals" : pathname;
+
   return (
     <header
-      className="sticky top-0 z-40 border-b border-emerald-200/80 bg-white/95 shadow-sm shadow-emerald-950/5 backdrop-blur"
+      className="sticky top-0 z-40 bg-white"
       dir={isGlobal ? "ltr" : "rtl"}
       lang={isGlobal ? "en" : "he"}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Logo />
         <nav
-          className="hidden items-center gap-1 text-sm font-semibold text-zinc-700 xl:flex"
+          className="hidden items-center gap-1 whitespace-nowrap text-sm font-semibold text-zinc-700 2xl:flex"
           aria-label={isGlobal ? "Primary navigation" : "ניווט ראשי"}
         >
           {navigation.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              href={item.href} aria-current={item.href === currentPage ? "page" : undefined}
               onClick={() => {
                 if (item.href === "/global" || (isGlobal && item.href === "/")) {
                   trackSafeEvent("language_or_global_switch", {
@@ -51,7 +53,7 @@ export function Header() {
                   });
                 }
               }}
-              className="rounded-full px-3 py-2 transition hover:bg-emerald-50 hover:text-emerald-700"
+              className="rounded-full px-2.5 py-2 transition hover:bg-emerald-50 hover:text-emerald-700"
             >
               {item.label}
             </Link>
@@ -66,7 +68,7 @@ export function Header() {
               locale: isGlobal ? "en" : "he",
             })
           }
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+          className="inline-flex h-11 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-full bg-emerald-600 px-4 text-sm font-bold text-white shadow-sm shadow-emerald-700/20 transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
         >
           {isGlobal ? (
             <Globe2 className="size-4" aria-hidden="true" />
@@ -77,13 +79,13 @@ export function Header() {
         </Link>
       </div>
       <nav
-          className="green-scrollbar flex gap-1 overflow-x-auto border-t border-emerald-950/5 px-4 py-2 text-sm font-semibold text-zinc-700 xl:hidden"
+          className="green-scrollbar flex gap-1 overflow-x-auto border-t border-emerald-950/5 px-4 py-2 text-sm font-semibold text-zinc-700 2xl:hidden"
         aria-label={isGlobal ? "Secondary navigation" : "ניווט משני"}
       >
         {navigation.map((item) => (
           <Link
             key={item.href}
-            href={item.href}
+            href={item.href} aria-current={item.href === currentPage ? "page" : undefined}
             onClick={() => {
               if (item.href === "/global" || (isGlobal && item.href === "/")) {
                 trackSafeEvent("language_or_global_switch", {

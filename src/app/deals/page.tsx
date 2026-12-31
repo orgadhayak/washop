@@ -4,8 +4,8 @@ import { DealCatalog } from "@/components/DealCatalog";
 import { deals, getOffer } from "@/lib/deals";
 
 export const metadata: Metadata = {
-  title: "דילים על מארזים כפולים בוואשופ",
-  description: "שני מארזים מאותו מוצר ב־10% הנחה ומשלוח חינם. בחרו דיל, בדקו את הכמות והמחיר הסופי ושלמו ב־bit או PayBox.",
+  title: "דילים על מארזים כפולים | וואשופ ישראל",
+  description: "מבצעים על חיתולי בד, מגבונים, מוצרי תינוקות, טיפוח והיגיינה. שני מארזים ב־10% הנחה, מחיר סופי כולל מע״מ ומשלוח חינם. בדקו מלאי ושלמו ב־bit או PayBox.",
   alternates: { canonical: "/deals" },
 };
 
@@ -13,7 +13,15 @@ export default function DealsPage() {
   return (
     <>
       <DealCatalog full />
-      <nav aria-label="כל המארזים" className="mx-auto max-w-7xl space-y-4 px-4 py-10">
+      <section className="mx-auto max-w-7xl px-4 pt-10">
+        <h2 className="text-2xl font-black">דילים לפי מה שצריך בבית</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link href="/deals/804" className="rounded-2xl bg-amber-50 p-5 font-bold text-amber-950">חיתולי טטרה מבד · 12 חיתולים בשני מארזים</Link>
+          <Link href="/deals/65082" className="rounded-2xl bg-violet-100 p-5 font-bold text-violet-950">מגבוני קמיל בלו · 8 חבילות של 64 מגבונים</Link>
+          <Link href="/deals/71045" className="rounded-2xl bg-teal-50 p-5 font-bold text-teal-950">מברשות שיניים WISDOM · שתי שלישיות</Link>
+        </div>
+      </section>
+      <nav id="deal-categories" aria-label="כל המארזים" className="mx-auto max-w-7xl scroll-mt-36 space-y-4 px-4 py-10">
         <h2 className="text-2xl font-black">כל המארזים לפי קטגוריה</h2>
         {Array.from(new Set(deals.map((deal) => deal.category))).map((category) => (
           <details key={category} className="rounded-xl border border-emerald-200 p-4">
