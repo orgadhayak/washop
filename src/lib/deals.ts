@@ -2,7 +2,7 @@ import catalog from "@/data/deals.json";
 import singles from "@/data/single-deals.json";
 import { createChatUrl } from "@/lib/whatsapp";
 
-import { dealPhone } from "@/lib/site";
+import { dealPhone, siteConfig } from "@/lib/site";
 export { dealPhone };
 export type Deal = (typeof catalog)[number] & { image?: string };
 export const deals: Deal[] = [
@@ -72,6 +72,25 @@ export function currentOffer(deal: Deal, price: number | undefined, selected?: n
   const minimum = minimumQuantity(current);
   const offer = getOffer(current, Math.max(minimum, selected ?? minimum));
   return { offer, minimum, current };
+}
+
+export function dealPath(deal: Deal, packs?: number) {
+  return `/deals/${deal.id}${packs === undefined ? "" : `?packs=${packs}`}`;
+}
+
+export type PaymentMethod = "bit" | "PayBox";
+
+export function getPaymentRequestChat(deal: Deal, offer: ReturnType<typeof getOffer>, method: PaymentMethod) {
+  const link = new URL(dealPath(deal, offer.packs), siteConfig.domain);
+  link.hash = "order";
+  const message = [
+    `שלום וואשופ, אשמח לקבל בקשת תשלום ב־${method} למספר שממנו אני כותב/ת.`,
+    `${deal.name} · מק״ט ${deal.id}`,
+    `כמות: ${offer.label}${deal.count > 1 ? ` · סה״כ ${offer.details}` : ""}`,
+    `לתשלום: ${money(offer.total)} אחרי ${offer.discount}% הנחה, כולל מע״מ ומשלוח חינם.`,
+    link.toString(),
+  ].join("\n");
+  return createChatUrl(dealPhone, message);
 }
 
 export function getDealChat(deal: Deal, offer: ReturnType<typeof getOffer>, available: boolean) {

@@ -157,7 +157,7 @@ export default function Home() {
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
               <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />
-              משלמים ב־bit או PayBox, בלי הרשמה ובלי להזין אשראי בוואשופ.
+              ב־bit או PayBox אפשר להעביר ישירות או לקבל בקשת תשלום דרך וואטסאפ. בלי הרשמה ובלי להזין אשראי בוואשופ.
             </p>
             <div className="hero-actions mt-7 flex flex-wrap gap-3">
               <Link href="#deals" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-950 px-6 font-black text-white hover:bg-emerald-800">

@@ -76,7 +76,7 @@ export default async function DealPage({ params }: Props) {
             {deal.id === "9106" && " בכל ערכה בקבוק אחד."}
           </p>
           <p className="mt-2 text-base font-bold">{offerText(deal)}</p>
-          <a href="#order" className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-indigo-700 px-3 font-bold text-white md:hidden">לבחירת כמות ומחיר סופי</a>
+          <a href="#order" className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-indigo-700 px-3 font-bold text-white md:hidden">לבחירת כמות ואופן תשלום</a>
         </article>
         <DealCheckout key={deal.id} deal={deal} />
       </div>

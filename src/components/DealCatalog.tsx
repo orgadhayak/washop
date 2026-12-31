@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, LayoutGrid, List, GalleryHorizontal, ArrowLeft, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { averageMoney, currentOffer, deals, increasedDiscount, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, dealPath, deals, increasedDiscount, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
 import { FacebookLink } from "@/components/FacebookLink";
 import { PaymentMarks } from "@/components/PaymentMarks";
 import { useDealQuote } from "@/components/DealPrice";
@@ -74,7 +74,7 @@ function DealCard({ deal, quantities, select }: Selection & { deal: Deal }) {
   const limit = quote?.available ? quote.stock : minimum;
   const unavailable = quote !== undefined && (!quote?.available || packs > limit);
   const canIncrease = minimum < maxPacks && (!quote || limit > minimum);
-  const url = `/deals/${deal.id}${packs > minimum ? `?packs=${packs}` : ""}`;
+  const url = dealPath(deal, packs > minimum ? packs : undefined);
   const story = dealStory(deal);
   const Icon = icons[deal.category] ?? Package;
   const item = deal.count === 1 ? "ליחידה" : "למארז";
