@@ -19,8 +19,9 @@ const staticRoutes = [
   { route: "/contact", priority: 0.7 },
   { route: "/blog", priority: 0.7, lastModified: "2026-12-31" },
   { route: "/partners", priority: 0.7, lastModified: "2026-12-12" },
-  { route: "/privacy", priority: 0.7, lastModified: "2026-12-31" },
-  { route: "/terms", priority: 0.7, lastModified: "2026-12-31" },
+  { route: "/privacy", priority: 0.7, lastModified: "2027-01-01" },
+  { route: "/terms", priority: 0.7, lastModified: "2027-01-01" },
+  { route: "/returns", priority: 0.7, lastModified: "2027-01-01" },
   { route: "/accessibility", priority: 0.7 },
 ];
 

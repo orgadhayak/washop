@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MessageCircle, Truck } from "lucide-react";
 import { PackPicker } from "@/components/PackPicker";
 import { PaymentNote } from "@/components/PaymentNote";
+import { DealOrder } from "@/components/DealOrder";
+import { deliveryWindow } from "@/lib/dealDelivery";
 import { PaymentMark } from "@/components/PaymentMarks";
 import { averageMoney, currentOffer, dealPhone, getBulkChat, getDealChat, getPaymentRequestChat, maxPacks, money, offerText, orderUnit, paymentMethods, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
@@ -12,6 +14,7 @@ import type { Quote } from "@/lib/topmed";
 export function DealCheckout({ deal }: { deal: Deal }) {
   const [quote, setQuote] = useState<Quote | null>();
   const [selectedPacks, setPacks] = useState<number>();
+  const [completed, setCompleted] = useState(false);
   const request = useRef<AbortController | null>(null);
   const check = useCallback(() => {
     request.current?.abort();
@@ -63,8 +66,8 @@ export function DealCheckout({ deal }: { deal: Deal }) {
   const unit = orderUnit(deal);
   const item = deal.count === 1 ? "ליחידה" : "למארז";
   return (
-    <div className="space-y-4 scroll-mt-36" id="order">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+    <div className="min-w-0 space-y-4 scroll-mt-36" id="order">
+      {!completed && <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-black">{minimum === maxPacks ? "דיל עשירייה" : `כמה ${unit} תרצו?`}</h2>
           <span className="promo-sticker discount">{offer.discount}% הנחה</span>
@@ -107,12 +110,13 @@ export function DealCheckout({ deal }: { deal: Deal }) {
             <dd className="text-2xl font-black text-emerald-900" dir="ltr" aria-live="polite">{money(offer.total)}</dd>
           </div>
         </dl>
-      </div>
-      <section aria-live="polite" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5">
+      </div>}
+      <DealOrder id={deal.id} offer={offer} available={available} refresh={check} onComplete={() => setCompleted(true)} />
+      {!completed && <section aria-live="polite" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5">
         {available ? (
           <>
             <h2 className="text-xl font-black">איך נוח לכם לשלם?</h2>
-            <p className="mt-2 text-sm font-bold text-emerald-800">{offer.label} במלאי לפי הבדיקה האחרונה.</p>
+            <p className="mt-2 text-sm font-bold text-emerald-800">{offer.label} במלאי · משלוח חינם בישראל תוך {deliveryWindow} לאחר התשלום.</p>
             <div className="mt-3 rounded-xl bg-indigo-50 p-3 sm:p-4">
               <h3 className="font-black text-indigo-950">קבלו בקשת תשלום מאיתנו</h3>
               <p className="mt-1 text-sm leading-6">
@@ -154,8 +158,8 @@ export function DealCheckout({ deal }: { deal: Deal }) {
         </a>
         {available && <PaymentNote category={deal.category} />}
         {available && <p className="mt-4 text-lg font-black text-emerald-900">אחרי האישור, השליח בדרך אליכם מהמחסן. לבית או לעבודה, בחינם ומכל הלב!</p>}
-        <p className="mt-4 text-sm leading-6 text-zinc-600">לשאלות או ביטול, פנו לצוות וואשופ בוואטסאפ. <Link href="/terms" className="underline">תנאי הרכישה</Link></p>
-      </section>
+        <p className="mt-4 text-sm leading-6 text-zinc-600">לשאלות או ביטול, פנו לצוות וואשופ בוואטסאפ. <Link href="/terms" className="underline">תנאי הרכישה</Link> · <Link href="/returns" className="underline">החזרות</Link></p>
+      </section>}
     </div>
   );
 }

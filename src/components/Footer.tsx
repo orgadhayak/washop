@@ -14,6 +14,7 @@ const footerLinks = [
   { label: "צור קשר", href: "/contact" },
   { label: "פרטיות", href: "/privacy" },
   { label: "תנאי שימוש", href: "/terms" },
+  { label: "החזרות וביטול הזמנה", href: "/returns" },
   { label: "מי יכול לפרסם?", href: "/seller-rules" },
   { label: "תוכנית שותפים", href: "/partners" },
   { label: "נגישות", href: "/accessibility" },

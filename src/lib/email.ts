@@ -16,6 +16,7 @@ type SendSiteEmailArgs = {
   text: string;
   html: string;
   replyTo?: string;
+  idempotencyKey?: string;
 };
 
 export async function sendSiteEmail({
@@ -23,6 +24,7 @@ export async function sendSiteEmail({
   text,
   html,
   replyTo,
+  idempotencyKey,
 }: SendSiteEmailArgs) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
 
@@ -41,10 +43,10 @@ export async function sendSiteEmail({
       text,
       html,
       ...(replyTo ? { replyTo } : {}),
-    });
+    }, idempotencyKey ? { idempotencyKey } : undefined);
 
     if (result.error) {
-      console.error("Resend email failed", result.error);
+      console.error("Resend email failed", result.error.name);
       throw new EmailDeliveryError("Resend returned an email error");
     }
   } catch (error) {
@@ -52,7 +54,7 @@ export async function sendSiteEmail({
       throw error;
     }
 
-    console.error("Resend email failed", error);
+    console.error("Resend request failed");
     throw new EmailDeliveryError("Resend request failed");
   }
 }

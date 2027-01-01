@@ -1,3 +1,5 @@
+import { canOrderDirectly, maxPacks, minimumQuantity, type Deal } from "@/lib/deals";
+
 export type Quote = {
   packAgorot: number;
   stock: number;
@@ -34,4 +36,12 @@ export async function readTopmed(id: string): Promise<Quote | null> {
   } catch {
     return null;
   }
+}
+
+export async function getDealQuote(deal: Deal): Promise<Quote | null> {
+  const quote = await readTopmed(deal.id);
+  if (!quote) return null;
+  const minimum = minimumQuantity({ ...deal, packAgorot: quote.packAgorot });
+  const available = quote.available && quote.stock >= minimum && canOrderDirectly(deal);
+  return { ...quote, available, stock: available ? Math.min(maxPacks, quote.stock) : 0 };
 }
