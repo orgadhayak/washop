@@ -4,6 +4,7 @@ export type Quote = {
   packAgorot: number;
   stock: number;
   available: boolean;
+  imageUrl?: string | null;
   checkedAt: number;
 };
 
@@ -14,13 +15,25 @@ export function parseTopmed(html: string, id: string): Quote | null {
   const purchase = html.match(/<div\s+id="product-purchase"[^>]*>([\s\S]*?)<button\s+class="add-to-cart-button\b/i)?.[1];
   const input = purchase?.match(/<input\b[^>]*\bid="product-quantity"[^>]*>/i)?.[0];
   const stock = input?.match(/\bmax="(\d+)"/i)?.[1];
+  const imageLink = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1];
   if (code !== id || !price || !stock || !input || /\bdisabled\b/i.test(input)) return null;
   const packAgorot = Math.round(Number(price) * 100);
   if (!Number.isSafeInteger(packAgorot) || packAgorot < 1) return null;
   const availablePacks = Number(stock);
   if (!Number.isSafeInteger(availablePacks)) return null;
   const available = availablePacks >= 2 && !html.includes('id="product-last-unit"');
-  return { packAgorot, stock: available ? availablePacks : 0, available, checkedAt: Date.now() };
+  let imageUrl: string | null = null;
+  if (imageLink) {
+    try {
+      const parsedImage = new URL(imageLink, "https://www.topmed.co.il");
+      if (parsedImage.protocol === "https:" && parsedImage.hostname === "www.topmed.co.il" && parsedImage.pathname.startsWith("/images/site/products/")) {
+        imageUrl = parsedImage.href;
+      }
+    } catch {
+      imageUrl = null;
+    }
+  }
+  return { packAgorot, stock: available ? availablePacks : 0, available, imageUrl, checkedAt: Date.now() };
 }
 
 export async function readTopmed(id: string): Promise<Quote | null> {

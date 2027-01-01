@@ -38,6 +38,16 @@ const knownBrands: Array<[string, string]> = [
   ["טופמד", "TOPMED"],
 ];
 
+// Additional WaShop offers whose matching product photos were verified on Topmed.
+const additionalProductIds = new Set([
+  "1922", "23291", "5713795275038", "1343", "65141", "96334", "7106", "71030", "62153",
+  "173", "170", "175", "500", "96132", "97031", "1544", "81151", "81141", "66148", "3168",
+  "1301", "51161", "51214", "61005", "65259", "31124", "67103", "951", "5713795272129",
+  "66020", "5900717767539", "3227", "66115", "92057", "97018", "170020", "66045", "75091",
+  "1115", "2121", "10095", "513", "1897", "1886", "3853", "90041", "50009", "1549", "374",
+  "370", "1909",
+]);
+
 const columns = [
   "id", "title", "description", "link", "image_link", "availability", "price", "condition",
   "brand", "gtin", "mpn", "identifier_exists", "multipack", "shipping", "product_type", "excluded_destination",
@@ -60,14 +70,34 @@ function offerBrand(id: string, name: string) {
   return knownBrands.find(([signal]) => lowered.includes(signal.toLocaleLowerCase("he")))?.[1];
 }
 
-const products = deals.filter((deal) => deal.available && dealStory(deal).src?.startsWith("/brand/products/"));
+function isMatchingTopmedImage(id: string, image: string) {
+  try {
+    const url = new URL(image);
+    const fileName = decodeURIComponent(url.pathname.split("/").pop() ?? "");
+    const imageId = fileName.replace(/\.[^.]+$/, "");
+    return url.protocol === "https:" && url.hostname === "www.topmed.co.il"
+      && url.pathname.startsWith("/images/site/products/") && imageId === id;
+  } catch {
+    return false;
+  }
+}
+
+const imageIssueProductId = "5713795265220";
+const products = deals.filter((deal) => deal.available && (
+  dealStory(deal).src?.startsWith("/brand/products/") || additionalProductIds.has(deal.id)
+));
 
 async function productRow(deal: (typeof products)[number]) {
-  const image = dealStory(deal).src;
-  if (!image?.startsWith("/brand/products/")) throw new Error("Missing verified product image");
+  const localImage = dealStory(deal).src;
 
   const quote = await getDealQuote(deal);
   if (!quote) throw new Error("Live price or stock could not be verified");
+
+  const useTopmedImage = additionalProductIds.has(deal.id) || deal.id === imageIssueProductId;
+  const image = useTopmedImage ? quote.imageUrl : localImage;
+  if (!image || (useTopmedImage && !isMatchingTopmedImage(deal.id, image))) {
+    throw new Error("Matching product image could not be verified");
+  }
 
   const current = { ...deal, packAgorot: quote.packAgorot };
   const packs = minimumQuantity(current);
@@ -81,7 +111,7 @@ async function productRow(deal: (typeof products)[number]) {
   return [
     `washop-${deal.id}`, clean(offer.title),
     clean(`${deal.name}. הדיל כולל ${offer.details}. מחיר סופי כולל מע״מ ומשלוח חינם.`),
-    siteConfig.domain + dealPath(deal, packs), siteConfig.domain + image,
+    siteConfig.domain + dealPath(deal, packs), useTopmedImage ? image : siteConfig.domain + image,
     quote.available && quote.stock >= packs ? "in_stock" : "out_of_stock",
     `${(offer.total / 100).toFixed(2)} ILS`, "new", brand, gtin, mpn, identifierExists, String(packs),
     "IL:::0.00 ILS", clean(deal.category), "Shopping_ads",
