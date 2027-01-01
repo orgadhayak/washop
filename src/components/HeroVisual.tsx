@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BadgeCheck, MessageCircle } from "lucide-react";
+import { BadgeCheck, Truck } from "lucide-react";
 
 export function HeroVisual() {
   return (
@@ -20,9 +20,9 @@ export function HeroVisual() {
         className="home-mascot-image relative z-10 h-auto w-full max-w-[560px] select-none object-contain"
         preload
       />
-      <div className="absolute bottom-5 left-1 z-20 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-emerald-900 px-3 py-2 text-xs font-black text-white shadow-lg shadow-emerald-950/20 sm:bottom-10 sm:left-3 sm:text-sm">
-        <MessageCircle className="size-4 text-emerald-300" />
-        פנייה ישירה לעסק
+      <div className="absolute bottom-5 left-1 z-20 inline-flex items-center gap-2 rounded-full border border-emerald-700/15 bg-[var(--navy)] px-3 py-2 text-xs font-black text-white shadow-lg shadow-emerald-950/20 sm:bottom-10 sm:left-3 sm:text-sm">
+        <Truck className="size-4 text-[var(--lime)]" />
+        משלוח חינם בדילים
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { dealPhone, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { createChatUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
@@ -16,11 +16,11 @@ export default function ReturnsPage() {
       <p className="mt-4">המדיניות חלה על דילים שנרכשו ישירות מוואשופ בישראל, המופעלת בידי נביא נס ישראל בע״מ. לרכישה מחנות עצמאית באינדקס פנו לחנות שממנה קניתם.</p>
       <h2 className="mt-6 text-xl font-black">איך מבטלים או מחזירים?</h2>
       <p className="mt-2">
-        שלחו הודעת ביטול עם שם ומספר הזמנה או פרטי הרכישה בוואטסאפ או בטלפון
-        {" "}<bdi>{dealPhone}</bdi>, במייל <a href={`mailto:${siteConfig.supportEmail}`} className="underline">{siteConfig.supportEmail}</a> או
+        שלחו הודעת ביטול עם שם ומספר הזמנה או פרטי הרכישה בוואטסאפ
+        {" "}<bdi>{siteConfig.whatsappIntlPhone}</bdi>, במייל <a href={`mailto:${siteConfig.supportEmail}`} className="underline">{siteConfig.supportEmail}</a> או
         בדואר לנביא נס ישראל בע״מ, וינקלר אלתר 8, פתח תקווה 4972104. נוודא את פרטי ההחזרה לפני המשלוח.
       </p>
-      <a href={createChatUrl(dealPhone, "שלום וואשופ, אשמח לקבל פרטים על החזרת ההזמנה שלי.")} className="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-3 font-bold text-white">פנייה בוואטסאפ להחזרה</a>
+      <a href={createChatUrl(siteConfig.whatsappIntlPhone, "שלום וואשופ, אשמח לקבל פרטים על החזרת ההזמנה שלי.")} className="mt-3 inline-flex rounded-xl bg-indigo-700 px-4 py-3 font-bold text-white">פנייה בוואטסאפ להחזרה</a>
       <h2 className="mt-6 text-xl font-black">מתי אפשר להחזיר?</h2>
       <p className="mt-2">אפשר לבטל רכישה של מוצר רגיל בתוך 14 ימים מקבלת המוצר או מסמך פרטי העסקה, לפי המאוחר. הזכות כפופה לחריגים שבדין, למשל מוצרים פסידים. אם אתם זכאים לתקופת ביטול מורחבת, היא תחול גם כאן.</p>
       <h2 className="mt-6 text-xl font-black">מי משלם על ההחזרה?</h2>

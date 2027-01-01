@@ -8,7 +8,7 @@ import { PaymentNote } from "@/components/PaymentNote";
 import { DealOrder } from "@/components/DealOrder";
 import { deliveryWindow } from "@/lib/dealDelivery";
 import { PaymentMark } from "@/components/PaymentMarks";
-import { averageMoney, currentOffer, dealPhone, getBulkChat, getDealChat, getPaymentRequestChat, maxPacks, money, offerText, orderUnit, paymentMethods, type Deal } from "@/lib/deals";
+import { averageMoney, currentOffer, transferPhone, getBulkChat, getDealChat, getPaymentRequestChat, maxPacks, money, offerText, orderUnit, paymentMethods, type Deal } from "@/lib/deals";
 import type { Quote } from "@/lib/topmed";
 
 export function DealCheckout({ deal }: { deal: Deal }) {
@@ -112,7 +112,7 @@ export function DealCheckout({ deal }: { deal: Deal }) {
         </dl>
       </div>}
       <DealOrder id={deal.id} offer={offer} available={available} refresh={check} onComplete={() => setCompleted(true)} />
-      {!completed && <section aria-live="polite" className="rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5">
+      {!completed && <section aria-live="polite" className="product-checkout rounded-2xl border border-emerald-200 bg-white p-4 sm:p-5">
         {available ? (
           <>
             <h2 className="text-xl font-black">איך נוח לכם לשלם?</h2>
@@ -136,7 +136,7 @@ export function DealCheckout({ deal }: { deal: Deal }) {
             </div>
             <h3 className="mt-5 font-black">מעדיפים להעביר ישירות?</h3>
             <ol className="mt-3 list-decimal space-y-2 ps-5 leading-6 text-zinc-800">
-              <li>העבירו <strong dir="ltr">{money(offer.total)}</strong> כולל מע״מ ומשלוח ב־bit או PayBox למספר <strong dir="ltr">{dealPhone}</strong>.</li>
+              <li>העבירו <strong dir="ltr">{money(offer.total)}</strong> כולל מע״מ ומשלוח ב־bit או PayBox למספר <strong dir="ltr">{transferPhone}</strong>.</li>
               <li>שלחו בוואטסאפ צילום מסך של התשלום, שם וכתובת מלאה.</li>
             </ol>
           </>

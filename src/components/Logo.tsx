@@ -4,13 +4,18 @@ import Image from "next/image";
 import { HomeLogoLink } from "@/components/HomeLogoLink";
 import { siteConfig } from "@/lib/site";
 
-export function Logo() {
+import { createChatUrl } from "@/lib/whatsapp";
+import { TrackedActionLink } from "@/components/TrackedActionLink";
+
+export function Logo({ english = false }: { english?: boolean }) {
   return (
-    <HomeLogoLink
+    <div
       dir="ltr"
       className="brand-logo inline-flex items-center gap-2.5 text-lg font-black tracking-normal text-zinc-950 sm:gap-3 sm:text-2xl"
-      aria-label={siteConfig.name}
     >
+      <TrackedActionLink href={createChatUrl(siteConfig.whatsappIntlPhone, english ? "Hello WaShop, I have a question." : siteConfig.whatsappIntroMessage)}
+        target="_blank" rel="noopener noreferrer" external eventName="contact_submit" eventProperties={{ method: "whatsapp", source: "header_mascot" }}
+        className="brand-story" aria-label={english ? "Message WaShop on WhatsApp" : "שליחת הודעה לצוות וואשופ בוואטסאפ"}>
       <Image
         src={siteConfig.brandSymbol}
         alt=""
@@ -20,9 +25,10 @@ export function Logo() {
         aria-hidden="true"
         priority
       />
-      <span dir="ltr" className="brand-wordmark inline-flex items-baseline">
+      </TrackedActionLink>
+      <HomeLogoLink aria-label={english ? "WaShop homepage" : "וואשופ – לעמוד הבית"} dir="ltr" className="brand-wordmark inline-flex items-baseline">
         <span className="text-[#1E1B4B]">wa</span><span className="text-[#00A86B]">shop</span><span className="text-xs font-bold text-[#2f2f32] sm:text-base">.co.il</span>
-      </span>
-    </HomeLogoLink>
+      </HomeLogoLink>
+    </div>
   );
 }

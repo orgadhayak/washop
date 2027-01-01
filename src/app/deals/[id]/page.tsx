@@ -48,7 +48,7 @@ export default async function DealPage({ params }: Props) {
     <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
       <Link className="font-bold text-emerald-800 underline underline-offset-4" href="/deals">כל הדילים של וואשופ</Link>
       <div className="mt-4 grid items-start gap-4 md:grid-cols-2">
-        <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+        <article className="product-summary rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
           <p className="font-bold text-emerald-800"><Link href={category.url} className="underline underline-offset-4">{deal.category}</Link> · מק״ט {deal.id}</p>
           <h1 className="mt-2 text-xl sm:text-2xl font-black leading-tight text-zinc-950 [overflow-wrap:anywhere]">{deal.name}</h1>
           <div className="mt-2 flex flex-wrap gap-2">

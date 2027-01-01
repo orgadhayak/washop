@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { siteConfig, transferPhone } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "תנאי שימוש",
@@ -34,7 +35,7 @@ export default function TermsPage() {
             אם בחרתם בהעברה בנקאית, צוות וואשופ ישלח בוואטסאפ בקשת תשלום עם פרטי החשבון להעברה.
             בהזמנה דרך וואטסאפ, אחרי התשלום שולחים שם מלא וכתובת למשלוח באותו צ׳אט.
             בהעברה ישירה ב־bit או PayBox שולחים גם צילום מסך של אישור התשלום.
-            מספר הוואטסאפ של צוות הדילים הוא 0548180200.
+            להעברה ישירה ב־bit או ב־PayBox השתמשו במספר <bdi>{transferPhone}</bdi>. לשירות ולהזמנות בוואטסאפ פנו למספר <bdi>{siteConfig.whatsappIntlPhone}</bdi>.
             צוות וואשופ מאמת את התשלום ומתאם אספקה. לבירור, להחזרה או לביטול
             פנו לצוות באותו מספר. זכויות הצרכן לפי דין חלות על ההזמנה.
             <Link className="font-bold underline" href="/returns"> מדיניות החזרות וביטול הזמנות</Link>

@@ -2,8 +2,8 @@ import catalog from "@/data/deals.json";
 import singles from "@/data/single-deals.json";
 import { createChatUrl } from "@/lib/whatsapp";
 
-import { dealPhone, siteConfig } from "@/lib/site";
-export { dealPhone };
+import { siteConfig } from "@/lib/site";
+export { transferPhone } from "@/lib/site";
 export type Deal = (typeof catalog)[number] & { image?: string };
 export const deals: Deal[] = [
   ...catalog,
@@ -94,7 +94,7 @@ export function getPaymentRequestChat(deal: Deal, offer: ReturnType<typeof getOf
     `לתשלום: ${money(offer.total)} אחרי ${offer.discount}% הנחה, כולל מע״מ ומשלוח חינם.`,
     link.toString(),
   ].join("\n");
-  return createChatUrl(dealPhone, message);
+  return createChatUrl(siteConfig.whatsappIntlPhone, message);
 }
 
 export function getDealChat(deal: Deal, offer: ReturnType<typeof getOffer>, available: boolean) {
@@ -102,9 +102,9 @@ export function getDealChat(deal: Deal, offer: ReturnType<typeof getOffer>, avai
   const message = available
     ? `שלום וואשופ, שילמתי על ${offer.label} של ${item}.\n${deal.count > 1 ? `סה״כ ${offer.details}.\n` : ""}הנחה ${offer.discount}% · מחיר סופי ${money(offer.total)} כולל מע״מ ומשלוח חינם.\nמצרף/ת אישור תשלום.\nשם מלא: \nעיר: \nרחוב ומספר בית: \nדירה וקומה (אם יש): \nהערות למשלוח: `
     : `שלום וואשופ, אשמח לברר זמינות ל־${offer.label} של ${item}.`;
-  return createChatUrl(dealPhone, message);
+  return createChatUrl(siteConfig.whatsappIntlPhone, message);
 }
 
 export function getBulkChat(deal: Deal) {
-  return createChatUrl(dealPhone, `שלום וואשופ, אשמח לברר מחיר וזמינות להזמנה גדולה של ${deal.name} (מק״ט ${deal.id}).\nכמות ${orderUnit(deal)} מבוקשת: `);
+  return createChatUrl(siteConfig.whatsappIntlPhone, `שלום וואשופ, אשמח לברר מחיר וזמינות להזמנה גדולה של ${deal.name} (מק״ט ${deal.id}).\nכמות ${orderUnit(deal)} מבוקשת: `);
 }

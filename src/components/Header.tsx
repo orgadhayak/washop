@@ -36,7 +36,7 @@ export function Header() {
       lang={isGlobal ? "en" : "he"}
     >
       <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Logo />
+        <Logo english={isGlobal} />
         <nav
           className="hidden items-center gap-1 whitespace-nowrap text-sm font-semibold text-zinc-700 2xl:flex"
           aria-label={isGlobal ? "Primary navigation" : "ניווט ראשי"}

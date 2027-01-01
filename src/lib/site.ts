@@ -1,4 +1,4 @@
-export const dealPhone = "0548180200";
+export const transferPhone = "0548180200";
 
 export const siteConfig = {
   name: "וואשופ",
@@ -17,7 +17,7 @@ export const siteConfig = {
     "גלו חנויות ועסקים ישראליים שנבדקו ידנית, כולל חנויות וירטואליות, חנויות מקוונות וקטלוגים בוואטסאפ. חפשו לפי קטגוריה, עיר או מוצר ופנו ישירות לבית העסק.",
   trustLine: "אמינות • איכות • שירות • נוחות",
   supportEmail: "hello@navines.com",
-  whatsappIntlPhone: "972507808351",
+  whatsappIntlPhone: "+1 555-945-8449",
   whatsappIntroMessage: "שלום, הגעתי דרך וואשופ ואני רוצה פרטים.",
   shopMessage:
     "שלום, הגעתי דרך וואשופ ורציתי לשאול לגבי החנות/המוצרים.",

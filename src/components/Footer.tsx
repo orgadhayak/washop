@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { FacebookLink } from "@/components/FacebookLink";
 import { HomeLogoLink } from "@/components/HomeLogoLink";
 import { createChatUrl } from "@/lib/whatsapp";
-import { dealPhone, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 
 const footerLinks = [
   { label: "אודות", href: "/about" },
@@ -37,7 +37,7 @@ export function Footer({ activeCategories }: FooterProps) {
 
   if (isGlobal) {
     return (
-      <footer className="border-t-4 border-[#35C86A] bg-white" dir="ltr" lang="en">
+      <footer className="washop-footer" dir="ltr" lang="en">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
           <div className="space-y-4">
             <HomeLogoLink
@@ -49,7 +49,7 @@ export function Footer({ activeCategories }: FooterProps) {
                 alt={siteConfig.name}
                 width={224}
                 height={224}
-                className="size-36 shrink-0 object-contain sm:size-44 lg:size-48"
+                className="footer-mascot shrink-0 object-contain"
               />
               <span
                 dir="ltr"
@@ -131,7 +131,7 @@ export function Footer({ activeCategories }: FooterProps) {
   }
 
   return (
-    <footer className="border-t-4 border-[#35C86A] bg-white">
+    <footer className="washop-footer">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
         <div className="space-y-4">
           <HomeLogoLink
@@ -143,7 +143,7 @@ export function Footer({ activeCategories }: FooterProps) {
               alt="וואשופ"
               width={224}
               height={224}
-              className="size-36 shrink-0 object-contain sm:size-44 lg:size-48"
+              className="footer-mascot shrink-0 object-contain"
             />
             <span
               dir="ltr"
@@ -158,8 +158,7 @@ export function Footer({ activeCategories }: FooterProps) {
             </span>
           </HomeLogoLink>
           <p className="max-w-md text-sm leading-7 text-zinc-600">
-            וואשופ מרכז חנויות וואטסאפ ישראליות במקום אחד, עם דגש על קטלוגים
-            פעילים, פנייה ישירה למוכר וחוויית קנייה פשוטה.
+            דילים עם משלוח חינם וחנויות וואטסאפ ישראליות במקום אחד.
           </p>
           <p className="text-xs leading-6 text-zinc-500">{siteConfig.disclaimer}</p>
         </div>
@@ -180,12 +179,12 @@ export function Footer({ activeCategories }: FooterProps) {
         </div>
 
         <div>
-          <h2 className="text-sm font-black text-zinc-950">קשר מהיר</h2>
+          <h2 className="text-sm font-black text-zinc-950">שירות והזמנות</h2>
           <div className="mt-3 space-y-3 text-sm text-zinc-600">
             <FacebookLink />
             <a
               href={createChatUrl(
-                isDeal ? dealPhone : siteConfig.whatsappIntlPhone,
+                siteConfig.whatsappIntlPhone,
                 isDeal ? "שלום, יש לי שאלה על הדילים של וואשופ." : siteConfig.whatsappIntroMessage,
               )}
               className="flex items-center gap-2 transition hover:text-emerald-700"
@@ -193,7 +192,7 @@ export function Footer({ activeCategories }: FooterProps) {
               rel="noreferrer"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
-              שליחת הודעה בוואטסאפ
+              וואטסאפ <bdi>{siteConfig.whatsappIntlPhone}</bdi>
             </a>
             <a
               href={`mailto:${siteConfig.supportEmail}`}
@@ -202,7 +201,9 @@ export function Footer({ activeCategories }: FooterProps) {
               <Mail className="size-4" aria-hidden="true" />
               שליחת מייל לוואשופ
             </a>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <nav aria-label="קישורים נוספים" className="footer-links">
+              <Link href="/deals">כל הדילים</Link>
+              <Link href="/add-store">הוספת עסק</Link>
               {footerLinks.map((item) => (
                 <Link
                   key={item.href}
@@ -212,7 +213,7 @@ export function Footer({ activeCategories }: FooterProps) {
                   {item.label}
                 </Link>
               ))}
-            </div>
+            </nav>
           </div>
         </div>
       </div>

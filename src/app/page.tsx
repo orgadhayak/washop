@@ -135,25 +135,23 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <section className="home-hero-shell overflow-hidden border-b border-emerald-950/10">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-          <div>
-            <div className="hero-trust-pill inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-black text-zinc-950">
-              <ShieldCheck className="size-4" aria-hidden="true" />
-              {siteConfig.trustLine}
-            </div>
+        <div className="home-hero-layout mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="hero-title">
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-tight text-zinc-950 sm:text-6xl">
               וואשופ ישראל <span className="deal-headline">דילים לפנים!</span>
             </h1>
             <p className="mt-4 max-w-2xl text-balance text-xl font-bold leading-8 text-zinc-800 sm:text-2xl">
-              דילים של וואשופ וחנויות וואטסאפ בישראל — מוצאים מה שצריך ופונים ישירות.
+              ממלאים את המדף, חוסכים על כל יחידה.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
-              <span className="promo-sticker hot">עוד אחד? 15% על הכול!</span>
+          </div>
+          <div className="hero-details">
+            <div className="flex flex-wrap gap-2">
+              <span className="promo-sticker hot">עד 15% בדיל עם בחירת כמות</span>
               <span className="promo-sticker discount">10% בכל דיל</span>
               <span className="promo-sticker shipping">משלוח חינם</span>
             </div>
             <p className="mt-5 text-lg font-bold text-zinc-800">
-              בוחרים כמות ורואים מראש את ההנחה והמחיר הסופי, כולל מע״מ ומשלוח חינם. מוסיפים עוד יחידה או מארז ומקבלים 15% הנחה על כל הדיל.
+              בדילים עם בחירת כמות, הוסיפו יחידה או מארז וקבלו 15% הנחה על הדיל כולו. המחיר המוצג כולל מע״מ ומשלוח.
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
               <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />
@@ -454,12 +452,12 @@ export default function Home() {
           <div>
             <p className="text-sm font-black text-emerald-100">סטנדרט פרסום</p>
             <h2 className="mt-2 text-3xl font-black leading-tight sm:text-4xl">
-              וואשופ לא מיועד לכל אחד
+              החנויות שמאחורי הקטלוגים
             </h2>
           </div>
           <div>
-            <p className="text-lg leading-9 text-white/90">
-              אנחנו רוצים לרכז חנויות וואטסאפ איכותיות, חוקיות ורציניות בלבד.
+            <p className="text-base leading-7 text-white/90">
+              כאן אפשר להכיר עסקים ישראליים ולדבר ישירות עם מי שמוכר.
               כל חנות נבדקת ידנית לפני שהיא מופיעה באתר, כדי שהלקוחות יוכלו
               למצוא עסקים אמיתיים, שירות טוב וקטלוגים שימושיים.
             </p>
@@ -475,7 +473,7 @@ export default function Home() {
 
       <section className="bg-white py-14 sm:py-18">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-[#35C86A]/25 bg-emerald-800 p-6 text-white shadow-2xl shadow-emerald-950/15 sm:p-9 lg:grid-cols-[1fr_auto] lg:p-12">
+          <div className="seller-invite grid items-center gap-8 overflow-hidden rounded-3xl border border-[#35C86A]/25 bg-emerald-800 p-6 text-white shadow-2xl shadow-emerald-950/15 sm:p-9 lg:grid-cols-[1fr_auto] lg:p-12">
             <div>
               <h2 className="text-3xl font-black leading-tight text-white sm:text-4xl">
                 יש לכם חנות וואטסאפ?
