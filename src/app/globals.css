@@ -2,10 +2,12 @@
 
 :root {
   --brand: #35C86A;
+  --navy: #0C1A2B;
+  --lime: #B6FF3B;
   --sky: #8EDFF2;
   --mango: #FF9B58;
   --background: #FFFFFF;
-  --foreground: #252445;
+  --foreground: var(--navy);
   --deal: #A77BEB;
   --discount: #FF6B8B;
   --hot: #FFE36E;
@@ -88,15 +90,34 @@ html {
 .home-hero-shell {
   isolation: isolate;
   position: relative;
-  background: var(--background);
+  background:
+    radial-gradient(ellipse at 17% 55%, rgb(182 255 59 / 12%), transparent 34%),
+    radial-gradient(ellipse at 89% 9%, rgb(142 223 242 / 13%), transparent 30%),
+    linear-gradient(180deg, #fff 0%, #fff 74%, #fbfff5 100%);
 }
 
 .home-hero-shell::before {
-  content: none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto auto 4% -14rem;
+  width: 34rem;
+  aspect-ratio: 1;
+  border: 1px solid rgb(182 255 59 / 18%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgb(182 255 59 / 4%), 0 0 0 5rem rgb(142 223 242 / 4%);
+  pointer-events: none;
 }
 
 .home-hero-shell::after {
-  content: none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--lime), var(--sky), transparent);
+  opacity: .7;
+  pointer-events: none;
 }
 
 .home-search-band {
@@ -118,15 +139,33 @@ html {
 
 .home-mascot-stage {
   isolation: isolate;
+  position: relative;
   min-height: 25rem;
 }
 
 .home-mascot-stage::before {
-  content: none;
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(92%, 31rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(182 255 59 / 25%) 0%, rgb(182 255 59 / 12%) 38%, rgb(142 223 242 / 8%) 56%, transparent 73%);
+  filter: blur(4px);
+  pointer-events: none;
 }
 
 .home-mascot-stage::after {
-  content: none;
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(78%, 25rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(12 26 43 / 7%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.25rem rgb(182 255 59 / 4%), 0 12px 42px rgb(12 26 43 / 5%);
+  transform: rotate(-16deg) scaleX(1.12);
+  pointer-events: none;
 }
 
 .home-mascot-image {
@@ -278,30 +317,43 @@ html {
 }
 
 header.sticky {
-  border-bottom: 1px solid #dfeaf5;
-  box-shadow: 0 4px 18px #1e1b4b0a;
+  background: var(--navy);
+  border-bottom: 2px solid rgb(182 255 59 / 72%);
+  box-shadow: 0 8px 24px rgb(12 26 43 / 16%);
 }
 
-header nav a { color: var(--foreground); }
+header nav a { color: rgb(255 255 255 / 88%); }
 header nav { scrollbar-width: thin; }
 header nav a:hover, header nav a[aria-current="page"] {
-  background: #d6f9e2;
-  color: #006a48;
+  background: rgb(182 255 59 / 12%);
+  color: var(--lime);
 }
 header nav a[aria-current="page"] {
-  box-shadow: inset 0 -3px var(--brand);
+  box-shadow: inset 0 -3px var(--lime);
   font-weight: 800;
 }
-header nav a[href^="/deals"]:not([aria-current]) { color: #6840a5; }
+header nav a[href^="/deals"]:not([aria-current]) { color: #d8c5ff; }
+
+header.sticky .brand-wordmark > span:first-child,
+header.sticky .brand-wordmark > span:last-child {
+  color: #fff;
+}
+header.sticky .brand-wordmark > span:nth-child(2) { color: var(--lime); }
+header.sticky a.bg-emerald-600 {
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 5px 18px rgb(182 255 59 / 20%);
+}
+header.sticky a.bg-emerald-600:hover { background: #caff70; }
 
 .global-link, header nav a[href="/global"] {
-  color: var(--foreground);
-  background: #efe4ff;
-  border: 1px solid var(--deal);
+  color: #fff;
+  background: rgb(167 123 235 / 15%);
+  border: 1px solid rgb(182 255 59 / 48%);
 }
-.global-link:hover, header nav a[href="/global"]:hover {
-  background: #e1d8ff;
-  color: #43258f;
+.global-link:hover, header.sticky nav a[href="/global"]:hover {
+  background: rgb(182 255 59 / 16%);
+  color: var(--lime);
 }
 .global-link:focus-visible { outline: 2px solid var(--deal); outline-offset: 2px; }
 .hero-actions > a { flex: 1 1 28%; padding-inline: .6rem; text-align: center; }
@@ -341,12 +393,19 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
   text-wrap: balance;
 }
 
-.home-hero-shell a[href="/add-store"] {
-  background: var(--deal);
-  color: var(--foreground);
-  box-shadow: 0 4px 12px #7048d920;
+.home-hero-shell .hero-trust-pill {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 5px 16px rgb(182 255 59 / 18%);
 }
-.home-hero-shell a[href="/add-store"]:hover { background: #b996ef; }
+
+.home-hero-shell a[href="/add-store"] {
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: 0 5px 18px rgb(182 255 59 / 24%);
+}
+.home-hero-shell a[href="/add-store"]:hover { background: #caff70; }
 .home-hero-shell a[href="/shops"] { border-color: var(--brand); }
 
 .deal-shelf {
@@ -672,11 +731,11 @@ main :is(article, section, aside, div).bg-white.rounded-xl {
 }
 
 .home-hero-shell .deal-headline {
-  color: #5124a6;
-  background: linear-gradient(95deg, var(--discount), var(--mango) 20%, var(--hot) 40%, var(--brand) 60%, var(--sky) 78%, var(--deal));
+  color: var(--navy);
+  background: linear-gradient(105deg, var(--navy) 0%, #214b38 34%, #6da51e 56%, var(--lime) 78%, #55bfd5 100%);
   -webkit-text-stroke: .016em var(--foreground);
   paint-order: stroke fill;
-  filter: drop-shadow(0 3px 0 #25244518);
+  filter: drop-shadow(0 3px 0 rgb(12 26 43 / 12%));
   background-clip: text;
   -webkit-text-fill-color: transparent;
   padding-block: .04em .1em;

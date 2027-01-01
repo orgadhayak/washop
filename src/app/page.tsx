@@ -137,7 +137,7 @@ export default function Home() {
       <section className="home-hero-shell overflow-hidden border-b border-emerald-950/10">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#35C86A] bg-[#35C86A] px-4 py-2 text-sm font-black text-zinc-950">
+            <div className="hero-trust-pill inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-black text-zinc-950">
               <ShieldCheck className="size-4" aria-hidden="true" />
               {siteConfig.trustLine}
             </div>
@@ -145,7 +145,7 @@ export default function Home() {
               וואשופ ישראל <span className="deal-headline">דילים לפנים!</span>
             </h1>
             <p className="mt-4 max-w-2xl text-balance text-xl font-bold leading-8 text-zinc-800 sm:text-2xl">
-              כל חנויות הוואטסאפ הכי טובות בישראל ודילים עם משלוח חינם.
+              דילים של וואשופ וחנויות וואטסאפ בישראל — מוצאים מה שצריך ופונים ישירות.
             </p>
             <div className="mt-5 flex flex-wrap gap-2 sm:gap-3">
               <span className="promo-sticker hot">עוד אחד? 15% על הכול!</span>
@@ -153,7 +153,7 @@ export default function Home() {
               <span className="promo-sticker shipping">משלוח חינם</span>
             </div>
             <p className="mt-5 text-lg font-bold text-zinc-800">
-              בדילים עם בחירת כמות, מספיק להוסיף יחידה אחת או מארז אחד כדי לקבל 15% הנחה על כל ההזמנה. המחיר הסופי כולל מע״מ ומשלוח חינם.
+              בוחרים כמות ורואים מראש את ההנחה והמחיר הסופי, כולל מע״מ ומשלוח חינם. מוסיפים עוד יחידה או מארז ומקבלים 15% הנחה על כל הדיל.
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-800">
               <ShieldCheck className="size-5 shrink-0" aria-hidden="true" />
