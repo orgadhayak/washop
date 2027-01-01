@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Globe2, PlusCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { SiteTips } from "@/components/SiteTips";
 import { Logo } from "@/components/Logo";
 import { trackSafeEvent } from "@/lib/analytics";
 import { mainNavigation } from "@/lib/site";
@@ -25,11 +26,12 @@ export function Header() {
   const isGlobal = pathname === "/global" || englishArticleRoutes.includes(pathname);
   const navigation = isGlobal ? globalNavigation : mainNavigation;
   const actionHref = isGlobal ? "/global#apply" : "/add-store";
-  const actionLabel = isGlobal ? "Apply" : "הוספת חנות";
+  const actionLabel = isGlobal ? "List your store" : "צרפו את החנות שלכם";
 
   const currentPage = pathname.startsWith("/deals/") ? "/deals" : pathname;
 
   return (
+    <>
     <header
       className="sticky top-0 z-40 bg-white"
       dir={isGlobal ? "ltr" : "rtl"}
@@ -103,5 +105,7 @@ export function Header() {
         ))}
       </nav>
     </header>
+    <SiteTips english={isGlobal} deals={pathname === "/" || pathname.startsWith("/deals")} />
+    </>
   );
 }

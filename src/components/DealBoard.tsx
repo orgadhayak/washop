@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Pause, Play } from "lucide-react";
+import { ChevronDown, ChevronUp, Pause, Play, RadioTower } from "lucide-react";
 import { dealStory } from "@/lib/dealImages";
 import { DealPrice } from "@/components/DealPrice";
 import type { Deal } from "@/lib/deals";
@@ -68,10 +68,10 @@ export function DealBoard({ deals }: { deals: Deal[] }) {
   }
 
   return (
-    <section id="deal-board" className="deal-board mt-10 scroll-mt-36" aria-labelledby="board-title">
+    <section data-running={visible && !paused && !browsing && !focused && count > 1} id="deal-board" className="deal-board mt-10 scroll-mt-36" aria-labelledby="board-title">
       <div className="board-top">
         <div>
-          <h2 id="board-title" className="text-2xl font-black">לוח הדילים של וואשופ</h2>
+          <h2 id="board-title" className="text-2xl font-black"><RadioTower aria-hidden="true" size={26} /> לוח הדילים של וואשופ</h2>
           <p className="mt-1 text-sm">{count.toLocaleString("he-IL")} דילים · כולל מע״מ · משלוח חינם</p>
         </div>
         <div className="board-tools">

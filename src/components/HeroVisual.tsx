@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Mascot } from "@/components/Mascot";
 import { BadgeCheck, Truck } from "lucide-react";
 
 export function HeroVisual() {
@@ -11,12 +11,12 @@ export function HeroVisual() {
         <BadgeCheck className="size-4 text-emerald-600" />
         חנויות שנבדקו
       </div>
-      <Image
+      <Mascot pose="dance"
         src="/brand/washop-home-mascot-v2.webp"
         alt=""
         width={1448}
         height={1086}
-        sizes="(max-width: 1024px) 92vw, 560px"
+        sizes="(max-width: 767px) 30vw, (max-width: 1100px) 44vw, 560px"
         className="home-mascot-image relative z-10 h-auto w-full max-w-[560px] select-none object-contain"
         preload
       />

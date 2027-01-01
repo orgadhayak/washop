@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Mascot } from "@/components/Mascot";
 import { HomeLogoLink } from "@/components/HomeLogoLink";
 import { siteConfig } from "@/lib/site";
 
@@ -16,7 +16,7 @@ export function Logo({ english = false }: { english?: boolean }) {
       <TrackedActionLink href={createChatUrl(siteConfig.whatsappIntlPhone, english ? "Hello WaShop, I have a question." : siteConfig.whatsappIntroMessage)}
         target="_blank" rel="noopener noreferrer" external eventName="contact_submit" eventProperties={{ method: "whatsapp", source: "header_mascot" }}
         className="brand-story" aria-label={english ? "Message WaShop on WhatsApp" : "שליחת הודעה לצוות וואשופ בוואטסאפ"}>
-      <Image
+      <Mascot pose="nod"
         src={siteConfig.brandSymbol}
         alt=""
         width={64}

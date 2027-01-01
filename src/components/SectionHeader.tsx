@@ -14,7 +14,7 @@ export function SectionHeader({
   const Heading = headingLevel;
 
   return (
-    <div className="mx-auto max-w-3xl text-center">
+    <div className="section-heading mx-auto max-w-3xl text-center">
       {eyebrow ? (
         <p className="text-sm font-black tracking-normal text-emerald-700">
           {eyebrow}

@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { getActiveCategoriesWithCounts } from "@/lib/category-stats";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+import "./storefront.css";
 
 const heebo = Heebo({
   subsets: ["hebrew", "latin"],

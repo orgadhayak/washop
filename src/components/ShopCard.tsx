@@ -56,7 +56,7 @@ export function ShopCard({
   const remainingTags = shop.tags.length - visibleTags.length;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white shadow-sm shadow-emerald-950/5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
+    <article className="directory-card flex h-full flex-col overflow-hidden rounded-xl border border-emerald-200 bg-white shadow-sm shadow-emerald-950/5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md">
       <Link
         href={`/shop/${shop.slug}`}
         onClick={() => {

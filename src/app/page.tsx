@@ -169,7 +169,7 @@ export default function Home() {
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 text-base font-black text-white shadow-lg shadow-emerald-700/20 transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
               >
                 <Store className="size-5" aria-hidden="true" />
-                הוספת עסק לוואשופ
+                גם החנות שלי בוואשופ
               </TrackedActionLink>
               <Link
                 href="/shops"
@@ -183,12 +183,12 @@ export default function Home() {
                 eventProperties={{ destination: "global", source: "homepage_hero", locale: "he" }}
                 className="global-link inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-black"
               >
-                <Globe2 aria-hidden="true" className="size-5 text-violet-800" />
+                <Globe2 aria-hidden="true" className="size-5" />
                 <span dir="ltr" lang="en">Global · English</span>
               </TrackedActionLink>
             </div>
             <p className="mt-5 text-base font-bold text-zinc-700">
-              באינדקס של וואשופ תמצאו חנויות וירטואליות ועסקים בישראל עם קשר ישיר בוואטסאפ.
+              בוואשופ מגלים חנויות וירטואליות ועסקים בישראל. יש לכם חנות בוואטסאפ? הצטרפו כדי שלקוחות יוכלו להגיע אליכם ישירות.
             </p>
             <p className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-zinc-600">
               <BadgeCheck className="size-4 text-emerald-600" aria-hidden="true" />

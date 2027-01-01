@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Mascot } from "@/components/Mascot";
 import Link from "next/link";
 import {
   BadgeCheck,
@@ -90,7 +90,7 @@ export default function PartnersPage() {
           </p>
           </div>
           <div className="flex justify-center lg:justify-start">
-            <Image
+            <Mascot pose="dance"
               src="/brand/washop-partners-mascot.png"
               alt="וואשופ"
               width={560}

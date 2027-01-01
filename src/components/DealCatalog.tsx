@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Mascot } from "@/components/Mascot";
 import { Baby, BatteryFull, ChevronLeft, ChevronRight, Coffee, HeartPulse, LayoutGrid, List, GalleryHorizontal, ArrowLeft, Package, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { averageMoney, currentOffer, dealPath, deals, increasedDiscount, maxPacks, money, orderUnit, type Deal } from "@/lib/deals";
 import { FacebookLink } from "@/components/FacebookLink";
@@ -313,7 +314,7 @@ export function DealCatalog({ full = false, categoryName }: { full?: boolean; ca
       <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-8">
         <div className="deal-intro flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Image src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
+            <Mascot pose="hop" src="/brand/washop-home-mascot-v2.webp" alt="" width={96} height={72} className="hidden sm:block" />
             <div>
               <Heading id="deals-heading" className="text-3xl font-black text-emerald-950 sm:text-4xl">{active ? `דילים על ${active.name}` : "הדילים של וואשופ בישראל"}</Heading>
               <p className="mt-1 text-base font-bold text-zinc-800">{active ? active.headline : "קונים בכמות חכמה וחוסכים על כל יחידה."}</p>

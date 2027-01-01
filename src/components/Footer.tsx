@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Mascot } from "@/components/Mascot";
 import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -44,7 +44,7 @@ export function Footer({ activeCategories }: FooterProps) {
               aria-label={siteConfig.name}
               className="inline-flex w-fit items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:gap-4"
             >
-              <Image
+              <Mascot pose="hop"
                 src="/brand/washop-footer-mascot.png"
                 alt={siteConfig.name}
                 width={224}
@@ -138,7 +138,7 @@ export function Footer({ activeCategories }: FooterProps) {
             aria-label="וואשופ"
             className="inline-flex w-fit items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:gap-4"
           >
-            <Image
+            <Mascot pose="hop"
               src="/brand/washop-footer-mascot.png"
               alt="וואשופ"
               width={224}
